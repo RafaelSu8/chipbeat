@@ -1,0 +1,12 @@
+{
+  "version": "1.3.0",
+  "download_url": "https://github.com/RafaelSu8/hardware-monitor/releases/download/v1.3.0/Hardware.Monitor.exe",
+  "sha256": "f387ce827f3bd7055b2ed0deec38db33da069acc85d8252da8a7bcbf2aee1309",
+  "size": 40930044,
+  "release_notes": "1. 新增在线自动更新：启动后台静默检查，支持设置页手动检查、稍后提醒、跳过此版本。\n2. 下载包强制 HTTPS + SHA-256 + 字节大小校验，支持进度展示与取消下载。\n3. 独立更新器 updater.exe 实现安全备份、原子替换、失败自动回滚及驱动占用重启提示。",
+  "force_update": false,
+  "driver_updated": false,
+  "driver_url": "",
+  "driver_sha256": "",
+  "driver_size": 0
+}
