@@ -1,1 +1,43 @@
-# hardware-monitor
+# Hardware Monitor / 硬件监控
+
+> 一款 Windows 桌面硬件监控工具：实时查看 CPU / GPU 温度与占用、内存、磁盘与传感器状态，管理进程与启动项，分析磁盘空间，支持告警规则与在线自动更新。
+>
+> A Windows desktop hardware monitor: watch CPU / GPU temperature and usage, memory, disk and sensor status in real time, manage processes and startup items, analyze disk space, set alert rules, and update itself online.
+
+## 功能 / Features
+
+- 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、内存、磁盘、风扇等实时数据
+- 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
+- 存储空间分析 / Storage analysis：磁盘占用一览与目录空间分析
+- 告警规则 / Alert rules：温度、占用率、磁盘空间阈值告警，可设持续时间与冷却时间
+- 在线自动更新 / Online auto-update：启动静默检查新版，设置页可手动检查、稍后提醒、跳过此版本，下载 SHA-256 校验，失败自动回滚
+- 中英双语 / Bilingual：中文 / English 一键切换
+- 深色 / 浅色主题 / Dark & light themes
+
+## 下载 / Download
+
+请下载 `Hardware Monitor v1.3.1.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
+Download `Hardware Monitor v1.3.1.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
+
+- 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
+- 首次运行需管理员权限以加载驱动 / Administrator rights are required on first run to load the driver
+
+## 更新说明 / Changelog
+
+### v1.3.1
+
+- 进程页面默认折叠子进程，列表更清爽，支持一键全部展开 / 折叠，搜索自动展开匹配项。
+  Processes page now collapses child processes by default for a cleaner list, with Expand all / Collapse all and auto-expand on search.
+- 修复深色模式下告警规则页表头背景溢出，并排查了同类问题。
+  Fixed header background overflow on the alert rules page in dark mode, and checked for similar issues.
+- 修复存储空间分析中「选择目录」点击导致程序未响应的问题。
+  Fixed the app freezing when clicking "Choose directory" in storage space analysis.
+
+### v1.3.0
+
+- 新增在线自动更新：启动后台静默检查，支持设置页手动检查、稍后提醒、跳过此版本。
+  Added online auto-update: silent check on startup, manual check in Settings, remind later, skip this version.
+- 下载包强制 HTTPS + SHA-256 + 字节大小校验，支持进度展示与取消下载。
+  Downloads are verified with HTTPS + SHA-256 + size checks, with progress display and cancel support.
+- 独立更新器 updater.exe 实现安全备份、原子替换、失败自动回滚及驱动占用重启提示。
+  The standalone updater (updater.exe) provides safe backup, atomic replacement, automatic rollback on failure, and a restart prompt when the driver is in use.
