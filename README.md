@@ -1,14 +1,16 @@
 # Hardware Monitor / 硬件监控
 
-> 一款 Windows 桌面硬件监控工具：实时查看 CPU / GPU 温度与占用、内存、磁盘与传感器状态，管理进程与启动项，分析磁盘空间，支持告警规则与在线自动更新。
+> 一款 Windows 桌面硬件监控工具：实时查看 CPU / GPU 温度与占用、内存、磁盘、显示器与传感器状态，管理进程与启动项，分析磁盘空间，支持告警规则、电源计划管理与在线自动更新。
 >
-> A Windows desktop hardware monitor: watch CPU / GPU temperature and usage, memory, disk and sensor status in real time, manage processes and startup items, analyze disk space, set alert rules, and update itself online.
+> A Windows desktop hardware monitor: watch CPU / GPU temperature and usage, memory, disk, display and sensor status in real time, manage processes and startup items, analyze disk space, set alert rules, manage power plans, and update itself online.
 
 ## 功能 / Features
 
 - 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、内存、磁盘、风扇等实时数据
+- 显示器参数 / Displays：多屏拓扑布局预览、分辨率/精确刷新率、色深与 HDR/WCG、接口、DPI 缩放及 EDID 物理尺寸与制造信息
 - 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
 - 存储空间分析 / Storage analysis：磁盘占用一览与目录空间分析
+- 电源与系统信息 / Power & System：切换电源方案、一键解锁 Windows 卓越性能模式、会话能耗估算与配置摘要/诊断报告导出
 - 告警规则 / Alert rules：温度、占用率、磁盘空间阈值告警，可设持续时间与冷却时间
 - 在线自动更新 / Online auto-update：启动静默检查新版，设置页可手动检查、稍后提醒、跳过此版本，下载 SHA-256 校验，失败自动回滚
 - 中英双语 / Bilingual：中文 / English 一键切换
@@ -16,13 +18,22 @@
 
 ## 下载 / Download
 
-请下载 `Hardware Monitor v1.3.1.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
-Download `Hardware Monitor v1.3.1.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
+请下载 `Hardware Monitor v1.3.2.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
+Download `Hardware Monitor v1.3.2.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
 - 首次运行需管理员权限以加载驱动 / Administrator rights are required on first run to load the driver
 
 ## 更新说明 / Changelog
+
+### v1.3.2
+
+- 新增独立「显示器」页面，展示多屏拓扑布局、分辨率/精确刷新率、色深与 HDR/WCG、连接接口、DPI 缩放及 EDID 物理尺寸与制造日期，并同步写入系统页、配置摘要及 HTML / PDF / CSV 诊断报告。
+  Added a dedicated Displays page with multi-monitor layout preview, resolution & exact refresh rate, bit depth & HDR/WCG, connector interface, DPI scaling, and EDID size/manufacture date; key specs also sync to System, Hardware Summary, and HTML/PDF/CSV reports.
+- 系统页电源计划新增「一键解锁卓越性能」按钮，幂等解锁 Windows 隐藏的卓越性能模式并提示手动切换。
+  Added a one-click Unlock Ultimate Performance button to the System page Power Plan card (idempotent unlock with manual switch prompt).
+- 修复页面切换与内容高度变化后滚动条偶发无法恢复及滚轮失效问题。
+  Fixed occasional scrollbar recovery and mouse-wheel issues after switching pages or dynamic height changes.
 
 ### v1.3.1
 
