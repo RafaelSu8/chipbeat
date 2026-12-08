@@ -7,7 +7,9 @@
 ## 功能 / Features
 
 - 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、内存、磁盘、风扇等实时数据
-- 显示器参数 / Displays：多屏拓扑布局预览、分辨率/精确刷新率、色深与 HDR/WCG、接口、DPI 缩放及 EDID 物理尺寸与制造信息
+- 显示器参数与屏幕工具箱 / Displays & Screen Toolbox：多屏拓扑布局预览、分辨率/精确刷新率、色深与 HDR/WCG、ICC 配置、EDID 信息、三套跨屏全屏检测工具、DDC/CI 硬件亮度/对比度调节、15 秒自动回滚刷新率切换与一键编号识别
+- 浮窗与托盘体验 / Overlays & Tray：OSD 与迷你浮窗支持跨屏负坐标拖动、四角停靠、防重叠避让、迷你点击穿透（Alt+Shift+M）与自定义指标，系统托盘支持实时数字温度图标
+- 历史趋势与诊断工具 / Trends & Diagnostics：概览图表支持 15m 档位、使用率/温度/功耗切换及峰值标注；内置网络延迟/丢包监控（Ping）、一键导出硬件配置长图（PNG）及带温度熔断的多核 CPU 压力自检
 - 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
 - 存储空间分析 / Storage analysis：磁盘占用一览与目录空间分析
 - 电源与系统信息 / Power & System：切换电源方案、一键解锁 Windows 卓越性能模式、会话能耗估算与配置摘要/诊断报告导出
@@ -18,13 +20,22 @@
 
 ## 下载 / Download
 
-请下载 `Hardware Monitor v1.3.2.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
-Download `Hardware Monitor v1.3.2.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
+请下载 `Hardware Monitor v1.3.3.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
+Download `Hardware Monitor v1.3.3.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
 - 首次运行需管理员权限以加载驱动 / Administrator rights are required on first run to load the driver
 
 ## 更新说明 / Changelog
+
+### v1.3.3
+
+- 浮窗全面升级（OSD 与迷你浮窗）：修复首次打开落点 `(0, 0)` 及拖动失效，自动迁移遗留坐标至主屏右上角，支持跨屏负坐标拖动、四角停靠、精确 X/Y 坐标与双浮窗防重叠避让；新增迷你浮窗点击穿透（`Alt+Shift+M`）、OSD 横/纵向布局与自定义指标及迷你浮窗内存 GB / 网速显示。
+  Overhauled OSD and Mini overlays: fixed first-run `(0, 0)` placement and drag issues with legacy top-right migration, added cross-monitor negative-coordinate dragging, 4-corner dock, exact X/Y placement, automatic anti-overlap, Mini click-through (`Alt+Shift+M`), horizontal/vertical OSD layout & custom metrics, and Mini RAM GB / network rates.
+- 显示器「屏幕工具箱」：显示器页升级为「参数信息 | 屏幕工具」双子页，新增 ICC 色彩配置文件、热插拔自动刷新、三套跨屏全屏检测工具（坏点/漏光、灰阶色带、高刷拖影）、DDC/CI 硬件亮度/对比度调节（含 WMI 笔记本回退）、15 秒自动回滚刷新率切换及一键多屏编号识别。
+  Added Display Screen Toolbox sub-tab with ICC profile info, hot-plug refresh, 3 cross-monitor fullscreen tests (dead pixel/bleed, banding, ghosting), DDC/CI brightness/contrast (with WMI fallback), 15-second auto-rollback refresh rate switching, and one-click monitor identification.
+- 日常监控体验增强与诊断三件套：新增系统托盘实时数字温度图标（关闭/CPU/GPU）、历史 `15m` 档位、概览三指标切换与窗口峰值标注；新增网络 Ping 延迟/丢包监控、系统页一键保存 PNG 硬件配置长图，以及带温度熔断保护和低优先级防卡顿调度的 CPU 轻量压力自检。
+  Added live numeric tray temperature icon, `15m` history range, Overview metric switcher & peak strip, Network Ping latency/loss monitor, one-click PNG hardware spec card export, and low-priority thermal-fuse-protected CPU stress self-test.
 
 ### v1.3.2
 
