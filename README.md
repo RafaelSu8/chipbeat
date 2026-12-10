@@ -6,8 +6,8 @@
 
 ## 功能 / Features
 
-- 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、内存、磁盘、风扇等实时数据
-- 显示器参数与屏幕工具箱 / Displays & Screen Toolbox：多屏拓扑布局预览、分辨率/精确刷新率、色深与 HDR/WCG、ICC 配置、EDID 信息、三套跨屏全屏检测工具、DDC/CI 硬件亮度/对比度调节、15 秒自动回滚刷新率切换与一键编号识别
+- 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、显卡板卡厂商识别（PCI Subvendor）、内存、磁盘、风扇等实时数据
+- 显示器设置与屏幕工具 / Display Settings & Screen Tools：「参数信息 | 显示设置 | 屏幕工具」三子页，支持多屏拓扑预览与拖动排布、主显示器/多显模式切换与扩展配置保存恢复、分辨率/方向/缩放/文字大小调节、15 秒自动回滚保护、ICC/EDID 信息、三套全屏检测工具与 DDC/CI 亮度对比度调节
 - 浮窗与托盘体验 / Overlays & Tray：OSD 与迷你浮窗支持跨屏负坐标拖动、四角停靠、防重叠避让、迷你点击穿透（Alt+Shift+M）与自定义指标，系统托盘支持实时数字温度图标
 - 历史趋势与诊断工具 / Trends & Diagnostics：概览图表支持 15m 档位、使用率/温度/功耗切换及峰值标注；内置网络延迟/丢包监控（Ping）、一键导出硬件配置长图（PNG）及带温度熔断的多核 CPU 压力自检
 - 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
@@ -20,13 +20,24 @@
 
 ## 下载 / Download
 
-请下载 `Hardware Monitor v1.3.3.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
-Download `Hardware Monitor v1.3.3.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
+请下载 `Hardware Monitor v1.3.4.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
+Download `Hardware Monitor v1.3.4.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
 - 首次运行需管理员权限以加载驱动 / Administrator rights are required on first run to load the driver
 
 ## 更新说明 / Changelog
+
+### v1.3.4
+
+- 显示器设置与屏幕工具升级：显示器页升级为「参数信息 | 显示设置 | 屏幕工具」三子页，新增主显示器切换、复制/扩展/仅单屏多显模式切换与扩展拓扑配置保存恢复、分辨率/方向/缩放/文字大小调节、交互式多屏排布拖动与 15 秒高危切换自动回滚保护。
+  Upgraded Displays page into 3 sub-tabs (Specs | Display Settings | Screen Tools) with primary display switching, multi-display mode & Extend profile save/restore, resolution/orientation/scaling/text-size controls, interactive layout drag, and 15-second auto-rollback.
+- GPU 厂商识别与紧凑布局优化：新增显卡 PCI 子系统厂商（Subvendor）映射识别（如影驰、华硕、微星等），并优化 `880×600` 最小窗口下的概览时间切换、CPU 自检熔断档位与存储空间分析 4 列展示。
+  Added PCI Subvendor GPU brand detection and refined `880×600` minimum-window layouts across Overview, CPU Stress, and Space Analyzer.
+- 稳定性与崩溃根治（B1）及测试锁修复（T1）：彻底消除系统页电源刷新与设置弹窗生命周期中因跨线程 GC 触发的致命 `Tcl_AsyncDelete` 崩溃，统一 LHM 单线程采集与退出期递归 Tk 句柄释放顺序，并修复回归锁句柄统计覆盖。
+  Eliminated fatal `Tcl_AsyncDelete` crashes from cross-thread GC by enforcing single-thread LHM access and deterministic recursive Tk handle cleanup on shutdown, and hardened shutdown handle-count regression locks.
+- OSD 与迷你浮窗拖拽修复（D1）：移除设置窗模态抓焦对兄弟浮窗鼠标事件的截吞，修复设置窗打开时 OSD / 迷你浮窗拖不动、右键与 `✕` 无响应问题；补齐启动防孤儿窗守卫与多屏边缘柔和钳制（贴顶松手不回弹主屏右上角）。
+  Fixed OSD and Mini overlay dragging, right-click menu, and `✕` close while Settings is open by removing settings-dialog `grab_set()`, added startup orphan-window guards, and added soft monitor-edge clamping.
 
 ### v1.3.3
 
