@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware Monitor — Windows 硬件实时监控与屏幕诊断工具</title>
+  <meta name="description" content="Hardware Monitor 是一款免费、轻量、免安装的 Windows 10/11 64 位系统监控工具，支持 CPU/GPU 温度与功耗及板卡厂商识别、风扇转速、内存/磁盘/网络监控、进程管理、多显示器参数/显示设置与屏幕检测工具、悬浮窗/托盘/OSD、存储空间分析与在线自动更新。">
+  <meta name="theme-color" content="#f4f6f9">
+  <link rel="icon" href="./assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./assets/logo.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要内容</a>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Hardware Monitor 首页">
+        <img class="brand-logo" src="./assets/logo.png" alt="Hardware Monitor 图标" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-name">Hardware Monitor</span>
+          <span class="brand-ver">v1.3.4</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开或收起导航菜单">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#features">功能亮点</a>
+        <a href="#screenshots">真实界面</a>
+        <a href="#download">下载与校验</a>
+        <a href="#changelog">更新日志</a>
+        <a href="#faq">常见问题</a>
+        <a class="nav-gh-link" href="https://github.com/RafaelSu8/hardware-monitor" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero 首屏 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>当前正式版 <strong>v1.3.4</strong> · 免费开源 · Windows 10 / 11 64 位</span>
+          </div>
+
+          <h1 class="hero-title">Hardware Monitor</h1>
+          <p class="hero-subtitle">轻量、安静、免安装的 Windows 硬件实时监控与屏幕诊断工具，一屏掌握整机温度功耗、风扇转速、多屏显示设置与存储状态。</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/RafaelSu8/hardware-monitor/releases" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              前往 GitHub 下载 v1.3.4
+            </a>
+            <a class="btn btn-secondary" href="#download">查看下载说明与 SHA-256</a>
+          </div>
+
+          <dl class="hero-specs" aria-label="软件关键特性">
+            <div class="spec-item">
+              <dt>运行形态</dt>
+              <dd>绿色免安装 · 解压即用</dd>
+            </div>
+            <div class="spec-item">
+              <dt>系统要求</dt>
+              <dd>Windows 10 / 11（64 位）</dd>
+            </div>
+            <div class="spec-item">
+              <dt>隐私承诺</dt>
+              <dd>纯本地运行 · 零遥测上报</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="window-stage">
+            <img
+              src="./assets/screenshots/overview.png"
+              alt="Hardware Monitor 系统概览页真实运行截图，展示 CPU/GPU 使用率、温度、内存、磁盘、网络流量与实时趋势曲线"
+              width="1142"
+              height="772"
+              fetchpriority="high"
+              data-lightbox-src="./assets/screenshots/overview.png"
+              data-lightbox-alt="系统概览页实机运行界面"
+            >
+          </div>
+          <div class="telemetry-tags" aria-hidden="true">
+            <span class="t-tag t-cpu"><i></i>CPU 温度 / 功耗</span>
+            <span class="t-tag t-gpu"><i></i>多 GPU / 显存</span>
+            <span class="t-tag t-ram"><i></i>风扇转速 / SMART</span>
+            <span class="t-tag t-net"><i></i>多屏设置 / OSD 浮窗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能亮点 -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-row">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2>核心功能亮点</h2>
+          </div>
+          <p class="section-desc">将日常盯盘、传感器排查、多屏显示设置与检测、进程与空间管理整合在同一套清爽浅色界面中（适配 880×600 最小窗口完整布局，内置深色主题与中英双语切换）。</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 1. CPU/GPU 温度与功耗 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-cpu" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>CPU / GPU 温度与功耗</h3>
+            </div>
+            <p>实时采集 CPU 总使用率、分核频率、封装温度与功耗，支持多显卡独立监控与 PCI 子系统厂商映射识别（直接展示影驰、华硕、微星等板卡品牌，以及核心/热点温度、显存占用、频率与功耗）；概览趋势图支持 1 分钟至 7 天多时段（含 <code>15m</code> 档位）、使用率/温度/功耗三指标切换与峰值标注，并内置带温度熔断保护的 CPU 轻量自检。</p>
+          </article>
+
+          <!-- 2. 风扇转速 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-ram" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="2.3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 9.7C12 6.5 14.2 4 16.5 4.6C18.4 5.1 18.2 7.8 15.6 9.5M14.3 12C17.5 12 20 14.2 19.4 16.5C18.9 18.4 16.2 18.2 14.5 15.6M12 14.3C12 17.5 9.8 20 7.5 19.4C5.6 18.9 5.8 16.2 8.4 14.5M9.7 12C6.5 12 4 9.8 4.6 7.5C5.1 5.6 7.8 5.8 9.5 8.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>风扇转速与传感器详情</h3>
+            </div>
+            <p>读取处理器、独立显卡与主板风扇实时转速（RPM）及最小/最大记录，分类汇总整机温度、功耗、主板电压、电流与 NVMe/SATA 磁盘 SMART 健康状态、磨损度及通电时长，支持按类别与关键字快速过滤。</p>
+          </article>
+
+          <!-- 3. 内存/磁盘/网络实时监控 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-net" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 17L8.5 11.5L13 15L21 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 7H21V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3>内存 / 磁盘 / 网络实时监控</h3>
+            </div>
+            <p>直观展示物理内存与交换分区占用（支持二次确认的一键内存整理）、各磁盘分区容量与实时读写速率、网卡上下行吞吐曲线与适配器信息；网络页内置默认网关及自定义目标延迟与丢包率（Ping）实时监测。</p>
+          </article>
+
+          <!-- 4. 进程管理 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-gpu" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="4" width="7" height="5" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13.5" y="10" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="13.5" y="16.5" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 9V18.75H13.5M7 12.25H13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>进程管理与开机启动项</h3>
+            </div>
+            <p>提供父子进程资源树（默认折叠子进程，支持一键全部展开/折叠及搜索自动定位）与平铺列表视图，联动查看 TCP/UDP 活动连接与开机启动项；结束进程具备二次确认与系统关键进程保护，防止误杀导致系统异常。</p>
+          </article>
+
+          <!-- 5. 显示器信息与多屏支持 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-cpu" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="2.5" y="4" width="14" height="10.5" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M16.5 7.5H20C20.8284 7.5 21.5 8.17157 21.5 9V16.5C21.5 17.3284 20.8284 18 20 18H11.5C10.6716 18 10 17.3284 10 16.5V14.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 18H12M9.5 14.5V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>显示器设置与多屏工具箱</h3>
+            </div>
+            <p>显示器页内置「参数信息 | 显示设置 | 屏幕工具」三子页：支持多屏独立识别、热插拔刷新及 EDID/HDR/ICC 读取；支持主显示器切换、复制/扩展/仅单屏多显模式与扩展拓扑配置保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节、交互式多屏排布拖动与 15 秒高危切换自动回滚；并集成坏点/灰阶/拖影全屏检测、DDC/CI 调光与一键编号识别。</p>
+          </article>
+
+          <!-- 6. 悬浮窗/托盘/OSD -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-gpu" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <rect x="12.5" y="7.5" width="6" height="4.5" rx="1" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M6 15.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <h3>悬浮窗 / 系统托盘 / OSD</h3>
+            </div>
+            <p>内置桌面迷你悬浮窗与 OSD 顶层状态栏，支持跨屏负坐标拖动、多屏边缘柔和钳制、四角停靠、双浮窗防重叠自动避让、迷你浮窗点击穿透（<code>Alt+Shift+M</code>）及横/纵向布局、内存 GB 与网速等指标自定义；最小化至托盘自动降频省电，并可在托盘显示 CPU/GPU 实时数字温度图标。</p>
+          </article>
+
+          <!-- 7. 存储空间分析 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-disk" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <ellipse cx="12" cy="6.5" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M4.5 6.5V12C4.5 13.6569 7.85786 15 12 15C16.1421 15 19.5 13.6569 19.5 12V6.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M4.5 12V17.5C4.5 19.1569 7.85786 20.5 12 20.5C16.1421 20.5 19.5 19.1569 19.5 17.5V12" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <h3>存储空间分析与安全清理</h3>
+            </div>
+            <p>按目录层级快速扫描磁盘占用体积与占比，直观找出大文件夹；配合保守白名单空间清理工具（排查系统缓存、重复/已解压压缩包与冗余安装包），默认移入回收站并严格排除系统受保护目录，兼顾释放空间与数据安全。</p>
+          </article>
+
+          <!-- 8. 在线更新 -->
+          <article class="feature-card">
+            <div class="fc-head">
+              <span class="fc-icon fc-ram" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 11A8 8 0 0 0 5.6 6.2M4 4V8.5H8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 13A8 8 0 0 0 18.4 17.8M20 20V15.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3>安全校验在线更新</h3>
+            </div>
+            <p>启动后后台静默检查更新，也支持在设置中手动检查、稍后提醒或跳过指定版本；下载过程强制校验 HTTPS、文件字节数与 SHA-256 哈希值，并由独立更新器 <code>updater.exe</code> 执行旧版备份、原子替换与异常自动回滚。</p>
+          </article>
+        </div>
+
+        <!-- 附加实用工具条（均为 v1.3.4 已上线能力） -->
+        <div class="extra-capabilities" aria-label="更多已内置实用能力">
+          <span class="cap-label">已内置实用工具：</span>
+          <span class="cap-chip">阈值告警中心（持续时长 / 冷却期）</span>
+          <span class="cap-chip">一键解锁 Windows「卓越性能」电源计划</span>
+          <span class="cap-chip">导出 PNG 硬件配置长图</span>
+          <span class="cap-chip">脱敏导出 HTML / PDF / CSV 诊断报告</span>
+          <span class="cap-chip">880×600 最小窗口布局适配</span>
+          <span class="cap-chip">浅色 / 深色主题 · 中英双语</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 软件真实界面截图 -->
+    <section class="section section-alt" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-row">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2>软件真实界面</h2>
+          </div>
+          <p class="section-desc">以下截图均由真机直接运行实采（Windows 11 · 双显示器 · Ryzen 9 9950X3D + RTX 5080 环境），点击图片可放大查看细节。</p>
+        </div>
+
+        <div class="shots-tabs-wrap">
+          <div class="shots-tablist" role="tablist" aria-label="软件界面截图切换">
+            <button
+              class="shot-tab is-active"
+              type="button"
+              role="tab"
+              id="tab-overview"
+              aria-selected="true"
+              aria-controls="panel-overview"
+              data-shot-target="overview"
+            >
+              系统概览页
+            </button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-sensors"
+              aria-selected="false"
+              aria-controls="panel-sensors"
+              tabindex="-1"
+              data-shot-target="sensors"
+            >
+              传感器页
+            </button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-display"
+              aria-selected="false"
+              aria-controls="panel-display"
+              tabindex="-1"
+              data-shot-target="display"
+            >
+              显示器页
+            </button>
+          </div>
+
+          <div class="shots-panels">
+            <!-- 概览页 -->
+            <figure class="shot-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/overview.png"
+                  alt="Hardware Monitor 系统概览页实机截图：展示 CPU、GPU、内存、温度、磁盘、上下行网速、峰值温度功耗条与实时历史曲线"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/overview.png"
+                  data-lightbox-alt="系统概览页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/overview.png" data-zoom-alt="系统概览页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>系统概览页</strong>：核心硬件使用率、温度、显存、磁盘余量与网络上下行速率一屏呈现，支持自定义卡片排序、分图/叠加模式、<code>1m</code>–<code>7d</code> 时段（含 <code>15m</code>）及窗口峰值温度与功耗标注。
+              </figcaption>
+            </figure>
+
+            <!-- 传感器页 -->
+            <figure class="shot-panel" id="panel-sensors" role="tabpanel" aria-labelledby="tab-sensors" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/sensors.png"
+                  alt="Hardware Monitor 传感器详情与硬件健康页实机截图：展示 CPU/GPU/SSD 温度与功耗、风扇转速 RPM 及磁盘 SMART 健康状态"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/sensors.png"
+                  data-lightbox-alt="传感器详情与硬件健康页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/sensors.png" data-zoom-alt="传感器详情与硬件健康页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>传感器详情与硬件健康页</strong>：按温度与功耗、风扇转速、磁盘 SMART、电压与电流分栏列示当前值及最小/最大极值，支持实时搜索硬件或传感器名称。
+              </figcaption>
+            </figure>
+
+            <!-- 显示器页 -->
+            <figure class="shot-panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/display.png"
+                  alt="Hardware Monitor 显示器页实机截图：采用参数信息、显示设置、屏幕工具三子页布局，识别双显示器参数，展示分辨率、280 Hz 刷新率、物理尺寸、色深、HDR、ICC 色彩配置与 EDID 信息"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/display.png"
+                  data-lightbox-alt="显示器页（三子页布局）实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/display.png" data-zoom-alt="显示器页（三子页布局）实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>显示器页</strong>：采用「参数信息 | 显示设置 | 屏幕工具」三子页布局，多屏快速切换查看分辨率、精确刷新率、物理尺寸与 PPI、色深、HDR/WCG、ICC 配置及 EDID 厂商信息；支持主显示器切换、多显模式与扩展拓扑保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节与交互式多屏排布拖动（15 秒高危自动回滚），以及全屏坏点/灰阶/拖影检测与 DDC/CI 调光。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载区 -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-row">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2>免费下载 Hardware Monitor</h2>
+          </div>
+          <p class="section-desc">当前最新稳定版为 <strong>v1.3.4</strong>，托管于 GitHub Releases，所有发布文件均公开提供 SHA-256 校验值。</p>
+        </div>
+
+        <div class="download-box">
+          <div class="dl-main">
+            <div class="dl-badge-row">
+              <span class="ver-badge">Latest Release · v1.3.4</span>
+              <span class="os-badge">Windows 10 / 11 64 位</span>
+              <span class="free-badge">免费 · 免安装</span>
+            </div>
+
+            <h3>获取官方发布包</h3>
+            <p class="dl-guide">
+              首次安装推荐在 GitHub Releases 页面下载完整便携包 <code>Hardware.Monitor.v1.3.4.zip</code>（内含主程序 <code>Hardware Monitor.exe</code>、传感器驱动 <code>Hardware Monitor.sys</code> 与独立更新器 <code>updater.exe</code>），解压到同一文件夹后运行即可；老用户也可按需单独下载 <code>Hardware.Monitor.exe</code>。
+            </p>
+
+            <div class="dl-buttons">
+              <a class="btn btn-primary btn-lg" href="https://github.com/RafaelSu8/hardware-monitor/releases" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                打开 GitHub Releases 下载页
+              </a>
+              <a class="btn btn-secondary btn-lg" href="https://github.com/RafaelSu8/hardware-monitor/releases/download/v1.3.4/Hardware.Monitor.v1.3.4.zip" target="_blank" rel="noopener noreferrer">
+                直链下载完整包 ZIP (46.7 MB)
+              </a>
+              <a class="btn btn-ghost btn-lg" href="https://github.com/RafaelSu8/hardware-monitor/releases/download/v1.3.4/Hardware.Monitor.exe" target="_blank" rel="noopener noreferrer">
+                单文件 Hardware.Monitor.exe (39.3 MB)
+              </a>
+            </div>
+
+            <p class="dl-tip">
+              <strong>运行提示：</strong>解压后请保持三个文件位于同一文件夹；首次启动建议右键选择「以管理员身份运行」以便正常加载底层温度与风扇驱动。若被火绒拦截驱动，请参见下方<a href="#faq">常见问题</a>将目录加入信任区。
+            </p>
+          </div>
+
+          <div class="dl-verify" aria-label="文件完整性 SHA-256 校验信息">
+            <div class="verify-title">v1.3.4 文件完整性校验（<span class="nowrap">SHA-256</span>）</div>
+
+            <div class="hash-card">
+              <div class="hash-meta">
+                <span class="hash-file">Hardware.Monitor.v1.3.4.zip</span>
+                <span class="hash-size">48,951,792 字节</span>
+              </div>
+              <div class="hash-row">
+                <code id="hash-zip">56C812265C7C7718069139DD6D6155817E81EAED9E60AF79CAABE5012FD84F3D</code>
+                <button class="copy-btn" type="button" data-copy-target="hash-zip">复制</button>
+              </div>
+            </div>
+
+            <div class="hash-card">
+              <div class="hash-meta">
+                <span class="hash-file">Hardware.Monitor.exe</span>
+                <span class="hash-size">41,193,374 字节</span>
+              </div>
+              <div class="hash-row">
+                <code id="hash-exe">415885C57FDCC81DF35189DB0F8AE421A75CF6D6D4970991C6DDF1436A5F8F00</code>
+                <button class="copy-btn" type="button" data-copy-target="hash-exe">复制</button>
+              </div>
+            </div>
+
+            <div class="hash-card">
+              <div class="hash-meta">
+                <span class="hash-file">Hardware.Monitor.sys</span>
+                <span class="hash-size">14,544 字节</span>
+              </div>
+              <div class="hash-row">
+                <code id="hash-sys">11BD2C9F9E2397C9A16E0990E4ED2CF0679498FE0FD418A3DFDAC60B5C160EE5</code>
+                <button class="copy-btn" type="button" data-copy-target="hash-sys">复制</button>
+              </div>
+            </div>
+
+            <div class="hash-card">
+              <div class="hash-meta">
+                <span class="hash-file">updater.exe</span>
+                <span class="hash-size">8,297,944 字节</span>
+              </div>
+              <div class="hash-row">
+                <code id="hash-updater">211633875D0C24320CABB5E272244DC5EB60C22C968D9A81E0279B691C2FE1F4</code>
+                <button class="copy-btn" type="button" data-copy-target="hash-updater">复制</button>
+              </div>
+            </div>
+
+            <div class="ps-hint">
+              <span>PowerShell 校验命令：</span>
+              <code>Get-FileHash ".\Hardware.Monitor.exe" -Algorithm SHA256</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 更新日志（严格仅包含已发版 v1.3.4 及之前版本） -->
+    <section class="section section-alt" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-row">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2>更新日志</h2>
+          </div>
+          <p class="section-desc">记录已正式发布的版本演进历史，完整资产与说明可在 GitHub Releases 查看。</p>
+        </div>
+
+        <div class="changelog-list">
+          <!-- v1.3.4 -->
+          <article class="release-card is-latest">
+            <div class="release-header">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.3.4</h3>
+                <span class="latest-tag">当前最新正式版</span>
+              </div>
+              <div class="release-meta">
+                <time datetime="2026-12-10">2026-12-10</time>
+                <a href="https://github.com/RafaelSu8/hardware-monitor/releases/tag/v1.3.4" target="_blank" rel="noopener noreferrer">Release 详情 →</a>
+              </div>
+            </div>
+            <ul class="release-notes">
+              <li><strong>显示器设置与屏幕工具全面升级</strong>：显示器页升级为「参数信息 | 显示设置 | 屏幕工具」三子页，新增主显示器切换、复制/扩展/仅单屏多显模式切换与扩展拓扑配置保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节、交互式多屏排布拖动与 15 秒高危切换自动回滚保护。</li>
+              <li><strong>显卡厂商识别与最小窗口布局优化</strong>：新增 PCI 子系统厂商映射识别（如影驰、华硕、微星等），显卡页直接展示板卡品牌；同时优化 <code>880×600</code> 最小窗口下的概览时间切换、CPU 压力测试熔断档位与存储空间分析 4 列完整展示。</li>
+              <li><strong>稳定性与崩溃根治</strong>：彻底解决系统页电源刷新及开关设置弹窗后因跨线程 GC 触发的致命 <code>Tcl_AsyncDelete</code> 闪退问题，统一 LHM 主线程单线程采集、补齐弹窗与控件销毁清理链路并规范退出期 Tk 句柄递归释放顺序；同步补强关闭后残余 Tk 句柄测试锁。</li>
+              <li><strong>OSD 与迷你浮窗真鼠标拖拽修复</strong>：移除设置弹窗模态抓焦对兄弟浮窗鼠标事件的拦截，修复打开设置窗后 OSD 与迷你浮窗拖不动、右键菜单与 <code>✕</code> 关闭无响应的问题；同步补齐启动定时器防孤儿窗守卫与多屏边缘柔和钳制（贴顶松手贴齐本屏边缘，不再弹回主屏右上角）。</li>
+            </ul>
+          </article>
+
+          <!-- v1.3.3 -->
+          <article class="release-card">
+            <div class="release-header">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.3.3</h3>
+              </div>
+              <div class="release-meta">
+                <time datetime="2026-12-08">2026-12-08</time>
+                <a href="https://github.com/RafaelSu8/hardware-monitor/releases/tag/v1.3.3" target="_blank" rel="noopener noreferrer">Release 详情 →</a>
+              </div>
+            </div>
+            <ul class="release-notes">
+              <li><strong>浮窗全面升级（OSD 与迷你浮窗）</strong>：修复首次打开落点 <code>(0, 0)</code> 及拖动失效问题，自动迁移旧坐标至主屏右上角；支持跨屏负坐标拖动、四角停靠、精确 X/Y 坐标定位与双浮窗同开自动避让防重叠；新增迷你浮窗点击穿透（<code>Alt+Shift+M</code>）、OSD 横/纵向布局与指标自定义，以及迷你浮窗内存 GB / 实时网速显示。</li>
+              <li><strong>显示器「屏幕工具箱」</strong>：显示器页升级为「参数信息 | 屏幕工具」双子页，新增 ICC 色彩配置文件读取、热插拔自动刷新、三套跨屏全屏检测工具（坏点/漏光、灰阶色带、高刷拖影）、DDC/CI 硬件亮度与对比度调节（含笔记本 WMI 回退）、带 15 秒自动回滚保护的刷新率快捷切换及一键多屏编号识别。</li>
+              <li><strong>日常监控体验增强</strong>：新增系统托盘实时数字温度图标（关闭 / CPU / GPU），历史趋势新增 <code>15m</code> 档位，概览图表支持使用率 / 温度 / 功耗三指标切换与时间窗口峰值温度、峰值功耗标注。</li>
+              <li><strong>诊断三件套</strong>：网络页新增默认网关与自定义目标延迟/丢包率（Ping）监控；系统页新增一键导出深/浅主题硬件配置长图（PNG）；CPU 页新增带温度熔断保护与低优先级防卡顿调度的轻量多核压力自检。</li>
+            </ul>
+          </article>
+
+          <!-- v1.3.2 -->
+          <article class="release-card">
+            <div class="release-header">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.3.2</h3>
+              </div>
+              <div class="release-meta">
+                <time datetime="2026-12-08">2026-12-08</time>
+                <a href="https://github.com/RafaelSu8/hardware-monitor/releases/tag/v1.3.2" target="_blank" rel="noopener noreferrer">Release 详情 →</a>
+              </div>
+            </div>
+            <ul class="release-notes">
+              <li>新增独立「显示器」页面，展示多屏拓扑布局预览、分辨率与精确刷新率、色深与 HDR/WCG、连接接口、DPI 缩放及 EDID 物理尺寸与制造日期，并同步写入系统页、配置摘要及 HTML / PDF / CSV 诊断报告。</li>
+              <li>系统页电源计划卡片新增「一键解锁卓越性能」按钮，支持幂等解锁 Windows 隐藏的卓越性能电源模式。</li>
+              <li>修复页面切换与动态内容高度变化后滚动条偶发无法恢复及鼠标滚轮失效的问题。</li>
+            </ul>
+          </article>
+
+          <!-- v1.3.1 -->
+          <article class="release-card">
+            <div class="release-header">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.3.1</h3>
+              </div>
+              <div class="release-meta">
+                <time datetime="2026-12-06">2026-12-06</time>
+                <a href="https://github.com/RafaelSu8/hardware-monitor/releases/tag/v1.3.1" target="_blank" rel="noopener noreferrer">Release 详情 →</a>
+              </div>
+            </div>
+            <ul class="release-notes">
+              <li>进程页面默认折叠子进程，列表更清爽，支持一键全部展开/折叠，搜索关键字时自动展开匹配项。</li>
+              <li>修复深色模式下告警规则页表头背景溢出问题，并统一排查同类表头渲染细节。</li>
+              <li>修复存储空间分析中点击「选择目录」偶发导致界面未响应的问题。</li>
+            </ul>
+          </article>
+
+          <!-- v1.3.0 -->
+          <article class="release-card">
+            <div class="release-header">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.3.0</h3>
+              </div>
+              <div class="release-meta">
+                <time datetime="2026-12-06">2026-12-06</time>
+                <a href="https://github.com/RafaelSu8/hardware-monitor/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">Release 详情 →</a>
+              </div>
+            </div>
+            <ul class="release-notes">
+              <li>新增在线自动更新：启动后后台静默检查新版本，支持在设置页手动检查、稍后提醒或跳过指定版本。</li>
+              <li>升级包下载强制执行 HTTPS + 文件字节大小 + SHA-256 哈希值三重校验，支持下载进度展示与随时取消。</li>
+              <li>新增独立更新器 <code>updater.exe</code>，实现旧版安全备份、原子替换、异常失败自动回滚及驱动占用重启提示。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-row">
+            <span class="title-bar" aria-hidden="true"></span>
+            <h2>常见问题</h2>
+          </div>
+          <p class="section-desc">首次运行或遇到传感器无读数时，可按以下说明快速排查。</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary><span class="faq-q">为什么 CPU / 主板温度或风扇传感器显示 <code>N/A</code>（不可用）？</span></summary>
+            <div class="faq-body">
+              <p>Windows 下读取底层硬件温度、风扇转速与主板电压需要加载同目录下的传感器内核驱动（<code>Hardware Monitor.sys</code>）。若界面显示 <code>N/A</code> 或提示未检测到传感器，请按以下两步排查：</p>
+              <ol>
+                <li><strong>添加火绒白名单</strong>：火绒安全软件等防护工具默认可能静默拦截硬件监控驱动加载。请打开<strong>火绒安全软件 → 防护中心 / 信任区 → 添加文件夹</strong>，将 <code>Hardware Monitor</code> 所在的<strong>整个软件目录加入火绒白名单（信任区）</strong>。</li>
+                <li><strong>以管理员身份运行</strong>：确认解压后的 <code>Hardware Monitor.exe</code>、<code>Hardware Monitor.sys</code>、<code>updater.exe</code> 三个文件在同一文件夹内，右键点击 <code>Hardware Monitor.exe</code> 选择<strong>「以管理员身份运行」</strong>即可正常读取传感器。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary><span class="faq-q">软件支持哪些操作系统？系统配置要求是什么？</span></summary>
+            <div class="faq-body">
+              <p>仅支持 <strong>Windows 10 / Windows 11 64 位（x64）</strong>操作系统。不支持 32 位系统、Windows 7 / 8，也不支持 macOS 或 Linux。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-q">首次下载应该选 ZIP 压缩包还是单独的 <code>Hardware.Monitor.exe</code>？</span></summary>
+            <div class="faq-body">
+              <p>首次使用请下载 <code>Hardware.Monitor.v1.3.4.zip</code> 完整压缩包并完整解压。压缩包内包含主程序、底层传感器驱动 <code>Hardware Monitor.sys</code> 与独立在线更新器 <code>updater.exe</code>，三者放在同一目录才能保证驱动加载与后续一键在线更新正常工作。<code>Hardware.Monitor.exe</code> 单文件仅供已有完整目录的老版本手动覆盖升级或由内置更新器拉取使用。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary><span class="faq-q">软件是否完全免费？会不会联网上传我的硬件信息？</span></summary>
+            <div class="faq-body">
+              <p>软件<strong>完全免费、无广告、无后台常驻服务捆绑</strong>。所有硬件监控数据、SQLite 历史趋势数据库（<code>history.db</code>）与配置文件（<code>config.json</code>）均保存在本机 <code>%APPDATA%\HardwareMonitor\</code> 目录；导出的诊断报告默认自动脱敏主机名、用户名、MAC 地址与远端 IP。除检查 GitHub 官方版本清单（<code>version.json</code>）及用户主动开启的网络 Ping 检测外，不会向任何外部服务器发送数据。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-title-row">
+          <img src="./assets/logo.png" alt="" width="24" height="24">
+          <strong>Hardware Monitor</strong>
+          <span class="footer-ver">v1.3.4</span>
+        </div>
+        <p>免费、轻量、纯本地运行的 Windows 10/11 64 位硬件实时监控与诊断工具。</p>
+      </div>
+
+      <div class="footer-links" aria-label="开源仓库与问题反馈链接">
+        <a href="https://github.com/RafaelSu8/hardware-monitor" target="_blank" rel="noopener noreferrer">
+          GitHub 仓库
+        </a>
+        <a href="https://github.com/RafaelSu8/hardware-monitor/releases" target="_blank" rel="noopener noreferrer">
+          GitHub Releases 下载
+        </a>
+        <a href="https://github.com/RafaelSu8/hardware-monitor/issues" target="_blank" rel="noopener noreferrer">
+          Issues 问题反馈
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 原图放大预览弹窗 -->
+  <dialog class="lightbox" id="lightbox" aria-label="界面截图原图预览">
+    <div class="lightbox-bar">
+      <span class="lightbox-caption" id="lightboxCaption">界面预览</span>
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图预览">✕ 关闭</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="./assets/screenshots/overview.png" alt="系统概览页实机运行界面" width="1142" height="772">
+    </div>
+  </dialog>
+
+  <script src="./main.js" defer></script>
+</body>
+</html>
