@@ -259,11 +259,11 @@
             <span class="title-bar" aria-hidden="true"></span>
             <h2>软件真实界面</h2>
           </div>
-          <p class="section-desc">以下截图均由真机直接运行实采（Windows 11 · 双显示器 · Ryzen 9 9950X3D + RTX 5080 环境），点击图片可放大查看细节。</p>
+          <p class="section-desc">完整覆盖软件左侧导航全部 11 个功能页，以下截图均由 v1.3.4 正式版真机实采（Windows 11 · 双显示器 · Ryzen 9 9950X3D + RTX 5080 环境），点击图片可放大查看原图细节。</p>
         </div>
 
         <div class="shots-tabs-wrap">
-          <div class="shots-tablist" role="tablist" aria-label="软件界面截图切换">
+          <div class="shots-tablist" role="tablist" aria-label="软件界面截图切换（共 11 页）">
             <button
               class="shot-tab is-active"
               type="button"
@@ -272,21 +272,27 @@
               aria-selected="true"
               aria-controls="panel-overview"
               data-shot-target="overview"
-            >
-              系统概览页
-            </button>
+            >概览</button>
             <button
               class="shot-tab"
               type="button"
               role="tab"
-              id="tab-sensors"
+              id="tab-cpu"
               aria-selected="false"
-              aria-controls="panel-sensors"
+              aria-controls="panel-cpu"
               tabindex="-1"
-              data-shot-target="sensors"
-            >
-              传感器页
-            </button>
+              data-shot-target="cpu"
+            >CPU</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-gpu"
+              aria-selected="false"
+              aria-controls="panel-gpu"
+              tabindex="-1"
+              data-shot-target="gpu"
+            >GPU</button>
             <button
               class="shot-tab"
               type="button"
@@ -296,55 +302,145 @@
               aria-controls="panel-display"
               tabindex="-1"
               data-shot-target="display"
-            >
-              显示器页
-            </button>
+            >显示器</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-memory"
+              aria-selected="false"
+              aria-controls="panel-memory"
+              tabindex="-1"
+              data-shot-target="memory"
+            >内存</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-storage"
+              aria-selected="false"
+              aria-controls="panel-storage"
+              tabindex="-1"
+              data-shot-target="storage"
+            >存储</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-network"
+              aria-selected="false"
+              aria-controls="panel-network"
+              tabindex="-1"
+              data-shot-target="network"
+            >网络</button>
+            <span class="shot-tab-sep" aria-hidden="true"></span>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-processes"
+              aria-selected="false"
+              aria-controls="panel-processes"
+              tabindex="-1"
+              data-shot-target="processes"
+            >进程与启动</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-sensors"
+              aria-selected="false"
+              aria-controls="panel-sensors"
+              tabindex="-1"
+              data-shot-target="sensors"
+            >传感器</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-alerts"
+              aria-selected="false"
+              aria-controls="panel-alerts"
+              tabindex="-1"
+              data-shot-target="alerts"
+            >告警</button>
+            <button
+              class="shot-tab"
+              type="button"
+              role="tab"
+              id="tab-system"
+              aria-selected="false"
+              aria-controls="panel-system"
+              tabindex="-1"
+              data-shot-target="system"
+            >系统</button>
           </div>
 
           <div class="shots-panels">
-            <!-- 概览页 -->
+            <!-- 1. 概览 -->
             <figure class="shot-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
               <div class="shot-frame">
                 <img
                   src="./assets/screenshots/overview.png"
-                  alt="Hardware Monitor 系统概览页实机截图：展示 CPU、GPU、内存、温度、磁盘、上下行网速、峰值温度功耗条与实时历史曲线"
+                  alt="Hardware Monitor 概览页实机截图：展示 CPU、GPU、内存、温度、磁盘、上下行网速、峰值温度功耗条与实时历史曲线"
                   width="1142"
                   height="772"
                   loading="lazy"
                   data-lightbox-src="./assets/screenshots/overview.png"
-                  data-lightbox-alt="系统概览页实机运行界面"
+                  data-lightbox-alt="概览页实机运行界面"
                 >
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/overview.png" data-zoom-alt="系统概览页实机运行界面">
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/overview.png" data-zoom-alt="概览页实机运行界面">
                   点击放大查看原图
                 </button>
               </div>
               <figcaption class="shot-caption">
-                <strong>系统概览页</strong>：核心硬件使用率、温度、显存、磁盘余量与网络上下行速率一屏呈现，支持自定义卡片排序、分图/叠加模式、<code>1m</code>–<code>7d</code> 时段（含 <code>15m</code>）及窗口峰值温度与功耗标注。
+                <strong>概览</strong>：核心硬件使用率、温度、显存、磁盘余量与网络上下行速率一屏呈现，支持自定义卡片排序、分图/叠加模式、<code>1m</code>–<code>7d</code> 时段（含 <code>15m</code>）及窗口峰值温度与功耗标注。
               </figcaption>
             </figure>
 
-            <!-- 传感器页 -->
-            <figure class="shot-panel" id="panel-sensors" role="tabpanel" aria-labelledby="tab-sensors" hidden>
+            <!-- 2. CPU -->
+            <figure class="shot-panel" id="panel-cpu" role="tabpanel" aria-labelledby="tab-cpu" hidden>
               <div class="shot-frame">
                 <img
-                  src="./assets/screenshots/sensors.png"
-                  alt="Hardware Monitor 传感器详情与硬件健康页实机截图：展示 CPU/GPU/SSD 温度与功耗、风扇转速 RPM 及磁盘 SMART 健康状态"
+                  src="./assets/screenshots/cpu.png"
+                  alt="Hardware Monitor CPU 页实机截图：展示 AMD Ryzen 9 9950X3D 处理器规格、实时功耗、使用率环形表、带温度熔断保护的轻量压力自检及各核心使用率与频率"
                   width="1142"
                   height="772"
                   loading="lazy"
-                  data-lightbox-src="./assets/screenshots/sensors.png"
-                  data-lightbox-alt="传感器详情与硬件健康页实机运行界面"
+                  data-lightbox-src="./assets/screenshots/cpu.png"
+                  data-lightbox-alt="CPU 页实机运行界面"
                 >
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/sensors.png" data-zoom-alt="传感器详情与硬件健康页实机运行界面">
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/cpu.png" data-zoom-alt="CPU 页实机运行界面">
                   点击放大查看原图
                 </button>
               </div>
               <figcaption class="shot-caption">
-                <strong>传感器详情与硬件健康页</strong>：按温度与功耗、风扇转速、磁盘 SMART、电压与电流分栏列示当前值及最小/最大极值，支持实时搜索硬件或传感器名称。
+                <strong>CPU</strong>：展示处理器型号、核心/线程数、基准频率、接口、L3 缓存与实时功耗，内置带温度熔断保护（<code>75°C</code>–<code>95°C</code>）的轻量压力自检（可选线程数与时长）及各核心实时使用率与频率柱图。
               </figcaption>
             </figure>
 
-            <!-- 显示器页 -->
+            <!-- 3. GPU -->
+            <figure class="shot-panel" id="panel-gpu" role="tabpanel" aria-labelledby="tab-gpu" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/gpu.png"
+                  alt="Hardware Monitor GPU 页实机截图：展示 NVIDIA GeForce RTX 5080（影驰）板卡厂商识别、驱动与 VBIOS 版本、占用率、温度、功耗、核心/显存频率、风扇转速、显存占用及电源状态"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/gpu.png"
+                  data-lightbox-alt="GPU 页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/gpu.png" data-zoom-alt="GPU 页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>GPU</strong>：支持多实体 GPU 与虚拟适配器切换，自动通过 PCI 子系统厂商映射识别板卡品牌（如影驰），完整展示驱动、VBIOS、占用率、温度、实时/上限功耗、核心与显存频率、风扇转速、显存占用及电源状态。
+              </figcaption>
+            </figure>
+
+            <!-- 4. 显示器 -->
             <figure class="shot-panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display" hidden>
               <div class="shot-frame">
                 <img
@@ -361,7 +457,154 @@
                 </button>
               </div>
               <figcaption class="shot-caption">
-                <strong>显示器页</strong>：采用「参数信息 | 显示设置 | 屏幕工具」三子页布局，多屏快速切换查看分辨率、精确刷新率、物理尺寸与 PPI、色深、HDR/WCG、ICC 配置及 EDID 厂商信息；支持主显示器切换、多显模式与扩展拓扑保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节与交互式多屏排布拖动（15 秒高危自动回滚），以及全屏坏点/灰阶/拖影检测与 DDC/CI 调光。
+                <strong>显示器</strong>：采用「参数信息 | 显示设置 | 屏幕工具」三子页布局，多屏快速切换查看分辨率、精确刷新率、物理尺寸与 PPI、色深、HDR/WCG、ICC 配置及 EDID 厂商信息；支持主显示器切换、多显模式与扩展拓扑保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节与交互式多屏排布拖动（15 秒高危自动回滚），以及全屏坏点/灰阶/拖影检测与 DDC/CI 调光。
+              </figcaption>
+            </figure>
+
+            <!-- 5. 内存 -->
+            <figure class="shot-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/memory.png"
+                  alt="Hardware Monitor 内存页实机截图：展示物理内存使用率与已用/可用容量、虚拟内存页面文件占用、一键清理内存按钮及双通道 DDR5 物理内存条规格"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/memory.png"
+                  data-lightbox-alt="内存页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/memory.png" data-zoom-alt="内存页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>内存</strong>：直观呈现物理内存占用比例与已用/可用/总容量、虚拟内存（页面文件）状态，提供一键清理内存入口，并列出各插槽物理内存条的品牌、容量、DDR 规格与运行频率。
+              </figcaption>
+            </figure>
+
+            <!-- 6. 存储 -->
+            <figure class="shot-panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/storage.png"
+                  alt="Hardware Monitor 存储页实机截图：包含磁盘与健康、空间分析、安全清理三子页，展示实时读写速率、NVMe SSD 健康状态与温度、已用磨损度及各分区容量占用"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/storage.png"
+                  data-lightbox-alt="存储页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/storage.png" data-zoom-alt="存储页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>存储</strong>：集成「磁盘与健康 | 空间分析 | 安全清理」三子页，实时监控总读写速率、物理硬盘接口类型、健康状态、温度与已用磨损度，按分区展示容量占比并可一键跳转完整 SMART 传感器详情。
+              </figcaption>
+            </figure>
+
+            <!-- 7. 网络 -->
+            <figure class="shot-panel" id="panel-network" role="tabpanel" aria-labelledby="tab-network" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/network.png"
+                  alt="Hardware Monitor 网络页实机截图：展示实时下载/上传速率与累计流量、多时段网络速率历史曲线，以及支持默认网关与公共 DNS 探测的网络延迟与丢包监控（Ping）面板"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/network.png"
+                  data-lightbox-alt="网络页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/network.png" data-zoom-alt="网络页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>网络</strong>：实时统计下载/上传速率与累计流量，提供支持 <code>1m</code>–<code>7d</code> 时段切换与暂停的网络速率曲线，并内置默认网关及自定义目标的 Ping 延迟、抖动与丢包率实时探测工具。
+              </figcaption>
+            </figure>
+
+            <!-- 8. 进程与启动 -->
+            <figure class="shot-panel" id="panel-processes" role="tabpanel" aria-labelledby="tab-processes" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/processes.png"
+                  alt="Hardware Monitor 进程与启动页实机截图：包含进程资源树、网络连接、开机启动项三子页，展示树形/平铺切换、关键词搜索、按 CPU%/内存/PID 排序及结束选中进程控制"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/processes.png"
+                  data-lightbox-alt="进程与启动页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/processes.png" data-zoom-alt="进程与启动页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>进程与启动</strong>：聚合「进程资源树 | 网络连接 | 开机启动项」三子页，支持树形分组与平铺排行切换、关键词过滤、按 CPU%/内存/PID 排序、快速展开折叠以及管理选中进程与开机自启项。
+              </figcaption>
+            </figure>
+
+            <!-- 9. 传感器 -->
+            <figure class="shot-panel" id="panel-sensors" role="tabpanel" aria-labelledby="tab-sensors" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/sensors.png"
+                  alt="Hardware Monitor 传感器页实机截图：展示 CPU/GPU/SSD 温度与功耗、风扇转速 RPM 及磁盘 SMART 健康状态与当前/最小/最大极值"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/sensors.png"
+                  data-lightbox-alt="传感器页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/sensors.png" data-zoom-alt="传感器页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>传感器</strong>：按温度与功耗、风扇转速、磁盘 SMART、电压与电流分栏列示当前值及最小/最大极值，覆盖 CPU、GPU 与 NVMe SSD 全套硬件传感器，支持实时搜索筛选。
+              </figcaption>
+            </figure>
+
+            <!-- 10. 告警 -->
+            <figure class="shot-panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/alerts.png"
+                  alt="Hardware Monitor 告警页实机截图：包含实时与规则、硬件异常日志双子页，展示托盘通知与静音选项、当前无告警正常状态以及 6 项可自定义阈值与冷却时长的告警规则"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/alerts.png"
+                  data-lightbox-alt="告警页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/alerts.png" data-zoom-alt="告警页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>告警</strong>：提供「实时与规则 | 硬件异常日志」双子页，支持托盘系统通知、提示音、全局静音与模拟告警演示；可独立启停并配置 CPU/GPU 温度与使用率、内存及磁盘空间 6 项阈值、持续时间与冷却规则（图示为真机无告警触发时的正常状态）。
+              </figcaption>
+            </figure>
+
+            <!-- 11. 系统 -->
+            <figure class="shot-panel" id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
+              <div class="shot-frame">
+                <img
+                  src="./assets/screenshots/system.png"
+                  alt="Hardware Monitor 系统页实机截图：展示电源计划切换与 CPU+GPU 实时/累计/峰值功耗统计、Windows 11 操作系统与硬件配置摘要，以及保存配置图 PNG 和复制配置摘要按钮"
+                  width="1142"
+                  height="772"
+                  loading="lazy"
+                  data-lightbox-src="./assets/screenshots/system.png"
+                  data-lightbox-alt="系统页实机运行界面"
+                >
+                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/system.png" data-zoom-alt="系统页实机运行界面">
+                  点击放大查看原图
+                </button>
+              </div>
+              <figcaption class="shot-caption">
+                <strong>系统</strong>：实时统计 CPU+GPU 合计功耗、本次会话累计电量与均值/峰值功耗，支持一键切换 Windows 电源计划，完整汇总操作系统与本机硬件配置，并支持导出配置图（PNG）或一键复制配置摘要。
               </figcaption>
             </figure>
           </div>
