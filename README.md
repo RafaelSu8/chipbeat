@@ -22,9 +22,9 @@
 
 ## 下载 / Download
 
-请前往 [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest) 下载 `ChipBeat-v1.0.0.zip`，解压后直接运行 `ChipBeat.exe` 即可（`ChipBeat.exe`、`ChipBeat.sys`、`updater.exe` 三个文件需放在同一文件夹）。
+请前往 [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest) 下载 `ChipBeat-v1.0.1.zip`，解压后直接运行 `ChipBeat.exe` 即可（`ChipBeat.exe`、`ChipBeat.sys`、`updater.exe` 三个文件需放在同一文件夹）。
 
-Download `ChipBeat-v1.0.0.zip` from [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest), extract it, and run `ChipBeat.exe` (keep `ChipBeat.exe`, `ChipBeat.sys`, and `updater.exe` in the same folder).
+Download `ChipBeat-v1.0.1.zip` from [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest), extract it, and run `ChipBeat.exe` (keep `ChipBeat.exe`, `ChipBeat.sys`, and `updater.exe` in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
 - 首次运行需管理员权限以加载传感器驱动 / Administrator rights are required on first run to load the sensor driver
@@ -33,6 +33,13 @@ Download `ChipBeat-v1.0.0.zip` from [Releases](https://github.com/RafaelSu8/chip
 > 维护备注：仓库根目录保留旧版升级桥清单 `version.json`（专供历史 Hardware Monitor v1.3.x 客户端平滑升级至芯跳），芯跳 v1.0.0+ 正式清单为 `chipbeat-version.json`。
 
 ## 更新说明 / Changelog
+
+### v1.0.1（全新品牌图标 · 一笔芯跳 C 深蓝黑）
+
+- 全新品牌图标全端焕新：全面替换改名前沿用的旧图标，启用全新「一笔芯跳 C · 深蓝黑」图标（方案 F 深蓝黑），完整内置 9 帧多尺寸（`16/20/24/32/40/48/64/128/256px`）独立小尺寸光学补偿，覆盖 EXE 文件、任务栏、系统托盘、窗口标题栏、侧栏品牌标与官网 Logo / Favicon。
+  Brand-new deep blue-black "Monoline Pulse-C" icon across EXE, taskbar, system tray, window titlebar, sidebar, and website, with 9 optical-compensated frames (`16–256px`).
+- 纯视觉升级、无功能改动：底层驱动 `ChipBeat.sys` 与更新器 `updater.exe` 保持原样，现有 `v1.0.0` 用户可直接通过应用内一键在线更新无损升级。
+  Icon-only visual release with no functional changes; `ChipBeat.sys` and `updater.exe` are unchanged and existing `v1.0.0` users can update in-app seamlessly.
 
 ### v1.0.0（更名新起点 · 芯跳 ChipBeat）
 
