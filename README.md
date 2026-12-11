@@ -1,8 +1,10 @@
-# Hardware Monitor / 硬件监控
+# 芯跳 ChipBeat
 
-> 一款 Windows 桌面硬件监控工具：实时查看 CPU / GPU 温度与占用、内存、磁盘、显示器与传感器状态，管理进程与启动项，分析磁盘空间，支持告警规则、电源计划管理与在线自动更新。
+> 原名 **Hardware Monitor / 硬件监控**，现正式更名为 **芯跳 ChipBeat**（版本号自 `v1.0.0` 重新起算）。
 >
-> A Windows desktop hardware monitor: watch CPU / GPU temperature and usage, memory, disk, display and sensor status in real time, manage processes and startup items, analyze disk space, set alert rules, manage power plans, and update itself online.
+> 一款 Windows 桌面硬件实时监控与屏幕诊断工具：实时查看 CPU / GPU 温度与功耗、显卡厂商、内存、磁盘、多显示器与传感器状态，管理进程与启动项，分析与安全清理磁盘空间，支持告警规则、电源计划管理与在线自动更新。
+>
+> Formerly **Hardware Monitor**, now renamed **ChipBeat** (starting fresh at `v1.0.0`). A lightweight, portable Windows desktop hardware telemetry and display diagnostics tool with CPU/GPU temps & power, PCI subvendor detection, memory/storage/network/sensor monitoring, process & startup management, alert rules, power plans, and verified online auto-update.
 
 ## 功能 / Features
 
@@ -11,7 +13,7 @@
 - 浮窗与托盘体验 / Overlays & Tray：OSD 与迷你浮窗支持跨屏负坐标拖动、四角停靠、防重叠避让、迷你点击穿透（Alt+Shift+M）与自定义指标，系统托盘支持实时数字温度图标
 - 历史趋势与诊断工具 / Trends & Diagnostics：概览图表支持 15m 档位、使用率/温度/功耗切换及峰值标注；内置网络延迟/丢包监控（Ping）、一键导出硬件配置长图（PNG）及带温度熔断的多核 CPU 压力自检
 - 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
-- 存储空间分析 / Storage analysis：磁盘占用一览与目录空间分析
+- 存储空间分析 / Storage analysis：磁盘占用一览、目录空间分析与保守安全的磁盘清理
 - 电源与系统信息 / Power & System：切换电源方案、一键解锁 Windows 卓越性能模式、会话能耗估算与配置摘要/诊断报告导出
 - 告警规则 / Alert rules：温度、占用率、磁盘空间阈值告警，可设持续时间与冷却时间
 - 在线自动更新 / Online auto-update：启动静默检查新版，设置页可手动检查、稍后提醒、跳过此版本，下载 SHA-256 校验，失败自动回滚
@@ -20,13 +22,28 @@
 
 ## 下载 / Download
 
-请下载 `Hardware Monitor v1.3.4.zip`，解压后直接运行 `Hardware Monitor.exe` 即可（三个文件需放在同一文件夹）。
-Download `Hardware Monitor v1.3.4.zip`, extract it, and run `Hardware Monitor.exe` (keep the three files in the same folder).
+请前往 [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest) 下载 `ChipBeat-v1.0.0.zip`，解压后直接运行 `ChipBeat.exe` 即可（`ChipBeat.exe`、`ChipBeat.sys`、`updater.exe` 三个文件需放在同一文件夹）。
+
+Download `ChipBeat-v1.0.0.zip` from [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest), extract it, and run `ChipBeat.exe` (keep `ChipBeat.exe`, `ChipBeat.sys`, and `updater.exe` in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
-- 首次运行需管理员权限以加载驱动 / Administrator rights are required on first run to load the driver
+- 首次运行需管理员权限以加载传感器驱动 / Administrator rights are required on first run to load the sensor driver
+- 老版本（Hardware Monitor v1.3.0–v1.3.4）用户可通过应用内在线更新直接无缝升级至芯跳 ChipBeat v1.0.0；首次启动会自动更名为 `ChipBeat.exe` / `ChipBeat.sys` 并无损迁移配置至 `%APPDATA%\ChipBeat\`（旧目录 `%APPDATA%\HardwareMonitor\` 保留供回滚）。
+
+> 维护备注：仓库根目录保留旧版升级桥清单 `version.json`（专供历史 Hardware Monitor v1.3.x 客户端平滑升级至芯跳），芯跳 v1.0.0+ 正式清单为 `chipbeat-version.json`。
 
 ## 更新说明 / Changelog
+
+### v1.0.0（更名新起点 · 芯跳 ChipBeat）
+
+- 品牌焕新与新起点：原「硬件监控 Hardware Monitor」正式更名为「芯跳 ChipBeat」，版本号重新起算为 `v1.0.0`；窗口标题、侧栏品牌、托盘提示（随中英文自动切换）、关于页、诊断报告（HTML/PDF/CSV）与硬件配置长图全面同步，发布文件统一为无空格的 `ChipBeat.exe` / `ChipBeat.sys` / `ChipBeat-v1.0.0.zip`。
+  Rebranded from Hardware Monitor to ChipBeat (`v1.0.0`) across UI, tray tooltip, About card, diagnostic reports, and hardware spec cards, with clean space-free release assets (`ChipBeat.exe`, `ChipBeat.sys`, `ChipBeat-v1.0.0.zip`).
+- 首次启动自改名与配置无损迁移（C1）：老用户在线升级后首次启动自动将本地 `Hardware Monitor.exe` / `.sys` 原子更名为 `ChipBeat.exe` / `ChipBeat.sys`，同步修正桌面快捷方式与开机自启注册表项，并将 `%APPDATA%\HardwareMonitor\` 下的配置、历史库与多屏扩展拓扑无损复制至 `%APPDATA%\ChipBeat\`（旧目录完整保留，失败自动回退）。
+  Added first-launch self-rename helper (renaming legacy exe/sys and updating shortcuts & HKCU Run autostart) and non-destructive C1 data migration to `%APPDATA%\ChipBeat\` with automatic fallback.
+- 双清单在线更新与动态驱动名：新版独立读取 `chipbeat-version.json`，并按当前运行可执行文件名动态推导驱动 `.sys` 路径。
+  Switched ChipBeat v1.0.0+ to `chipbeat-version.json` and dynamic driver filename resolution matching the running executable.
+
+<!-- 以下为曾用名 Hardware Monitor / 硬件监控 时期历史版本记录 -->
 
 ### v1.3.4
 
