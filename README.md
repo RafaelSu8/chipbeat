@@ -10,7 +10,7 @@
 
 - 传感器监控 / Sensor monitoring：CPU / GPU 温度、占用率、显卡板卡厂商识别（PCI Subvendor）、内存、磁盘、风扇等实时数据
 - 显示器设置与屏幕工具 / Display Settings & Screen Tools：「参数信息 | 显示设置 | 屏幕工具」三子页，支持多屏拓扑预览与拖动排布、主显示器/多显模式切换与扩展配置保存恢复、分辨率/方向/缩放/文字大小调节、15 秒自动回滚保护、ICC/EDID 信息、三套全屏检测工具与 DDC/CI 亮度对比度调节
-- 浮窗与托盘体验 / Overlays & Tray：OSD 与迷你浮窗支持跨屏负坐标拖动、四角停靠、防重叠避让、迷你点击穿透（Alt+Shift+M）与自定义指标，系统托盘支持实时数字温度图标
+- 浮窗与托盘体验 / Overlays & Tray：支持托盘左键单击打开并置前主窗（保留最大化状态与 250ms 双击防抖），OSD 与迷你浮窗支持跨屏负坐标拖动、四角停靠、防重叠避让、迷你点击穿透（Alt+Shift+M）与自定义指标，系统托盘支持实时数字温度图标
 - 历史趋势与诊断工具 / Trends & Diagnostics：概览图表支持 15m 档位、使用率/温度/功耗切换及峰值标注；内置网络延迟/丢包监控（Ping）、一键导出硬件配置长图（PNG）及带温度熔断的多核 CPU 压力自检
 - 进程与启动 / Processes & Startup：查看进程树、结束进程、管理开机启动项
 - 存储空间分析 / Storage analysis：磁盘占用一览、目录空间分析与保守安全的磁盘清理
@@ -18,13 +18,13 @@
 - 告警规则 / Alert rules：温度、占用率、磁盘空间阈值告警，可设持续时间与冷却时间
 - 在线自动更新 / Online auto-update：启动静默检查新版，设置页可手动检查、稍后提醒、跳过此版本，下载 SHA-256 校验，失败自动回滚
 - 中英双语 / Bilingual：中文 / English 一键切换
-- 深色 / 浅色主题 / Dark & light themes
+- 纯白 / 纯黑 / 跟随系统三态主题 / Pure-white Light, Pure-black Dark & Follow-System real-time themes
 
 ## 下载 / Download
 
-请前往 [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest) 下载 `ChipBeat-v1.0.1.zip`，解压后直接运行 `ChipBeat.exe` 即可（`ChipBeat.exe`、`ChipBeat.sys`、`updater.exe` 三个文件需放在同一文件夹）。
+请前往 [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest) 下载 `ChipBeat-v1.0.2.zip`，解压后直接运行 `ChipBeat.exe` 即可（`ChipBeat.exe`、`ChipBeat.sys`、`updater.exe` 三个文件需放在同一文件夹）。
 
-Download `ChipBeat-v1.0.1.zip` from [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest), extract it, and run `ChipBeat.exe` (keep `ChipBeat.exe`, `ChipBeat.sys`, and `updater.exe` in the same folder).
+Download `ChipBeat-v1.0.2.zip` from [Releases](https://github.com/RafaelSu8/chipbeat/releases/latest), extract it, and run `ChipBeat.exe` (keep `ChipBeat.exe`, `ChipBeat.sys`, and `updater.exe` in the same folder).
 
 - 系统要求 / Requirements：Windows 10 / 11，64 位 / 64-bit
 - 首次运行需管理员权限以加载传感器驱动 / Administrator rights are required on first run to load the sensor driver
@@ -33,6 +33,15 @@ Download `ChipBeat-v1.0.1.zip` from [Releases](https://github.com/RafaelSu8/chip
 > 维护备注：仓库根目录保留旧版升级桥清单 `version.json`（专供历史 Hardware Monitor v1.3.x 客户端平滑升级至芯跳），芯跳 v1.0.0+ 正式清单为 `chipbeat-version.json`。
 
 ## 更新说明 / Changelog
+
+### v1.0.2（托盘左键唤起 · 主题跟随系统 · 纯白/纯黑双主题）
+
+- 托盘左键单击打开主界面：点击右下角系统托盘图标左键直接打开、还原并置前主窗口，隐藏前记住最大化（`zoomed`）状态不降级，内置 `250ms` 双击幂等防抖绝不反向隐藏，同时 100% 保持右键菜单顺序与全部功能。
+  Left-click the system tray icon to directly open, restore, and raise the main window (preserving maximized state across hide/restore with 250ms double-click debounce while keeping the right-click menu intact).
+- 主题新增「跟随系统」三态与 Windows 实时切换：设置页新增「浅色模式 / 深色模式 / 跟随系统」三态胶囊，采用 Win32 注册表事件监听（0% 待机 CPU），无需重启实时同步主窗、DWM 标题栏、迷你浮窗、OSD 与打开中的设置/帮助弹窗；老配置 `light`/`dark` 无损兼容。
+  Added 3-state theme selector (Light / Dark / Follow System) with event-driven Windows registry monitoring (0% idle CPU) that syncs the main window, DWM titlebar, Mini/OSD overlays, and open dialogs in real time without restart.
+- 浅色改纯白 / 深色改纯黑双主题焕新：浅色主画布升级为纯白（`#ffffff`），深色主画布升级为纯黑（`#000000`），全套 43 项语义色值与硬件配置长图 PNG 同步焕新，通过 WCAG AA 60/60 对比度校验；底层驱动 `ChipBeat.sys` 与更新器 `updater.exe` 保持不变，老用户可一键无损在线升级。
+  Upgraded palettes to Pure White (`#ffffff`) and Pure Black (`#000000`) across all 43 semantic tokens and PNG hardware cards (WCAG AA 60/60 pass); `ChipBeat.sys` and `updater.exe` are unchanged for seamless in-app update.
 
 ### v1.0.1（全新品牌图标 · 一笔芯跳 C 深蓝黑）
 
