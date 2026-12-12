@@ -1,0 +1,888 @@
+/* ==========================================================================
+   芯跳 ChipBeat · Graphite 重设计 · 交互脚本
+   1. 双语切换（默认中文，localStorage 记忆，html lang 同步）
+   2. 演示框 11 页截图 Tab（点击 / 键盘 / 功能卡直达）
+   3. 移动端导航
+   4. 原图 Lightbox
+   5. SHA-256 与 PowerShell 命令复制
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "chipbeat-graphite-lang";
+  var docEl = document.documentElement;
+  var prefersReduced =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ------------------------------------------------------------------
+     English copy
+     ------------------------------------------------------------------ */
+  var EN = {
+    "skip": "Skip to main content",
+    "ann.text": "v1.0.2 is out — tray left-click opens the main window, and themes now follow Windows",
+    "ann.link": "Read the changelog",
+    "ann.closeAria": "Dismiss announcement",
+
+    "brand.name": "ChipBeat",
+    "brand.aria": "ChipBeat",
+
+    "nav.primaryAria": "Primary",
+    "nav.features": "Features",
+    "nav.demo": "Screens",
+    "nav.download": "Download",
+    "nav.changelog": "Changelog",
+    "nav.faq": "FAQ",
+    "nav.langAria": "Switch language",
+    "nav.menuToggleAria": "Toggle navigation menu",
+    "nav.menuAria": "Mobile navigation",
+
+    "cta.getWindows": "Get for Windows",
+    "hero.line1": "Every heartbeat",
+    "hero.line2": "of your hardware.",
+    "hero.sub": "A lightweight, quiet hardware monitor for Windows. CPU and GPU temperatures and power, fans and sensors, display details, and storage health—the whole machine in one window. Fully local, zero telemetry.",
+    "hero.ctaSecondary": "Explore features",
+    "hero.meta": "Installer or portable · No account · Fully local",
+    "hero.graphicAria": "A glowing heartbeat waveform passing through the ChipBeat one-stroke C mark",
+
+    "demo.aria": "ChipBeat live screenshot viewer",
+    "demo.label": "Live screenshots",
+    "demo.source": "v1.0.2 · real captures, dark theme",
+    "demo.zoomAria": "Enlarge the current screenshot",
+    "demo.zoomLabel": "View full size",
+    "demo.tablistAria": "Switch between 11 live screenshots",
+
+    "shot.overview.tab": "Overview",
+    "shot.cpu.tab": "CPU",
+    "shot.gpu.tab": "GPU",
+    "shot.display.tab": "Display",
+    "shot.memory.tab": "Memory",
+    "shot.storage.tab": "Storage",
+    "shot.network.tab": "Network",
+    "shot.processes.tab": "Processes",
+    "shot.sensors.tab": "Sensors",
+    "shot.alerts.tab": "Alerts",
+    "shot.system.tab": "System",
+
+    "proof.aria": "Release numbers and what is new in v1.0.2",
+    "proof.eyebrow": "Real numbers · v1.0.2",
+    "metric.pages.label": "Functional pages",
+    "metric.pages.sub": "Overview to system",
+    "metric.themes.label": "Theme modes",
+    "metric.themes.sub": "Light · dark · system",
+    "metric.alerts.label": "Alert rules",
+    "metric.alerts.sub": "Threshold · duration · cooldown",
+    "metric.telemetry.label": "Telemetry",
+    "metric.telemetry.sub": "Local only · nothing uploaded",
+
+    "new.title": "New in v1.0.2",
+    "new1.title": "Tray left-click, straight in",
+    "new1.text": "Left-click the tray icon to open, restore, and focus the main window—its previous maximized state is kept.",
+    "new2.title": "Theme, three ways",
+    "new2.text": "Light, dark, or follow Windows. When Windows switches, the main window, mini window, OSD, and dialogs follow instantly.",
+    "new3.title": "Pure white, pure black",
+    "new3.text": "A pure-white light canvas and a pure-black dark canvas, with all 43 semantic colors and the config image refreshed together.",
+
+    "features.eyebrow": "Core capabilities · 8 modules",
+    "features.title": "Hardware, displays, and storage in one view",
+    "features.desc": "From CPU and GPU temperatures to fans, sensors, display details, process management, storage health, and in-app updates—every page shares the same light, dark, or system-following theme, with Chinese/English UI and an 880×600 minimum window.",
+
+    "f1.eyebrow": "Thermals & power",
+    "f1.title": "CPU and GPU temperatures and power",
+    "f1.desc": "Real-time temperatures, power, and clocks for your CPU and multiple GPUs—find the load bottleneck at a glance.",
+    "f1.b1": "Per-core clocks, package power, and a thermal trip self-test",
+    "f1.b2": "Multi-GPU support with PCI vendor mapping (GALAX, ASUS, MSI, and more)",
+    "f1.b3": "<code>1m</code>–<code>7d</code> trends (including <code>15m</code>) with peak markers for three metrics",
+    "f1.link": "Open the CPU screenshot",
+
+    "f2.eyebrow": "Displays & diagnostics",
+    "f2.title": "Display settings and a multi-screen toolbox",
+    "f2.desc": "Info, display settings, and screen tools—every display task in one place.",
+    "f2.b1": "Hot-plug handling plus EDID / HDR / ICC reading",
+    "f2.b2": "Primary display, display modes, saved topologies, and 15-second rollback",
+    "f2.b3": "Full-screen dead-pixel / grayscale / ghosting tests, DDC/CI brightness, and display numbering",
+    "f2.link": "Open the display screenshot",
+
+    "f3.eyebrow": "Fans & sensors",
+    "f3.title": "Fan speeds and the full sensor list",
+    "f3.desc": "Every cooling and sensor reading, with category and keyword filters.",
+    "f3.b1": "CPU / GPU / motherboard fan RPM with min / max records",
+    "f3.b2": "Temperatures, power, voltage, current, and NVMe / SATA SMART health",
+    "f3.link": "Open the sensors screenshot",
+
+    "f4.eyebrow": "Resources",
+    "f4.title": "Memory, disk, and network in real time",
+    "f4.desc": "Track memory, disks, and network traffic to find slowdowns fast.",
+    "f4.b1": "Memory and swap usage with confirm-before-cleanup",
+    "f4.b2": "Disk I/O, partition usage, and adapter throughput graphs",
+    "f4.b3": "Gateway and custom-target latency / packet loss (Ping)",
+    "f4.link": "Open the overview screenshot",
+
+    "f5.eyebrow": "Processes & startup",
+    "f5.title": "Process management and startup items",
+    "f5.desc": "Manage processes, connections, and startup entries without killing the wrong thing.",
+    "f5.b1": "Parent / child process tree with search, plus a flat view",
+    "f5.b2": "Linked TCP / UDP and startup entries; confirmation before ending a process",
+    "f5.link": "Open the processes screenshot",
+
+    "f6.eyebrow": "Overlays & tray",
+    "f6.title": "Mini window, tray, and OSD",
+    "f6.desc": "Keep an eye on things from the desktop or tray—no need to switch back to the main window.",
+    "f6.b1": "Left-click the tray icon to open, restore, and focus the main window",
+    "f6.b2": "Cross-display dragging, edge clamping, and overlap avoidance for the mini window and OSD",
+    "f6.b3": "Click-through (<code>Alt+Shift+M</code>) and custom layout metrics",
+    "f6.link": "See what's new in v1.0.2",
+
+    "f7.eyebrow": "Space & cleanup",
+    "f7.title": "Storage analysis and safe cleanup",
+    "f7.desc": "Scan large folders and reclaim space within a safe allowlist.",
+    "f7.b1": "Browse size and share by folder level",
+    "f7.b2": "Clean caches and redundant packages—recycle bin by default, protected folders excluded",
+    "f7.link": "Open the storage screenshot",
+
+    "f8.eyebrow": "Updates",
+    "f8.title": "Verified in-app updates",
+    "f8.desc": "Quietly checks for new versions and verifies every byte before upgrading.",
+    "f8.b1": "Check manually, remind later, or skip a specific version",
+    "f8.b2": "HTTPS, byte-size, and SHA-256 checks with atomic rollback in <code>updater.exe</code>",
+    "f8.link": "See how verification works",
+
+    "util.title": "Also built in",
+    "util.aria": "More built-in tools",
+    "util.meta": "Included in v1.0.2 · ready out of the box",
+    "util.1": "Threshold alert center with durations and cooldowns",
+    "util.2": "Unlock Windows Ultimate Performance in one click",
+    "util.3": "Export the hardware profile as a PNG",
+    "util.4": "Redacted HTML / PDF / CSV diagnostic reports",
+    "util.5": "Layout tuned down to an 880×600 window",
+    "util.6": "Light, dark, and system themes; Chinese and English UI",
+
+    "download.eyebrow": "Official release · SHA-256 verifiable",
+    "download.title": "Download free",
+    "download.desc": "The latest stable release is v1.0.2, hosted on GitHub Releases. All five published assets list SHA-256 checksums you can verify in PowerShell.",
+
+    "dl.latest": "Latest Release · v1.0.2",
+    "dl.os": "Windows 10 / 11 64-bit",
+    "dl.free": "Free · installer or portable",
+    "dl.title": "Get the official package",
+    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.2.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.2.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
+    "dl.releases": "Open GitHub Releases",
+    "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (39.3 MB)",
+    "dl.sideAria": "Setup and driver loading",
+    "dl.sideTitle": "Setup and driver loading",
+    "dl.tip": "The installer walks you through setup—no manual extraction needed. If you choose the portable ZIP, keep all three files in the same folder. For the first launch, right-click and choose “Run as administrator” so the low-level temperature and fan driver can load. If SmartScreen warns you or Huorong blocks the driver, see the <a href=\"#faq\">FAQ</a>.",
+    "dl.bundleLabel": "Inside the portable ZIP",
+    "dl.fileMain": "Main executable",
+    "dl.fileDriver": "Sensor kernel driver",
+    "dl.fileUpdater": "Standalone atomic updater",
+
+    "verify.aria": "SHA-256 file integrity verification",
+    "verify.title": "v1.0.2 file integrity (SHA-256)",
+    "verify.badge": "5 official assets, publicly verifiable",
+    "verify.installerSize": "50,986,168 bytes",
+    "verify.zipSize": "48,919,584 bytes",
+    "verify.exeSize": "41,237,254 bytes",
+    "verify.sysSize": "14,544 bytes",
+    "verify.updaterSize": "8,298,041 bytes",
+    "verify.psLabel": "PowerShell verification command (installer shown):",
+    "copy.copy": "Copy",
+    "copy.cmd": "Copy command",
+
+    "changelog.eyebrow": "Release history · v1.0.2 → v1.0.0 + pre-rename archive",
+    "changelog.title": "Changelog",
+    "changelog.desc": "The release history for v1.0.2, v1.0.1, and v1.0.0, plus the pre-rename v1.3.x archive. Full assets and notes live on GitHub Releases.",
+    "changelog.latest": "Current stable",
+    "changelog.details": "Release notes",
+    "changelog.archiveTitle": "Pre-rename archive · v1.3.x",
+
+    "rel.102.1": "<strong>Left-click on the tray icon opens the main window</strong>: a left click on the notification-area icon opens, restores, and brings the main window to the front. The maximized (<code>zoomed</code>) state is remembered before hiding, a built-in <code>250ms</code> debounce makes double clicks idempotent, and the right-click menu keeps its original order and full feature set.",
+    "rel.102.2": "<strong>New tri-state theme with live system sync</strong>: Settings gains a three-way control—Light / Dark / Follow system. A Win32 registry-based watcher (0% idle CPU) listens for Windows light/dark changes and updates the main window, DWM title bar, mini window, OSD, and settings/help dialogs instantly, with no restart.",
+    "rel.102.3": "<strong>Pure-white light and pure-black dark themes</strong>: the light canvas is now pure white (<code>#ffffff</code> + <code>#fafafa</code> cards + <code>#f5f6f8</code> sidebar), and the dark canvas pure black (<code>#000000</code> + <code>#111111</code> cards + <code>#0a0a0a</code> sidebar). All 43 semantic colors and the hardware-profile PNG export were refreshed together, validated against a 60/60 WCAG AA contrast matrix.",
+    "rel.102.4": "<strong>Lossless upgrades from older configs</strong>: existing <code>light</code> / <code>dark</code> preferences carry over untouched, and switching to Follow system with the same visual state causes no flash. The <code>ChipBeat.sys</code> driver and <code>updater.exe</code> are unchanged; users on <code>v1.0.0</code> / <code>v1.0.1</code> can upgrade in-app.",
+
+    "rel.101.1": "<strong>New brand icon “One-Stroke ChipBeat C · Deep Navy Black” across every surface</strong>: replaces the pre-rename icon with a deep navy-black rounded square, a continuous white C, and an ice-cyan ECG pulse. Nine hand-tuned sizes (<code>16 / 20 / 24 / 32 / 40 / 48 / 64 / 128 / 256px</code>) cover the EXE resource, taskbar, tray, title bar, sidebar brand, and site logo / favicon.",
+    "rel.101.2": "<strong>A visual refresh only—no behavior changes</strong>: the <code>ChipBeat.sys</code> sensor driver, standalone <code>updater.exe</code>, and all monitoring, multi-display, and redacted-export logic are unchanged; <code>v1.0.0</code> users can update in-app to <code>v1.0.1</code>.",
+
+    "rel.100.1": "<strong>The new brand “芯跳 ChipBeat” launches</strong>: new Chinese/English identity and version numbering restarting at <code>v1.0.0</code>. The window title, sidebar brand, tray tooltips (which follow the app language), About page, diagnostic reports (HTML / PDF / CSV), and hardware-profile image all switch over; release files use space-free names <code>ChipBeat.exe</code>, <code>ChipBeat.sys</code>, and <code>ChipBeat-v1.0.0.zip</code>.",
+    "rel.100.2": "<strong>Lossless upgrades and automatic migration</strong>: after an in-app update from <code>v1.3.x</code>, the first launch atomically renames the local executable and driver to <code>ChipBeat.exe</code> / <code>ChipBeat.sys</code>, updates shortcuts and the startup registry entry, and copies existing settings, the SQLite history database, and multi-display topology into <code>%APPDATA%\\ChipBeat\\</code> without deleting the old folder (automatic rollback on failure).",
+    "rel.100.3": "<strong>Standalone version manifest and dynamic driver matching</strong>: starting with <code>v1.0.0</code>, the official <code>chipbeat-version.json</code> manifest enforces HTTPS + byte-size + SHA-256 checks, matches the <code>.sys</code> driver next to the running executable by name, and pairs with the new <code>updater.exe</code> for safe backups and atomic rollback.",
+    "rel.100.4": "<strong>All core capabilities carry over</strong>: the three-tab display toolbox (info / settings / screen tools) with 15-second automatic rollback, PCI vendor mapping for GPU board partners, the <code>880×600</code> minimum-window layout, single-threaded LHM sampling, exit handle cleanup, and OSD / mini-window cross-display dragging with click-through all remain.",
+
+    "rel.134.1": "<strong>Display settings and screen tools get a major upgrade</strong>: the Display page becomes three tabs—info / display settings / screen tools—adding primary-display switching, duplicate / extend / single-screen modes, saved and restorable extension topologies, resolution / custom resolution / orientation / scaling / text-size controls, interactive multi-display arrangement, and 15-second automatic rollback.",
+    "rel.134.2": "<strong>GPU vendor detection and minimum-window layout</strong>: PCI subsystem vendor mapping (GALAX, ASUS, MSI, and more) now shows the board partner on the GPU page; the <code>880×600</code> layout now fits the overview time switch, CPU stress-test trip points, and the four-column storage analysis.",
+    "rel.134.3": "<strong>Stability and crash fixes</strong>: resolves a fatal <code>Tcl_AsyncDelete</code> crash caused by cross-thread GC after power-plan refresh and settings dialogs; sampling now runs single-threaded on the LHM main thread, dialog and widget teardown is complete, and Tk handles are released recursively on exit, with a regression test for leftover handles.",
+    "rel.134.4": "<strong>Real-mouse dragging for OSD and the mini window</strong>: removes the modal focus grab in Settings that swallowed mouse events on sibling overlays, fixing unresponsive dragging, context menus, and the <code>✕</code> close button; adds an orphan-window guard to the startup timer and softer multi-display edge clamping (a top-edge drop now snaps to that display instead of jumping back to the primary screen).",
+
+    "rel.133.1": "<strong>Overlay upgrade (OSD and mini window)</strong>: fixes the first-open position at <code>(0, 0)</code> and broken dragging, migrating old coordinates to the primary display’s top-right; adds cross-display negative-coordinate dragging, corner snapping, precise X/Y positioning, and automatic overlap avoidance when both overlays are open, plus mini-window click-through (<code>Alt+Shift+M</code>), horizontal/vertical OSD layouts, custom metrics, and memory GB / live network speed in the mini window.",
+    "rel.133.2": "<strong>Display screen toolbox</strong>: the Display page becomes two tabs—info / screen tools—adding ICC profile reading, hot-plug refresh, three full-screen test tools (dead pixels / backlight bleed, grayscale banding, high-refresh ghosting), DDC/CI hardware brightness and contrast (with a laptop WMI fallback), refresh-rate switching with 15-second automatic rollback, and one-click display numbering.",
+    "rel.133.3": "<strong>Everyday monitoring improvements</strong>: a live temperature icon in the system tray (off / CPU / GPU), a new <code>15m</code> history range, and overview charts with usage / temperature / power switching plus peak temperature and power markers for the selected window.",
+    "rel.133.4": "<strong>Three diagnostics additions</strong>: network latency / packet-loss (Ping) monitoring for the default gateway and custom targets, one-click dark/light hardware-profile PNG export on the System page, and a lightweight multi-core CPU stress self-test with thermal trip protection and low-priority, non-blocking scheduling.",
+
+    "rel.132.1": "Adds a dedicated Display page with topology preview, resolution and exact refresh rate, color depth and HDR/WCG, connection type, DPI scaling, and EDID physical size and manufacture date—also written into the System page, config summary, and HTML / PDF / CSV diagnostic reports.",
+    "rel.132.2": "The power-plan card on the System page gains a one-click Ultimate Performance unlock for Windows’ hidden power mode, applied idempotently.",
+    "rel.132.3": "Fixes an occasional scrollbar not restoring after page changes or dynamic height changes, and mouse-wheel input stopping.",
+
+    "rel.131.1": "Child processes are collapsed by default for a cleaner list, with expand/collapse-all and automatic expansion of search matches.",
+    "rel.131.2": "Fixes a table-header background overflow on the alert-rules page in dark mode, with a sweep for similar header rendering issues.",
+    "rel.131.3": "Fixes an occasional UI freeze when choosing a folder in storage analysis.",
+
+    "rel.130.1": "Adds in-app automatic updates: a silent background check at startup, with manual checks in Settings, remind-later, and per-version skip.",
+    "rel.130.2": "Update downloads enforce HTTPS + file byte-size + SHA-256 verification, with progress display and cancel at any time.",
+    "rel.130.3": "Adds the standalone <code>updater.exe</code> for safe backups of the previous version, atomic replacement, automatic rollback on failure, and a restart prompt when the driver is in use.",
+
+    "faq.eyebrow": "Troubleshooting",
+    "faq.title": "FAQ",
+    "faq.desc": "If a sensor shows no reading on first run, start with the notes on the right. For anything else, open an issue on the GitHub repository.",
+    "faq.issues": "Report on GitHub Issues",
+    "faq.q1": "Why do CPU / motherboard temperatures or fan sensors show <code>N/A</code>?",
+    "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the kernel sensor driver in the same folder (<code>ChipBeat.sys</code>). If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Add a Huorong allowlist entry</strong>: security tools such as Huorong may block hardware-monitor drivers silently. Open <strong>Huorong Security → Protection Center / Trust Zone → Add folder</strong> and add the <strong>entire ChipBeat folder</strong> to the allowlist.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code>, <code>ChipBeat.sys</code>, and <code>updater.exe</code> are all present in the install folder; with the portable build, keep all three in the same folder after extracting. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
+    "faq.q2": "What should I do when Windows SmartScreen says “Windows protected your PC” on the installer or app's first run?",
+    "faq.a2": "<p>Neither the current installer nor <code>ChipBeat.exe</code> uses a commercial code-signing certificate, so SmartScreen may warn on first launch. Confirm the download comes from the official GitHub Releases and that the published <code>SHA-256</code> checksum above matches, then click <strong>“More info” → “Run anyway”</strong>.</p>",
+    "faq.q3": "Which operating systems are supported, and what are the requirements?",
+    "faq.a3": "<p>Windows 10 / Windows 11 64-bit (x64) only. 32-bit systems, Windows 7 / 8, macOS, and Linux are not supported.</p>",
+    "faq.q4": "First install: the installer, the portable ZIP, or the standalone <code>ChipBeat.exe</code>?",
+    "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.2.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.2.zip</code> and keep the main executable, the low-level sensor driver <code>ChipBeat.sys</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
+    "faq.q5": "Is the app completely free? Does it upload my hardware information?",
+    "faq.a5": "<p>The app is <strong>completely free, ad-free, and bundles no background service</strong>. All monitoring data, the SQLite history database (<code>history.db</code>), and settings (<code>config.json</code>) stay in <code>%APPDATA%\\ChipBeat\\</code> on your PC. Exported diagnostic reports redact hostname, username, MAC address, and remote IPs by default. Apart from checking the official GitHub version manifest (<code>chipbeat-version.json</code>) and network Ping tests you start yourself, nothing is sent to any external server.</p>",
+
+    "footer.linksAria": "GitHub links",
+    "footer.title": "Light, transparent, fully local.",
+    "footer.desc": "Download v1.0.2—run the installer, or grab the portable ZIP and unzip.",
+    "footer.cta": "Download v1.0.2 on GitHub",
+    "footer.tagline": "A free, lightweight, fully local hardware monitor and diagnostics tool for Windows 10/11 64-bit.",
+    "footer.repo": "GitHub repository",
+    "footer.releases": "GitHub Releases",
+    "footer.issues": "Report an issue",
+    "footer.legal": "© 2026 Rafael Su · ChipBeat",
+
+    "lightbox.aria": "Screenshot preview",
+    "lightbox.caption": "Screenshot preview",
+    "lightbox.close": "Close",
+
+    "modal.eyebrow": "Get ChipBeat",
+    "modal.title": "Choose a download",
+    "modal.desc": "The installer is recommended—keep clicking Next and setup finishes. Prefer to unzip and run? Take the full portable ZIP.",
+    "modal.closeAria": "Close download dialog",
+    "modal.installer": "Install on Windows — free",
+    "modal.installerDesc": "Recommended · setup wizard walks you through it",
+    "modal.zip": "Download the full ZIP",
+    "modal.zipDesc": "Portable · extract to one folder and run",
+    "modal.note": "All files come from the official GitHub Releases; SHA-256 checksums are listed in the download section.",
+
+    "meta.title": "ChipBeat — Every heartbeat of your hardware | Windows hardware monitor",
+    "meta.description": "ChipBeat is a free, lightweight hardware monitor for Windows 10/11 64-bit. It tracks CPU and GPU temperatures and power with board-partner detection, fan speeds, memory, disk and network usage, processes, multi-display details and screen tools, mini window / tray / OSD status, storage analysis, and verified in-app updates—fully local."
+  };
+
+  /* ------------------------------------------------------------------
+     Screenshot metadata
+     ------------------------------------------------------------------ */
+  var SHOT_ORDER = [
+    "overview", "cpu", "gpu", "display", "memory", "storage",
+    "network", "processes", "sensors", "alerts", "system"
+  ];
+
+  var SHOT_META = {
+    overview: {
+      zh: {
+        name: "概览",
+        caption: "概览：实时呈现 CPU、GPU、内存、温度、磁盘余量与网络上下行速率，支持自定义卡片与 1m–7d 趋势。",
+        alt: "芯跳 ChipBeat 概览页实机截图：CPU、GPU、内存、温度、磁盘与网络速率的实时总览"
+      },
+      en: {
+        name: "Overview",
+        caption: "Overview: live CPU, GPU, memory, temperature, disk, and network readings, with custom cards and 1m–7d trends.",
+        alt: "ChipBeat Overview screenshot: a live summary of CPU, GPU, memory, temperatures, disks, and network throughput"
+      }
+    },
+    cpu: {
+      zh: {
+        name: "CPU",
+        caption: "CPU：处理器规格、分核频率与功耗，内置带 75°C–95°C 熔断保护的轻量压力自检。",
+        alt: "CPU 页实机截图：处理器规格、分核频率、功耗与压力自检"
+      },
+      en: {
+        name: "CPU",
+        caption: "CPU: processor specs, per-core clocks and power, plus a lightweight stress self-test with 75°C–95°C trip protection.",
+        alt: "CPU screenshot: processor specs, per-core clocks, power, and stress self-test"
+      }
+    },
+    gpu: {
+      zh: {
+        name: "GPU",
+        caption: "GPU：多 GPU 切换、板卡厂商识别、温度功耗、频率、风扇与显存占用。",
+        alt: "GPU 页实机截图：显卡型号、温度功耗、风扇与显存占用"
+      },
+      en: {
+        name: "GPU",
+        caption: "GPU: multi-GPU switching, board-partner detection, temperatures, power, clocks, fans, and VRAM.",
+        alt: "GPU screenshot: card model, temperatures, power, fans, and VRAM usage"
+      }
+    },
+    display: {
+      zh: {
+        name: "显示器",
+        caption: "显示器：参数信息、显示设置与屏幕工具三合一，覆盖 EDID、HDR、ICC 与坏点检测。",
+        alt: "显示器页实机截图：参数信息、显示设置与屏幕工具三子页"
+      },
+      en: {
+        name: "Display",
+        caption: "Display: info, display settings, and screen tools in one place—EDID, HDR, ICC, and dead-pixel checks.",
+        alt: "Display screenshot: info, display settings, and screen tools"
+      }
+    },
+    memory: {
+      zh: {
+        name: "内存",
+        caption: "内存：物理与虚拟内存占用、一键整理，以及每条内存的规格与频率。",
+        alt: "内存页实机截图：物理与虚拟内存占用及内存条规格"
+      },
+      en: {
+        name: "Memory",
+        caption: "Memory: physical and virtual memory usage, one-click cleanup, and per-module specs and speeds.",
+        alt: "Memory screenshot: physical and virtual memory usage and module specs"
+      }
+    },
+    storage: {
+      zh: {
+        name: "存储",
+        caption: "存储：实时读写、NVMe 健康、空间分析与安全清理三个子页。",
+        alt: "存储页实机截图：磁盘健康、空间分析与安全清理"
+      },
+      en: {
+        name: "Storage",
+        caption: "Storage: live I/O, NVMe health, space analysis, and safe cleanup across three tabs.",
+        alt: "Storage screenshot: drive health, space analysis, and safe cleanup"
+      }
+    },
+    network: {
+      zh: {
+        name: "网络",
+        caption: "网络：上下行速率、累计流量与自定义目标的延迟 / 丢包探测。",
+        alt: "网络页实机截图：上下行速率、累计流量与延迟监控"
+      },
+      en: {
+        name: "Network",
+        caption: "Network: up/down throughput, totals, and latency / packet-loss probes against custom targets.",
+        alt: "Network screenshot: throughput, totals, and latency monitoring"
+      }
+    },
+    processes: {
+      zh: {
+        name: "进程与启动",
+        caption: "进程与启动：进程资源树、网络连接与开机启动项，支持搜索与排序。",
+        alt: "进程与启动页实机截图：进程树、网络连接与开机启动项"
+      },
+      en: {
+        name: "Processes",
+        caption: "Processes: process tree, network connections, and startup items with search and sorting.",
+        alt: "Processes screenshot: process tree, connections, and startup items"
+      }
+    },
+    sensors: {
+      zh: {
+        name: "传感器",
+        caption: "传感器：温度、风扇、电压电流与 SMART 读数的完整清单与极值。",
+        alt: "传感器页实机截图：温度、风扇、电压与 SMART 读数"
+      },
+      en: {
+        name: "Sensors",
+        caption: "Sensors: the full list of temperatures, fans, voltage, current, and SMART readings, with min/max values.",
+        alt: "Sensors screenshot: temperatures, fans, voltage, and SMART readings"
+      }
+    },
+    alerts: {
+      zh: {
+        name: "告警",
+        caption: "告警：6 项阈值规则、持续时间与冷却期，托盘通知与异常日志。",
+        alt: "告警页实机截图：阈值规则、通知选项与异常日志"
+      },
+      en: {
+        name: "Alerts",
+        caption: "Alerts: six threshold rules with durations and cooldowns, tray notifications, and an anomaly log.",
+        alt: "Alerts screenshot: threshold rules, notifications, and the anomaly log"
+      }
+    },
+    system: {
+      zh: {
+        name: "系统",
+        caption: "系统：电源计划、CPU + GPU 功耗统计与配置摘要导出。",
+        alt: "系统页实机截图：电源计划、功耗统计与配置导出"
+      },
+      en: {
+        name: "System",
+        caption: "System: power plans, combined CPU + GPU power stats, and config summary export.",
+        alt: "System screenshot: power plans, power stats, and config export"
+      }
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     i18n
+     ------------------------------------------------------------------ */
+  var i18nEls = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+  i18nEls.forEach(function (el) {
+    el.__zhHTML = el.innerHTML;
+  });
+
+  var attrNames = ["aria-label", "alt", "title"];
+  var attrEls = Array.prototype.slice.call(
+    document.querySelectorAll("[data-i18n-aria-label], [data-i18n-alt], [data-i18n-title]")
+  );
+  attrEls.forEach(function (el) {
+    el.__zhAttrs = {};
+    attrNames.forEach(function (attr) {
+      var key = el.getAttribute("data-i18n-" + attr);
+      if (key) {
+        el.__zhAttrs[attr] = { key: key, value: el.getAttribute(attr) };
+      }
+    });
+  });
+
+  var titleEl = document.querySelector("title");
+  var metaDescEl = document.querySelector('meta[name="description"]');
+  var originalTitle = titleEl ? titleEl.textContent : "";
+  var originalDesc = metaDescEl ? metaDescEl.getAttribute("content") : "";
+
+  var lang = "zh";
+  try {
+    if (localStorage.getItem(STORAGE_KEY) === "en") lang = "en";
+  } catch (e) {}
+
+  var langZhBtn = document.getElementById("langZh");
+  var langEnBtn = document.getElementById("langEn");
+
+  function applyLang(next) {
+    lang = next === "en" ? "en" : "zh";
+    var isEn = lang === "en";
+
+    i18nEls.forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (isEn && typeof EN[key] === "string") {
+        el.innerHTML = EN[key];
+      } else {
+        el.innerHTML = el.__zhHTML;
+      }
+    });
+
+    attrEls.forEach(function (el) {
+      Object.keys(el.__zhAttrs).forEach(function (attr) {
+        var info = el.__zhAttrs[attr];
+        if (isEn && typeof EN[info.key] === "string") {
+          el.setAttribute(attr, EN[info.key]);
+        } else {
+          el.setAttribute(attr, info.value);
+        }
+      });
+    });
+
+    if (titleEl) titleEl.textContent = isEn ? EN["meta.title"] : originalTitle;
+    if (metaDescEl) metaDescEl.setAttribute("content", isEn ? EN["meta.description"] : originalDesc);
+
+    docEl.lang = isEn ? "en" : "zh-CN";
+    docEl.setAttribute("data-lang", lang);
+    docEl.classList.remove("i18n-pending");
+
+    if (langZhBtn) langZhBtn.setAttribute("aria-pressed", String(!isEn));
+    if (langEnBtn) langEnBtn.setAttribute("aria-pressed", String(isEn));
+
+    renderShot(currentShot);
+    resetCopyLabels();
+    if (liveRegion) liveRegion.textContent = "";
+
+    if (lightbox && lightbox.open) {
+      var lbMeta = SHOT_META[currentShot][lang] || SHOT_META[currentShot].zh;
+      lightboxCaption.textContent = lbMeta.name + " · 1142 × 772";
+      lightboxImg.alt = lbMeta.alt;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (e) {}
+
+    document.dispatchEvent(new CustomEvent("chipbeat:lang", { detail: { lang: lang } }));
+  }
+
+  /* ------------------------------------------------------------------
+     Screenshot tabs
+     ------------------------------------------------------------------ */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll(".demo-tab"));
+  var demoImg = document.getElementById("demoShot");
+  var demoCaption = document.getElementById("demoCaption");
+  var demoModule = document.getElementById("demoModule");
+  var demoIndex = document.getElementById("demoIndex");
+  var demoPanel = document.getElementById("demoPanel");
+  var currentShot = "overview";
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function renderShot(key) {
+    if (!SHOT_META[key]) return;
+    currentShot = key;
+    var meta = SHOT_META[key][lang] || SHOT_META[key].zh;
+    var idx = SHOT_ORDER.indexOf(key);
+    var src = "./assets/screenshots/" + key + ".png";
+
+    demoIndex.textContent = pad2(idx + 1) + " / " + SHOT_ORDER.length;
+    demoModule.textContent = meta.name;
+    demoCaption.textContent = meta.caption;
+    demoImg.alt = meta.alt;
+    if (demoImg.getAttribute("src") !== src) {
+      demoImg.setAttribute("src", src);
+    }
+
+    tabButtons.forEach(function (tab) {
+      var active = tab.getAttribute("data-tab") === key;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+
+    if (demoPanel) {
+      demoPanel.setAttribute("aria-labelledby", "shot-tab-" + key);
+    }
+  }
+
+  tabButtons.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      renderShot(tab.getAttribute("data-tab"));
+    });
+
+    tab.addEventListener("keydown", function (e) {
+      var nextIdx = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        nextIdx = (index + 1) % tabButtons.length;
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        nextIdx = (index - 1 + tabButtons.length) % tabButtons.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = tabButtons.length - 1;
+      }
+      if (nextIdx !== null) {
+        e.preventDefault();
+        renderShot(tabButtons[nextIdx].getAttribute("data-tab"));
+        tabButtons[nextIdx].focus();
+      }
+    });
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-goto-tab]")).forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var key = link.getAttribute("data-goto-tab");
+      renderShot(key);
+      var frame = document.getElementById("demo");
+      if (frame) {
+        frame.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      }
+      var activeTab = tabButtons.filter(function (tab) {
+        return tab.getAttribute("data-tab") === key;
+      })[0];
+      if (activeTab) {
+        window.setTimeout(function () {
+          activeTab.focus({ preventScroll: true });
+        }, prefersReduced ? 0 : 320);
+      }
+      if (window.history && history.replaceState) {
+        try {
+          history.replaceState(null, "", "#demo");
+        } catch (e) {}
+      }
+    });
+  });
+
+  // Warm the screenshot cache once the page is idle.
+  window.addEventListener("load", function () {
+    window.setTimeout(function () {
+      SHOT_ORDER.forEach(function (key) {
+        if (key === "overview") return;
+        var img = new Image();
+        img.src = "./assets/screenshots/" + key + ".png";
+      });
+    }, 400);
+  });
+
+  /* ------------------------------------------------------------------
+     Language switch
+     ------------------------------------------------------------------ */
+  if (langZhBtn) {
+    langZhBtn.addEventListener("click", function () {
+      applyLang("zh");
+    });
+  }
+  if (langEnBtn) {
+    langEnBtn.addEventListener("click", function () {
+      applyLang("en");
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Mobile navigation
+     ------------------------------------------------------------------ */
+  var navToggle = document.getElementById("navToggle");
+  var navMenu = document.getElementById("navMenu");
+
+  function closeMenu(restoreFocus) {
+    if (!navMenu || !navMenu.classList.contains("is-open")) return;
+    navMenu.classList.remove("is-open");
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) navToggle.focus();
+    }
+  }
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener("click", function () {
+      var open = navMenu.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    Array.prototype.slice.call(navMenu.querySelectorAll("a")).forEach(function (link) {
+      link.addEventListener("click", function () {
+        closeMenu(false);
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!navMenu.classList.contains("is-open")) return;
+      if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu(true);
+    });
+
+    var desktopQuery = window.matchMedia("(min-width: 1081px)");
+    if (desktopQuery.addEventListener) {
+      desktopQuery.addEventListener("change", function () {
+        if (desktopQuery.matches) closeMenu(false);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Lightbox
+     ------------------------------------------------------------------ */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  var lightboxCaption = document.getElementById("lightboxCaption");
+  var lightboxClose = document.getElementById("lightboxClose");
+  var demoZoom = document.getElementById("demoZoom");
+  var lastTrigger = null;
+
+  function openLightbox() {
+    var meta = SHOT_META[currentShot][lang] || SHOT_META[currentShot].zh;
+    var src = "./assets/screenshots/" + currentShot + ".png";
+    if (lightbox && typeof lightbox.showModal === "function") {
+      lightboxImg.src = src;
+      lightboxImg.alt = meta.alt;
+      lightboxCaption.textContent = meta.name + " · 1142 × 772";
+      lastTrigger = demoZoom;
+      if (!lightbox.open) lightbox.showModal();
+    } else {
+      window.open(src, "_blank", "noopener");
+    }
+  }
+
+  if (demoZoom) demoZoom.addEventListener("click", openLightbox);
+
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", function () {
+      if (lastTrigger) lastTrigger.focus();
+      lastTrigger = null;
+    });
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", function () {
+        lightbox.close();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Download dialog
+     ------------------------------------------------------------------ */
+  var downloadDialog = document.getElementById("downloadDialog");
+  var downloadClose = document.getElementById("downloadClose");
+  var downloadTriggers = Array.prototype.slice.call(
+    document.querySelectorAll("[data-open-download]")
+  );
+  var lastDownloadTrigger = null;
+
+  function openDownloadDialog(trigger) {
+    if (!downloadDialog || typeof downloadDialog.showModal !== "function") return false;
+    lastDownloadTrigger = trigger || document.activeElement;
+    if (!downloadDialog.open) downloadDialog.showModal();
+    document.body.classList.add("dialog-open");
+    var primary = downloadDialog.querySelector(".dl-option-primary");
+    if (primary && typeof primary.focus === "function") {
+      primary.focus({ preventScroll: true });
+    }
+    return true;
+  }
+
+  if (downloadDialog) {
+    downloadTriggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function (e) {
+        var opened = openDownloadDialog(trigger);
+        if (opened) e.preventDefault();
+      });
+    });
+
+    downloadDialog.addEventListener("click", function (e) {
+      if (e.target === downloadDialog) downloadDialog.close();
+    });
+
+    if (downloadClose) {
+      downloadClose.addEventListener("click", function () {
+        downloadDialog.close();
+      });
+    }
+
+    // Choosing an option launches the download in a new tab; close the dialog behind it.
+    Array.prototype.slice.call(downloadDialog.querySelectorAll(".dl-option")).forEach(function (option) {
+      option.addEventListener("click", function () {
+        window.setTimeout(function () {
+          if (downloadDialog.open) downloadDialog.close();
+        }, 60);
+      });
+    });
+
+    downloadDialog.addEventListener("close", function () {
+      document.body.classList.remove("dialog-open");
+      if (lastDownloadTrigger && typeof lastDownloadTrigger.focus === "function") {
+        lastDownloadTrigger.focus({ preventScroll: true });
+      }
+      lastDownloadTrigger = null;
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Copy SHA-256 / PowerShell
+     ------------------------------------------------------------------ */
+  var liveRegion = document.getElementById("liveRegion");
+  var copyButtons = Array.prototype.slice.call(
+    document.querySelectorAll(".copy-btn[data-copy-target], .copy-btn[data-copy-cmd]")
+  );
+
+  function copyLabelFor(btn) {
+    var key = btn.getAttribute("data-i18n") || "copy.copy";
+    if (lang === "en") return EN[key] || EN["copy.copy"];
+    return btn.__zhHTML || "复制";
+  }
+
+  function resetCopyLabels() {
+    copyButtons.forEach(function (btn) {
+      if (btn.__timer) {
+        window.clearTimeout(btn.__timer);
+        btn.__timer = 0;
+      }
+      btn.classList.remove("is-copied", "is-copy-error");
+      btn.textContent = copyLabelFor(btn);
+    });
+  }
+
+  function announce(message) {
+    if (!liveRegion) return;
+    liveRegion.textContent = liveRegion.textContent === message ? message + " " : message;
+  }
+
+  function markCopy(btn, ok) {
+    var isCmd = btn.hasAttribute("data-copy-cmd");
+    var copied = lang === "en" ? "Copied ✓" : "已复制 ✓";
+    var failed = lang === "en" ? "Copy failed" : "复制失败";
+    btn.textContent = ok ? copied : failed;
+    btn.classList.toggle("is-copied", ok);
+    btn.classList.toggle("is-copy-error", !ok);
+    announce(
+      ok
+        ? (lang === "en"
+            ? (isCmd ? "PowerShell command copied" : "SHA-256 checksum copied")
+            : (isCmd ? "已复制 PowerShell 校验命令" : "已复制 SHA-256 校验值"))
+        : (lang === "en"
+            ? "Copy failed—select the text and copy it manually"
+            : "自动复制失败，请手动选中并复制内容")
+    );
+    if (btn.__timer) window.clearTimeout(btn.__timer);
+    btn.__timer = window.setTimeout(function () {
+      btn.textContent = copyLabelFor(btn);
+      btn.classList.remove("is-copied", "is-copy-error");
+      btn.__timer = 0;
+    }, 1800);
+  }
+
+  function fallbackCopy(text, onDone, onFail) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
+    } finally {
+      document.body.removeChild(ta);
+    }
+    if (ok) onDone();
+    else onFail();
+  }
+
+  copyButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetId = btn.getAttribute("data-copy-target") || btn.getAttribute("data-copy-cmd");
+      var codeEl = document.getElementById(targetId);
+      if (!codeEl) return;
+      var text = codeEl.textContent.trim();
+      var done = function () { markCopy(btn, true); };
+      var fail = function () { markCopy(btn, false); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          fallbackCopy(text, done, fail);
+        });
+      } else {
+        fallbackCopy(text, done, fail);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Announcement bar dismiss (remembered per release version)
+     ------------------------------------------------------------------ */
+  var ANN_KEY = "chipbeat-graphite-ann-dismissed";
+  var annBar = document.getElementById("announcementBar");
+  var annClose = document.getElementById("announcementClose");
+
+  if (annBar && annClose) {
+    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.2";
+    try {
+      if (localStorage.getItem(ANN_KEY) === annVersion) {
+        docEl.classList.add("ann-dismissed");
+        annBar.hidden = true;
+      }
+    } catch (e) {}
+
+    annClose.addEventListener("click", function () {
+      docEl.classList.add("ann-dismissed");
+      annBar.hidden = true;
+      try {
+        localStorage.setItem(ANN_KEY, annVersion);
+      } catch (e) {}
+      document.dispatchEvent(new CustomEvent("chipbeat:layout"));
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Init
+     ------------------------------------------------------------------ */
+  applyLang(lang);
+})();

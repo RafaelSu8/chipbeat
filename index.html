@@ -1,1145 +1,952 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="pill" data-motion>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <title>芯跳 ChipBeat — Windows 硬件实时监控与屏幕诊断工具</title>
-  <meta name="description" content="芯跳（ChipBeat）是一款免费、轻量、免安装的 Windows 10/11 64 位系统监控工具，支持 CPU/GPU 温度与功耗及板卡厂商识别、风扇转速、内存/磁盘/网络监控、进程管理、多显示器参数/显示设置与屏幕检测工具、悬浮窗/托盘/OSD、存储空间分析与在线自动更新。">
+  <title>芯跳 ChipBeat — 听见硬件的每一次心跳｜Windows 硬件监控</title>
+  <meta name="description" content="芯跳（ChipBeat）是一款免费、轻量、纯净的 Windows 10/11 64 位系统监控工具，支持 CPU/GPU 温度与功耗及板卡厂商识别、风扇转速、内存/磁盘/网络监控、进程管理、多显示器参数/显示设置与屏幕检测工具、悬浮窗/托盘/OSD、存储空间分析与在线自动更新。">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://rafaelsu8.github.io/chipbeat/">
-  <meta name="theme-color" content="#f3f5f8">
   <link rel="icon" href="./assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./assets/logo.png">
+  <style>
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: grid;
+      place-items: center;
+      background: #000;
+    }
+  </style>
+  <noscript><style>.intro { display: none !important; }</style></noscript>
   <link rel="stylesheet" href="./styles.css">
   <script>
     (function () {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      document.documentElement.classList.add("m-enter");
-      window.setTimeout(function () {
-        document.documentElement.classList.add("m-enter-done");
-      }, 700);
+      try {
+        var lang = localStorage.getItem("chipbeat-graphite-lang");
+        if (lang === "en") {
+          document.documentElement.lang = "en";
+          document.documentElement.classList.add("i18n-pending");
+          window.setTimeout(function () {
+            document.documentElement.classList.remove("i18n-pending");
+          }, 1600);
+        }
+        if (localStorage.getItem("chipbeat-graphite-ann-dismissed") === "v1.0.2") {
+          document.documentElement.classList.add("ann-dismissed");
+        }
+      } catch (e) {}
     })();
   </script>
 </head>
 <body>
-  <!-- design-taste-frontend (Version B Light): kind=software | hero=centred(1142:772 uncropped) | light slate+cobalt (#f3f5f8 / #ffffff / #214f9c) | nav=centre | buttons=pill | bento + left-rail 11-tab console + 2x2 SHA + A-style FAQ & footer | zero external CDN -->
-  <a class="skip-link" href="#main-content">跳至主要内容</a>
+  <svg class="ambient-mask-svg" id="ambientMaskSvg" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="ambientMaskBlur" filterUnits="userSpaceOnUse" x="-40" y="-40" width="2000" height="1400" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="6"/>
+      </filter>
+      <mask id="ambientCardMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
+        <rect id="ambientMaskBg" x="0" y="0" width="1920" height="1080" fill="#ffffff"/>
+        <g id="ambientMaskHoles" filter="url(#ambientMaskBlur)"></g>
+      </mask>
+    </defs>
+  </svg>
+  <div class="ambient-glow" id="ambientGlow" aria-hidden="true"></div>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-core">
+      <svg class="intro-mark" viewBox="0 0 96 96" fill="none" focusable="false">
+        <path class="intro-arc" d="M76.2 29.0 A34 34 0 1 0 76.2 67.0" stroke="#464646" stroke-width="1.5" stroke-linecap="round" pathLength="360"/>
+        <path class="intro-pulse" d="M10 48H28l3.5 5 3.5-11 4 25 5-37 4.5 22 3.5 -4H86" stroke="#fafafa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" pathLength="240"/>
+      </svg>
+      <span class="intro-word">芯跳 ChipBeat</span>
+      <span class="intro-bar" aria-hidden="true"></span>
+    </div>
+  </div>
+  <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
 
-  <!-- 顶部固定仪器导航栏（nav--centre：左品牌、中导航、右胶囊下载与 GitHub） -->
-  <header class="site-header" id="top">
-    <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="芯跳 ChipBeat 首页">
-        <img class="brand-logo" src="./assets/logo.png" alt="芯跳 ChipBeat 图标" width="28" height="28">
-        <span class="brand-name">芯跳 ChipBeat</span>
-        <span class="brand-ver">v1.0.2</span>
+  <!-- 公告条 -->
+  <div class="announcement" id="announcementBar" data-ann-version="v1.0.2">
+    <div class="announcement-inner">
+      <span class="announcement-dot" aria-hidden="true"></span>
+      <span data-i18n="ann.text">v1.0.2 已发布 — 托盘左键直达主界面，主题新增跟随系统</span>
+      <a class="announcement-link" href="#changelog">
+        <span data-i18n="ann.link">查看更新日志</span>
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </a>
+      <button class="announcement-close" id="announcementClose" type="button" data-i18n-aria-label="ann.closeAria" aria-label="关闭公告条">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 
-      <nav class="site-nav" id="siteNav" aria-label="主导航">
-        <a href="#features">功能亮点</a>
-        <a href="#screenshots">真实界面</a>
-        <a href="#download">下载与校验</a>
-        <a href="#changelog">更新日志</a>
-        <a href="#faq">常见问题</a>
-        <a class="nav-ext-link" href="https://github.com/RafaelSu8/chipbeat" target="_blank" rel="noopener noreferrer">
-          GitHub
-          <svg class="m-arrow" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+  <!-- 浮动导航壳 -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <div class="nav-inner">
+        <a class="brand" href="#top" data-i18n-aria-label="brand.aria" aria-label="芯跳 ChipBeat">
+          <img class="brand-logo" src="./assets/logo.png" alt="" width="26" height="26">
+          <span class="brand-name" data-i18n="brand.name">芯跳 ChipBeat</span>
         </a>
-        <a class="btn btn-primary nav-mobile-cta" href="#download">
-          下载 v1.0.2
-          <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </nav>
 
-      <div class="header-actions">
-        <a class="btn btn-primary btn-sm header-dl-btn" href="#download">
-          下载 v1.0.2
-          <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <nav class="nav-links" data-i18n-aria-label="nav.primaryAria" aria-label="主导航">
+          <a href="#features" data-i18n="nav.features">功能</a>
+          <a href="#demo" data-i18n="nav.demo">界面</a>
+          <a href="#download" data-i18n="nav.download">下载</a>
+          <a href="#changelog" data-i18n="nav.changelog">更新日志</a>
+          <a href="#faq" data-i18n="nav.faq">常见问题</a>
+          <a class="nav-ext" href="https://github.com/RafaelSu8/chipbeat" target="_blank" rel="noopener noreferrer">
+            GitHub
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </nav>
+
+        <div class="lang-switch" role="group" data-i18n-aria-label="nav.langAria" aria-label="切换语言">
+          <button class="lang-btn" id="langZh" type="button" aria-pressed="true" aria-label="中文">中文</button>
+          <button class="lang-btn" id="langEn" type="button" aria-pressed="false" aria-label="English">EN</button>
+        </div>
+
+        <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog" data-i18n="cta.getWindows">获取至 Windows</a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n-aria-label="nav.menuToggleAria" aria-label="展开导航菜单">
+          <svg class="nav-toggle-open" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-        </a>
-        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开或收起导航菜单">
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
-          <span class="nav-toggle-bar"></span>
+          <svg class="nav-toggle-close" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
         </button>
       </div>
+
+      <nav class="nav-menu" id="navMenu" data-i18n-aria-label="nav.menuAria" aria-label="移动端导航">
+        <a href="#features" data-i18n="nav.features">功能</a>
+        <a href="#demo" data-i18n="nav.demo">界面</a>
+        <a href="#download" data-i18n="nav.download">下载</a>
+        <a href="#changelog" data-i18n="nav.changelog">更新日志</a>
+        <a href="#faq" data-i18n="nav.faq">常见问题</a>
+        <a href="https://github.com/RafaelSu8/chipbeat" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary nav-menu-cta" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog" data-i18n="cta.getWindows">获取至 Windows</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- 1. Hero 首屏（centred 居中展台结构：状态胶囊 + 居中大字 + 双胶囊操作 + 宽幅实机窗口舞台） -->
-    <section class="hero" data-enter aria-labelledby="hero-title">
-      <div class="wrap hero-stack">
-        <div class="hero-copy">
-          <p class="status-pill" data-enter-item="0">
-            <span class="status-pill-text"><span class="status-dot" aria-hidden="true"></span>当前正式版 <strong>v1.0.2</strong> · 免费开源 · <span class="nowrap">Windows 10 / 11 64 位</span></span>
-          </p>
-
-          <h1 class="hero-title" id="hero-title" data-enter-item="1">
-            <img class="hero-inline-mark" src="./assets/logo.png" alt="" width="44" height="44" aria-hidden="true">
-            <span>芯跳 ChipBeat</span>
-          </h1>
-
-          <p class="hero-subtitle" data-enter-item="2">
-            轻量、安静、免安装的 Windows 硬件实时监控与屏幕诊断工具，一屏掌握整机温度功耗、风扇转速、多屏显示设置与存储状态。
-          </p>
-
-          <div class="hero-actions" data-enter-item="3">
-            <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
-              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              前往 GitHub 下载 v1.0.2
-            </a>
-            <a class="btn btn-secondary" href="#download">
-              查看下载说明与 SHA-256
-              <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-line" data-i18n="hero.line1">听见硬件的</span>
+              <span class="hero-line" data-i18n="hero.line2">每一次心跳</span>
+            </h1>
+            <p class="hero-sub" data-i18n="hero.sub">轻量、安静的 Windows 硬件监控。CPU / GPU 温度功耗、风扇与传感器、多屏参数、存储健康——一块窗口，整机尽览。纯本地运行，零遥测上报。</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span data-i18n="cta.getWindows">获取至 Windows</span>
+              </a>
+              <a class="btn btn-secondary" href="#features">
+                <span data-i18n="hero.ctaSecondary">查看功能</span>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <p class="hero-meta" data-i18n="hero.meta">安装版 / 便携版 · 无需账号 · 纯本地运行</p>
           </div>
 
-          <dl class="hero-specs" aria-label="软件关键特性" data-enter-item="4">
-            <div class="spec-item">
-              <dt>运行形态</dt>
-              <dd>绿色免安装 · 解压即用</dd>
-            </div>
-            <div class="spec-item">
-              <dt>系统要求</dt>
-              <dd>Windows 10 / 11（64 位）</dd>
-            </div>
-            <div class="spec-item">
-              <dt>隐私承诺</dt>
-              <dd>纯本地运行 · 零遥测上报</dd>
-            </div>
-          </dl>
+          <div class="hero-visual" role="img" data-i18n-aria-label="hero.graphicAria" aria-label="心跳波形穿过芯跳一笔 C 字标志的发光图形">
+            <svg class="signal-svg" viewBox="0 0 560 520" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="halo" cx="50%" cy="48%" r="52%">
+                  <stop offset="0%" stop-color="#fafafa" stop-opacity="0.07"/>
+                  <stop offset="55%" stop-color="#fafafa" stop-opacity="0.02"/>
+                  <stop offset="100%" stop-color="#fafafa" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="spectrum-arc" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="15%" stop-color="#ffb931"/>
+                  <stop offset="30%" stop-color="#ffffff"/>
+                  <stop offset="40%" stop-color="#ffffff"/>
+                  <stop offset="50%" stop-color="#5ce1e6"/>
+                </linearGradient>
+                <linearGradient id="spectrum-line" gradientUnits="userSpaceOnUse" x1="124" y1="436" x2="436" y2="436">
+                  <stop offset="15%" stop-color="#ffb931"/>
+                  <stop offset="30%" stop-color="#ffffff"/>
+                  <stop offset="40%" stop-color="#ffffff"/>
+                  <stop offset="50%" stop-color="#5ce1e6"/>
+                </linearGradient>
+                <filter id="blur-lg" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="7"/>
+                </filter>
+                <filter id="blur-sm" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3"/>
+                </filter>
+              </defs>
+
+              <ellipse cx="288" cy="252" rx="270" ry="238" fill="url(#halo)"/>
+
+              <!-- 一笔 C：描边主形 + 模糊副本 + 内圈回声 + 光谱高光段 -->
+              <g transform="rotate(34 288 252)">
+                <circle cx="288" cy="252" r="192" stroke="#fafafa" stroke-opacity="0.14" stroke-width="6" stroke-linecap="round" pathLength="360" stroke-dasharray="292 68" filter="url(#blur-lg)"/>
+                <circle cx="288" cy="252" r="192" stroke="#464646" stroke-width="2" stroke-linecap="round" pathLength="360" stroke-dasharray="292 68"/>
+              </g>
+              <g transform="rotate(200 288 252)">
+                <circle cx="288" cy="252" r="192" stroke="url(#spectrum-arc)" stroke-width="2" stroke-linecap="round" pathLength="360" stroke-dasharray="64 296" opacity="0.9"/>
+              </g>
+              <g transform="rotate(30 288 252)">
+                <circle cx="288" cy="252" r="164" stroke="#262626" stroke-width="1.25" stroke-linecap="round" pathLength="360" stroke-dasharray="300 60"/>
+              </g>
+              <circle cx="447" cy="145" r="2.5" fill="#0a0a0a" stroke="#737373" stroke-width="1"/>
+              <circle cx="447" cy="359" r="2.5" fill="#0a0a0a" stroke="#737373" stroke-width="1"/>
+
+              <!-- 心跳波形：发光副本 + 主线 + 峰值监测点 -->
+              <path d="M34 252H148l14 20 14-40 16 92 20-128 18 84 14-28H526" stroke="#fafafa" stroke-opacity="0.30" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#blur-sm)"/>
+              <path class="pulse-line" d="M34 252H148l14 20 14-40 16 92 20-128 18 84 14-28H526" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="600"/>
+              <circle class="pulse-ring" cx="212" cy="196" r="7" stroke="#fafafa" stroke-opacity="0.55" stroke-width="1"/>
+              <circle class="pulse-dot" cx="212" cy="196" r="3" fill="#fafafa"/>
+
+              <!-- 光谱装饰线 -->
+              <path d="M124 436H436" stroke="url(#spectrum-line)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="436" cy="436" r="2" fill="#5ce1e6"/>
+            </svg>
+          </div>
         </div>
 
-        <div class="hero-stage-frame" id="heroStage" data-enter-media>
-          <div class="hero-window-shell">
-            <button
-              type="button"
-              class="hero-window-trigger"
-              aria-label="放大查看系统概览页原图"
-              data-zoom-trigger="./assets/screenshots/overview.png"
-              data-zoom-alt="系统概览页实机运行界面"
-            >
-              <img
-                src="./assets/screenshots/overview.png"
-                alt="芯跳 ChipBeat 系统概览页真实运行截图，展示 CPU/GPU 使用率、温度、内存、磁盘、网络流量与实时趋势曲线"
-                width="1142"
-                height="772"
-                fetchpriority="high"
-              >
+        <!-- 宽幅产品演示框 -->
+        <div class="demo-frame" id="demo" role="group" data-spotlight data-tilt="2.2" data-i18n-aria-label="demo.aria" aria-label="芯跳软件实机界面演示">
+          <div class="demo-chrome">
+            <div class="demo-chrome-left">
+              <span class="chrome-dot" aria-hidden="true"></span>
+              <span data-i18n="demo.label">实机界面</span>
+              <span class="chrome-slash" aria-hidden="true">/</span>
+              <strong id="demoModule">概览</strong>
+              <span class="chrome-index" id="demoIndex">01 / 11</span>
+            </div>
+            <div class="demo-chrome-right">
+              <span>1142 × 772</span>
+              <span aria-hidden="true">·</span>
+              <span data-i18n="demo.source">v1.0.2 · 纯黑主题实机采集</span>
+            </div>
+          </div>
+
+          <div class="demo-panel" id="demoPanel" role="tabpanel" aria-labelledby="shot-tab-overview">
+            <div class="demo-stage">
+              <button class="demo-image-btn" id="demoZoom" type="button" data-i18n-aria-label="demo.zoomAria" aria-label="放大查看当前实机截图">
+                <img id="demoShot" src="./assets/screenshots/overview.png" width="1142" height="772" fetchpriority="high" alt="芯跳 ChipBeat 概览页实机截图：CPU、GPU、内存、温度、磁盘与网络速率的实时总览">
+                <span class="demo-zoom-hint" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="demo.zoomLabel">放大原图</span>
+                </span>
+              </button>
+            </div>
+            <p class="demo-caption" id="demoCaption">概览：实时呈现 CPU、GPU、内存、温度、磁盘余量与网络上下行速率，支持自定义卡片与 1m–7d 趋势。</p>
+          </div>
+
+          <div class="demo-tabs" role="tablist" data-i18n-aria-label="demo.tablistAria" aria-label="切换 11 个功能页实机截图">
+            <button class="demo-tab is-active" type="button" role="tab" id="shot-tab-overview" aria-selected="true" aria-controls="demoPanel" tabindex="0" data-tab="overview">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="14" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="4" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="14" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.overview.tab">概览</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-cpu" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="cpu">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="10.5" y="10.5" width="3" height="3" rx="0.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.cpu.tab">CPU</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-gpu" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="gpu">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 6.5h19v9h-19z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="8" cy="11" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M14 9.5h4M14 12.5h4M6 15.5v3M17.5 15.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.gpu.tab">GPU</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-display" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="display">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.display.tab">显示器</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-memory" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="memory">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2.5" y="7" width="19" height="9" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M6 16v3M10 16v3M14 16v3M18 16v3M6 10v3M18 10v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.memory.tab">内存</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-storage" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="storage">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <ellipse cx="12" cy="6" rx="7" ry="2.8" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.storage.tab">存储</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-network" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="network">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3.5 12h17M12 3.5c2.3 2.3 3.5 5.2 3.5 8.5s-1.2 6.2-3.5 8.5c-2.3-2.3-3.5-5.2-3.5-8.5s1.2-6.2 3.5-8.5z" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.network.tab">网络</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-processes" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="processes">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3.5" y="4" width="6" height="4.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="14.5" y="9.5" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <rect x="14.5" y="16" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M6.5 8.5V18h8M6.5 11.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.processes.tab">进程与启动</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-sensors" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="sensors">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 16a8 8 0 1 1 16 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M12 16l4.5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="12" cy="16" r="1.2" fill="currentColor"/>
+                <path d="M6 19.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.sensors.tab">传感器</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-alerts" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="alerts">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 16h12l-1.5-2.5V10a4.5 4.5 0 0 0-9 0v3.5L6 16z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M10 19a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.alerts.tab">告警</span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="shot-tab-system" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-tab="system">
+              <svg class="demo-tab-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7h7M15 7h5M4 17h5M13 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="13" cy="7" r="2" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="11" cy="17" r="2" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+              <span class="demo-tab-label" data-i18n="shot.system.tab">系统</span>
             </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 核心功能亮点（浅色白底 + 12 列非对称 Bento 网格 + 静态实用工具带） -->
-    <section class="section section-surface" id="features" aria-labelledby="features-heading">
+    <!-- 指标 + v1.0.2 新功能 -->
+    <section class="proof-band" data-i18n-aria-label="proof.aria" aria-label="版本数据与 v1.0.2 新功能">
+      <div class="wrap">
+        <p class="eyebrow proof-eyebrow" data-i18n="proof.eyebrow">真实数字 · v1.0.2</p>
+        <div class="metrics-panel" data-spotlight data-tilt="2.2">
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value">11</span>
+              <span class="metric-label" data-i18n="metric.pages.label">功能页</span>
+              <span class="metric-sub" data-i18n="metric.pages.sub">从概览到系统</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">3</span>
+              <span class="metric-label" data-i18n="metric.themes.label">主题模式</span>
+              <span class="metric-sub" data-i18n="metric.themes.sub">浅色 · 深色 · 跟随系统</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">6</span>
+              <span class="metric-label" data-i18n="metric.alerts.label">告警规则</span>
+              <span class="metric-sub" data-i18n="metric.alerts.sub">阈值 · 时长 · 冷却</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">0</span>
+              <span class="metric-label" data-i18n="metric.telemetry.label">遥测上报</span>
+              <span class="metric-sub" data-i18n="metric.telemetry.sub">纯本地 · 零上传</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="whats-new">
+          <div class="whats-new-head">
+            <h2 class="whats-new-title" data-i18n="new.title">v1.0.2 新功能</h2>
+          </div>
+          <div class="whats-new-grid">
+            <div class="news-item" data-spotlight data-tilt="2.2">
+              <span class="news-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 8v5M12 13l-2.2-2.2M12 13l2.2-2.2M8 16.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="new1.title">托盘左键直达</h3>
+                <p data-i18n="new1.text">左键单击托盘图标，直接打开、还原并置前主界面；隐藏前的最大化状态原样保留。</p>
+              </div>
+            </div>
+            <div class="news-item" data-spotlight data-tilt="2.2">
+              <span class="news-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor" fill-opacity="0.28"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="new2.title">三态主题</h3>
+                <p data-i18n="new2.text">浅色、深色、跟随系统。系统切换深浅色时，主窗、浮窗、OSD 与弹窗即时同步。</p>
+              </div>
+            </div>
+            <div class="news-item" data-spotlight data-tilt="2.2">
+              <span class="news-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13" y="3.5" width="7.5" height="7.5" rx="1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="3.5" y="13" width="7.5" height="7.5" rx="1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13" y="13" width="7.5" height="7.5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </span>
+              <div>
+                <h3 data-i18n="new3.title">纯白与纯黑</h3>
+                <p data-i18n="new3.text">浅色升级为纯白画布，深色升级为纯黑画布，43 项语义配色与配置长图同步焕新。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 功能马赛克 -->
+    <section class="section section-features" id="features" aria-labelledby="features-title">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-head-left">
-            <p class="section-eyebrow">核心能力 · 8 大模块</p>
-            <h2 id="features-heading">核心功能亮点</h2>
+          <div>
+            <p class="eyebrow" data-i18n="features.eyebrow">核心能力 · 8 大模块</p>
+            <h2 class="section-title" id="features-title" data-i18n="features.title">硬件、显示与存储，一站看清</h2>
           </div>
-          <p class="section-desc">将日常盯盘、传感器排查、多屏显示设置与检测、进程与空间管理整合在同一套纯白/纯黑双主题界面中（支持跟随 Windows 系统实时切换主题、880×600 最小窗口完整布局与中英双语切换）。</p>
+          <p class="section-desc" data-i18n="features.desc">从 CPU / GPU 温功、风扇与传感器，到多屏参数、进程管理、存储健康与在线更新——所有页面共享同一套纯白 / 纯黑 / 跟随系统主题，支持中英双语与 880×600 最小窗口。</p>
         </div>
 
-        <div class="bento-grid">
-          <!-- 1. 旗舰宽卡：CPU/GPU 温度与功耗 -->
-          <article class="bento-card bento-wide">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+        <div class="features-grid">
+          <article class="feature-card feature-wide" data-spotlight data-tilt="3">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.75"/>
-                  <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  <rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="9.5" y="9.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M9 3V6M15 3V6M9 18V21M15 18V21M3 9H6M3 15H6M18 9H21M18 15H21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="bento-code">温控与功耗</span>
+              <span class="card-tag" data-i18n="f1.eyebrow">温控与功耗</span>
             </div>
-            <h3>CPU / GPU 温度与功耗</h3>
-            <p>实时监测 CPU 与多显卡温功频率，定位负载瓶颈。</p>
-            <ul class="bento-points">
-              <li>分核频率、封装温功与温度熔断自检</li>
-              <li>多显卡与 PCI 厂商识别（影驰、华硕、微星等）</li>
-              <li><code>1m</code>–<code>7d</code>（含 <code>15m</code>）趋势与三指标峰值标注</li>
+            <h3 data-i18n="f1.title">CPU / GPU 温度与功耗</h3>
+            <p data-i18n="f1.desc">实时监测 CPU 与多显卡温度、功耗与频率，定位负载瓶颈。</p>
+            <ul class="card-points">
+              <li data-i18n="f1.b1">分核频率、封装温功与温度熔断自检</li>
+              <li data-i18n="f1.b2">多显卡与 PCI 厂商识别（影驰、华硕、微星等）</li>
+              <li data-i18n="f1.b3"><code>1m</code>–<code>7d</code>（含 <code>15m</code>）趋势与三指标峰值标注</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="cpu">
+              <span data-i18n="f1.link">打开 CPU 实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 2. 旗舰宽卡：显示器设置与多屏工具箱 -->
-          <article class="bento-card bento-wide">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card feature-wide" data-spotlight data-tilt="3">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="2.5" y="4" width="14" height="10.5" rx="1.6" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M16.5 7.5H20C20.8284 7.5 21.5 8.17157 21.5 9V16.5C21.5 17.3284 20.8284 18 20 18H11.5C10.6716 18 10 17.3284 10 16.5V14.5" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M7 18H12M9.5 14.5V18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  <rect x="2.5" y="4" width="14" height="10.5" rx="1.6" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M16.5 7.5H20C20.8284 7.5 21.5 8.17157 21.5 9V16.5C21.5 17.3284 20.8284 18 20 18H11.5C10.6716 18 10 17.3284 10 16.5V14.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M7 18H12M9.5 14.5V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="bento-code">多屏与检测</span>
+              <span class="card-tag" data-i18n="f2.eyebrow">多屏与检测</span>
             </div>
-            <h3>显示器设置与多屏工具箱</h3>
-            <p>「参数信息 | 显示设置 | 屏幕工具」三子页，一站管多屏。</p>
-            <ul class="bento-points">
-              <li>多屏热插拔及 EDID/HDR/ICC 读取</li>
-              <li>主屏、多显模式、拓扑保存与 15 秒高危回滚</li>
-              <li>坏点/灰阶/拖影全屏检测、DDC/CI 调光与编号</li>
+            <h3 data-i18n="f2.title">显示器设置与多屏工具箱</h3>
+            <p data-i18n="f2.desc">「参数信息 | 显示设置 | 屏幕工具」三子页，一站管多屏。</p>
+            <ul class="card-points">
+              <li data-i18n="f2.b1">多屏热插拔及 EDID / HDR / ICC 读取</li>
+              <li data-i18n="f2.b2">主屏、多显模式、拓扑保存与 15 秒高危回滚</li>
+              <li data-i18n="f2.b3">坏点 / 灰阶 / 拖影全屏检测、DDC/CI 调光与编号</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="display">
+              <span data-i18n="f2.link">打开显示器实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 3. 风扇转速与传感器详情 -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <circle cx="12" cy="12" r="2.3" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M12 9.7C12 6.5 14.2 4 16.5 4.6C18.4 5.1 18.2 7.8 15.6 9.5M14.3 12C17.5 12 20 14.2 19.4 16.5C18.9 18.4 16.2 18.2 14.5 15.6M12 14.3C12 17.5 9.8 20 7.5 19.4C5.6 18.9 5.8 16.2 8.4 14.5M9.7 12C6.5 12 4 9.8 4.6 7.5C5.1 5.6 7.8 5.8 9.5 8.4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  <circle cx="12" cy="12" r="2.3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M12 9.7C12 6.5 14.2 4 16.5 4.6C18.4 5.1 18.2 7.8 15.6 9.5M14.3 12C17.5 12 20 14.2 19.4 16.5C18.9 18.4 16.2 18.2 14.5 15.6M12 14.3C12 17.5 9.8 20 7.5 19.4C5.6 18.9 5.8 16.2 8.4 14.5M9.7 12C6.5 12 4 9.8 4.6 7.5C5.1 5.6 7.8 5.8 9.5 8.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="bento-code">风扇与传感</span>
+              <span class="card-tag" data-i18n="f3.eyebrow">风扇与传感</span>
             </div>
-            <h3>风扇转速与传感器详情</h3>
-            <p>汇总散热与传感读数，支持分类与关键字过滤。</p>
-            <ul class="bento-points">
-              <li>CPU/显卡/主板风扇 RPM 及最小/最大记录</li>
-              <li>温度功耗、电压电流与 NVMe/SATA SMART 健康</li>
+            <h3 data-i18n="f3.title">风扇转速与传感器详情</h3>
+            <p data-i18n="f3.desc">汇总散热与传感读数，支持分类与关键字过滤。</p>
+            <ul class="card-points">
+              <li data-i18n="f3.b1">CPU / 显卡 / 主板风扇 RPM 及最小 / 最大记录</li>
+              <li data-i18n="f3.b2">温度功耗、电压电流与 NVMe / SATA SMART 健康</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="sensors">
+              <span data-i18n="f3.link">打开传感器实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 4. 内存/磁盘/网络实时监控 -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M3 17L8.5 11.5L13 15L21 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M16 7H21V12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M3 17L8.5 11.5L13 15L21 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M16 7H21V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </span>
-              <span class="bento-code">资源监控</span>
+              <span class="card-tag" data-i18n="f4.eyebrow">资源监控</span>
             </div>
-            <h3>内存 / 磁盘 / 网络实时监控</h3>
-            <p>追踪内存、磁盘与网络状态，快速定位卡顿。</p>
-            <ul class="bento-points">
-              <li>内存与交换分区占用，二次确认一键整理</li>
-              <li>磁盘读写、分区容量与网卡上下行曲线</li>
-              <li>网关与自定义目标延迟/丢包（Ping）</li>
+            <h3 data-i18n="f4.title">内存 / 磁盘 / 网络实时监控</h3>
+            <p data-i18n="f4.desc">追踪内存、磁盘与网络状态，快速定位卡顿。</p>
+            <ul class="card-points">
+              <li data-i18n="f4.b1">内存与交换分区占用，二次确认一键整理</li>
+              <li data-i18n="f4.b2">磁盘读写、分区容量与网卡上下行曲线</li>
+              <li data-i18n="f4.b3">网关与自定义目标延迟 / 丢包（Ping）</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="overview">
+              <span data-i18n="f4.link">打开概览实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 5. 进程管理与开机启动项 -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="3.5" y="4" width="7" height="5" rx="1.2" stroke="currentColor" stroke-width="1.75"/>
-                  <rect x="13.5" y="10" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.75"/>
-                  <rect x="13.5" y="16.5" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M7 9V18.75H13.5M7 12.25H13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  <rect x="3.5" y="4" width="7" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13.5" y="10" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13.5" y="16.5" width="7" height="4.5" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M7 9V18.75H13.5M7 12.25H13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="bento-code">进程与自启</span>
+              <span class="card-tag" data-i18n="f5.eyebrow">进程与自启</span>
             </div>
-            <h3>进程管理与开机启动项</h3>
-            <p>管理进程、网络连接与自启项，防误杀系统进程。</p>
-            <ul class="bento-points">
-              <li>父子进程树（默认折叠、搜索定位）与平铺视图</li>
-              <li>联动 TCP/UDP 与自启，结束具二次确认</li>
+            <h3 data-i18n="f5.title">进程管理与开机启动项</h3>
+            <p data-i18n="f5.desc">管理进程、网络连接与自启项，防误杀系统进程。</p>
+            <ul class="card-points">
+              <li data-i18n="f5.b1">父子进程树（默认折叠、搜索定位）与平铺视图</li>
+              <li data-i18n="f5.b2">联动 TCP / UDP 与自启，结束具二次确认</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="processes">
+              <span data-i18n="f5.link">打开进程与启动实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 6. 悬浮窗/托盘/OSD -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.75"/>
-                  <rect x="12.5" y="7.5" width="6" height="4.5" rx="1" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M6 15.5H10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                  <rect x="3" y="4.5" width="18" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="12.5" y="7.5" width="6" height="4.5" rx="1" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M6 15.5H10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
                 </svg>
               </span>
-              <span class="bento-code">浮窗与托盘</span>
+              <span class="card-tag" data-i18n="f6.eyebrow">浮窗与托盘</span>
             </div>
-            <h3>悬浮窗 / 系统托盘 / OSD</h3>
-            <p>桌面浮窗与托盘随时盯盘，无需切回主窗。</p>
-            <ul class="bento-points">
-              <li>迷你浮窗与 OSD，跨屏拖动、边缘钳制、防重叠</li>
-              <li>点击穿透（<code>Alt+Shift+M</code>）与布局指标自定义</li>
-              <li>托盘左键单击打开并置前主窗，降频省电且显温度</li>
+            <h3 data-i18n="f6.title">悬浮窗 / 系统托盘 / OSD</h3>
+            <p data-i18n="f6.desc">桌面浮窗与托盘随时盯盘，无需切回主窗。</p>
+            <ul class="card-points">
+              <li data-i18n="f6.b1">托盘左键单击直接打开、还原并置前主窗口</li>
+              <li data-i18n="f6.b2">迷你浮窗与 OSD 跨屏拖动、边缘钳制、防重叠</li>
+              <li data-i18n="f6.b3">点击穿透（<code>Alt+Shift+M</code>）与布局指标自定义</li>
             </ul>
+            <a class="card-link" href="#changelog">
+              <span data-i18n="f6.link">查看 v1.0.2 更新</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 7. 存储空间分析与安全清理 -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <ellipse cx="12" cy="6.5" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M4.5 6.5V12C4.5 13.6569 7.85786 15 12 15C16.1421 15 19.5 13.6569 19.5 12V6.5" stroke="currentColor" stroke-width="1.75"/>
-                  <path d="M4.5 12V17.5C4.5 19.1569 7.85786 20.5 12 20.5C16.1421 20.5 19.5 19.1569 19.5 17.5V12" stroke="currentColor" stroke-width="1.75"/>
+                  <ellipse cx="12" cy="6.5" rx="7.5" ry="3" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M4.5 6.5V12C4.5 13.6569 7.85786 15 12 15C16.1421 15 19.5 13.6569 19.5 12V6.5" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M4.5 12V17.5C4.5 19.1569 7.85786 20.5 12 20.5C16.1421 20.5 19.5 19.1569 19.5 17.5V12" stroke="currentColor" stroke-width="1.6"/>
                 </svg>
               </span>
-              <span class="bento-code">空间与清理</span>
+              <span class="card-tag" data-i18n="f7.eyebrow">空间与清理</span>
             </div>
-            <h3>存储空间分析与安全清理</h3>
-            <p>扫描大目录，白名单安全释放磁盘空间。</p>
-            <ul class="bento-points">
-              <li>按目录层级查看体积与占比</li>
-              <li>清理缓存与冗余包，默认入回收站且排受保护目录</li>
+            <h3 data-i18n="f7.title">存储空间分析与安全清理</h3>
+            <p data-i18n="f7.desc">扫描大目录，白名单安全释放磁盘空间。</p>
+            <ul class="card-points">
+              <li data-i18n="f7.b1">按目录层级查看体积与占比</li>
+              <li data-i18n="f7.b2">清理缓存与冗余包，默认入回收站且排除受保护目录</li>
             </ul>
+            <a class="card-link" href="#demo" data-goto-tab="storage">
+              <span data-i18n="f7.link">打开存储实机界面</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
 
-          <!-- 8. 安全校验在线更新 -->
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-icon" aria-hidden="true">
+          <article class="feature-card" data-spotlight data-tilt="2.2">
+            <div class="card-top">
+              <span class="card-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M20 11A8 8 0 0 0 5.6 6.2M4 4V8.5H8.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M4 13A8 8 0 0 0 18.4 17.8M20 20V15.5H15.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M20 11A8 8 0 0 0 5.6 6.2M4 4V8.5H8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 13A8 8 0 0 0 18.4 17.8M20 20V15.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </span>
-              <span class="bento-code">安全更新</span>
+              <span class="card-tag" data-i18n="f8.eyebrow">安全更新</span>
             </div>
-            <h3>安全校验在线更新</h3>
-            <p>静默检测新版，强校验保障升级无损。</p>
-            <ul class="bento-points">
-              <li>手动检查、稍后提醒或跳过指定版本</li>
-              <li>校验 HTTPS、字节与 SHA-256，<code>updater.exe</code> 原子回滚</li>
+            <h3 data-i18n="f8.title">安全校验在线更新</h3>
+            <p data-i18n="f8.desc">静默检测新版，强校验保障升级无损。</p>
+            <ul class="card-points">
+              <li data-i18n="f8.b1">手动检查、稍后提醒或跳过指定版本</li>
+              <li data-i18n="f8.b2">HTTPS、字节与 SHA-256 校验，<code>updater.exe</code> 原子回滚</li>
             </ul>
+            <a class="card-link" href="#download">
+              <span data-i18n="f8.link">查看校验方式</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </article>
         </div>
 
-        <!-- 附加实用工具矩阵（6 项内置能力同屏完整可见，无自动跑马灯遮挡） -->
-        <div class="utility-bench" role="region" aria-label="更多已内置实用能力">
-          <div class="utility-bench-head">
-            <span class="utility-bench-label">已内置实用工具</span>
-            <span class="utility-bench-meta">v1.0.2 均已内置 · 开箱即用</span>
+        <div class="utility-strip" role="region" data-spotlight data-tilt="1.8" data-i18n-aria-label="util.aria" aria-label="更多内置工具">
+          <div class="utility-head">
+            <span class="eyebrow" data-i18n="util.title">另有这些内置工具</span>
+            <span class="utility-meta" data-i18n="util.meta">v1.0.2 均已内置 · 开箱即用</span>
           </div>
           <ul class="utility-grid">
-            <li><span class="utility-dot" aria-hidden="true"></span><span>阈值告警中心（持续时长 / 冷却期）</span></li>
-            <li><span class="utility-dot" aria-hidden="true"></span><span>一键解锁 Windows「卓越性能」电源计划</span></li>
-            <li><span class="utility-dot" aria-hidden="true"></span><span>导出 PNG 硬件配置长图</span></li>
-            <li><span class="utility-dot" aria-hidden="true"></span><span>脱敏导出 HTML / PDF / CSV 诊断报告</span></li>
-            <li><span class="utility-dot" aria-hidden="true"></span><span>880×600 最小窗口布局适配</span></li>
-            <li><span class="utility-dot" aria-hidden="true"></span><span>纯白 / 纯黑 / 跟随系统三态主题 · 中英双语</span></li>
+            <li data-i18n="util.1">阈值告警中心（持续时长 / 冷却期）</li>
+            <li data-i18n="util.2">一键解锁 Windows「卓越性能」电源计划</li>
+            <li data-i18n="util.3">导出 PNG 硬件配置长图</li>
+            <li data-i18n="util.4">脱敏导出 HTML / PDF / CSV 诊断报告</li>
+            <li data-i18n="util.5">880×600 最小窗口布局适配</li>
+            <li data-i18n="util.6">纯白 / 纯黑 / 跟随系统三态主题 · 中英双语</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 3. 软件真实界面截图（浅色仿桌面端左侧导航栏的 11 页实机控制台） -->
-    <section class="section section-canvas" id="screenshots" aria-labelledby="screenshots-heading">
+    <!-- 下载与校验 -->
+    <section class="section" id="download" aria-labelledby="download-title">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-head-left">
-            <p class="section-eyebrow">v1.0.2 纯白实机采集 · 11 页模块</p>
-            <h2 id="screenshots-heading">软件真实界面</h2>
+          <div>
+            <p class="eyebrow" data-i18n="download.eyebrow">官方发布 · SHA-256 可验</p>
+            <h2 class="section-title" id="download-title" data-i18n="download.title">免费下载</h2>
           </div>
-          <p class="section-desc">完整覆盖软件左侧导航全部 11 个功能页，以下截图均于 v1.0.2 纯白浅色主题、传感器驱动正常加载状态下真机实采（Windows 11 · 双显示器 · Ryzen 9 9950X3D + RTX 5080 环境），点击图片可放大查看原图细节。</p>
+          <p class="section-desc" data-i18n="download.desc">当前最新稳定版为 v1.0.2，托管于 GitHub Releases；5 个发布文件均公开提供 SHA-256 校验值，下载后可在 PowerShell 中逐项核对。</p>
         </div>
 
-        <div class="console-shell">
-          <!-- 左侧竖排 11 页模块导航轨（移动端自动转为两行自适应标签条） -->
-          <aside class="console-sidebar" aria-label="模块导航">
-            <div class="console-rail-header">
-              <span class="console-rail-title">模块目录</span>
-              <span class="console-rail-kbd" aria-hidden="true">↑ ↓ ← →</span>
-            </div>
-
-            <div class="shots-tablist" id="shotsTablist" role="tablist" aria-label="软件界面截图切换（共 11 页）" aria-orientation="vertical">
-              <span class="rail-group-label" aria-hidden="true">实时监控 · 07</span>
-              <button
-                class="shot-tab is-active"
-                type="button"
-                role="tab"
-                id="tab-overview"
-                aria-selected="true"
-                aria-controls="panel-overview"
-                data-shot-target="overview"
-                data-idx="01"
-              >概览</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-cpu"
-                aria-selected="false"
-                aria-controls="panel-cpu"
-                tabindex="-1"
-                data-shot-target="cpu"
-                data-idx="02"
-              >CPU</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-gpu"
-                aria-selected="false"
-                aria-controls="panel-gpu"
-                tabindex="-1"
-                data-shot-target="gpu"
-                data-idx="03"
-              >GPU</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-display"
-                aria-selected="false"
-                aria-controls="panel-display"
-                tabindex="-1"
-                data-shot-target="display"
-                data-idx="04"
-              >显示器</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-memory"
-                aria-selected="false"
-                aria-controls="panel-memory"
-                tabindex="-1"
-                data-shot-target="memory"
-                data-idx="05"
-              >内存</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-storage"
-                aria-selected="false"
-                aria-controls="panel-storage"
-                tabindex="-1"
-                data-shot-target="storage"
-                data-idx="06"
-              >存储</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-network"
-                aria-selected="false"
-                aria-controls="panel-network"
-                tabindex="-1"
-                data-shot-target="network"
-                data-idx="07"
-              >网络</button>
-
-              <span class="shot-tab-sep" aria-hidden="true"></span>
-              <span class="rail-group-label" aria-hidden="true">诊断与系统 · 04</span>
-
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-processes"
-                aria-selected="false"
-                aria-controls="panel-processes"
-                tabindex="-1"
-                data-shot-target="processes"
-                data-idx="08"
-              >进程与启动</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-sensors"
-                aria-selected="false"
-                aria-controls="panel-sensors"
-                tabindex="-1"
-                data-shot-target="sensors"
-                data-idx="09"
-              >传感器</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-alerts"
-                aria-selected="false"
-                aria-controls="panel-alerts"
-                tabindex="-1"
-                data-shot-target="alerts"
-                data-idx="10"
-              >告警</button>
-              <button
-                class="shot-tab"
-                type="button"
-                role="tab"
-                id="tab-system"
-                aria-selected="false"
-                aria-controls="panel-system"
-                tabindex="-1"
-                data-shot-target="system"
-                data-idx="11"
-              >系统</button>
-            </div>
-          </aside>
-
-          <!-- 右侧主视口实机展示舞台 -->
-          <div class="shots-panels">
-            <!-- 1. 概览 -->
-            <figure class="shot-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">01 / 11</span>
-                  <strong class="panel-module-name">概览</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/overview.png" data-zoom-alt="概览页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/overview.png"
-                  alt="芯跳 ChipBeat 概览页实机截图：展示 CPU、GPU、内存、温度、磁盘、上下行网速、峰值温度功耗条与实时历史曲线"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/overview.png"
-                  data-lightbox-alt="概览页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>概览</strong>：核心硬件使用率、温度、显存、磁盘余量与网络上下行速率一屏呈现，支持自定义卡片排序、分图/叠加模式、<code>1m</code>–<code>7d</code> 时段（含 <code>15m</code>）及窗口峰值温度与功耗标注。
-              </figcaption>
-            </figure>
-
-            <!-- 2. CPU -->
-            <figure class="shot-panel" id="panel-cpu" role="tabpanel" aria-labelledby="tab-cpu" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">02 / 11</span>
-                  <strong class="panel-module-name">CPU</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/cpu.png" data-zoom-alt="CPU 页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/cpu.png"
-                  alt="芯跳 ChipBeat CPU 页实机截图：展示 AMD Ryzen 9 9950X3D 处理器规格、实时功耗、使用率环形表、带温度熔断保护的轻量压力自检及各核心使用率与频率"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/cpu.png"
-                  data-lightbox-alt="CPU 页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>CPU</strong>：展示处理器型号、核心/线程数、基准频率、接口、L3 缓存与实时功耗，内置带温度熔断保护（<code>75°C</code>–<code>95°C</code>）的轻量压力自检（可选线程数与时长）及各核心实时使用率与频率柱图。
-              </figcaption>
-            </figure>
-
-            <!-- 3. GPU -->
-            <figure class="shot-panel" id="panel-gpu" role="tabpanel" aria-labelledby="tab-gpu" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">03 / 11</span>
-                  <strong class="panel-module-name">GPU</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/gpu.png" data-zoom-alt="GPU 页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/gpu.png"
-                  alt="芯跳 ChipBeat GPU 页实机截图：展示 NVIDIA GeForce RTX 5080（影驰）板卡厂商识别、驱动与 VBIOS 版本、占用率、温度、功耗、核心/显存频率、风扇转速、显存占用及电源状态"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/gpu.png"
-                  data-lightbox-alt="GPU 页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>GPU</strong>：支持多实体 GPU 与虚拟适配器切换，自动通过 PCI 子系统厂商映射识别板卡品牌（如影驰），完整展示驱动、VBIOS、占用率、温度、实时/上限功耗、核心与显存频率、风扇转速、显存占用及电源状态。
-              </figcaption>
-            </figure>
-
-            <!-- 4. 显示器 -->
-            <figure class="shot-panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">04 / 11</span>
-                  <strong class="panel-module-name">显示器</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/display.png" data-zoom-alt="显示器页（三子页布局）实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/display.png"
-                  alt="芯跳 ChipBeat 显示器页实机截图：采用参数信息、显示设置、屏幕工具三子页布局，识别双显示器参数，展示分辨率、280 Hz 刷新率、物理尺寸、色深、HDR、ICC 色彩配置与 EDID 信息"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/display.png"
-                  data-lightbox-alt="显示器页（三子页布局）实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>显示器</strong>：采用「参数信息 | 显示设置 | 屏幕工具」三子页布局，多屏快速切换查看分辨率、精确刷新率、物理尺寸与 PPI、色深、HDR/WCG、ICC 配置及 EDID 厂商信息；支持主显示器切换、多显模式与扩展拓扑保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节与交互式多屏排布拖动（15 秒高危自动回滚），以及全屏坏点/灰阶/拖影检测与 DDC/CI 调光。
-              </figcaption>
-            </figure>
-
-            <!-- 5. 内存 -->
-            <figure class="shot-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">05 / 11</span>
-                  <strong class="panel-module-name">内存</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/memory.png" data-zoom-alt="内存页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/memory.png"
-                  alt="芯跳 ChipBeat 内存页实机截图：展示物理内存使用率与已用/可用容量、虚拟内存页面文件占用、一键清理内存按钮及双通道 DDR5 物理内存条规格"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/memory.png"
-                  data-lightbox-alt="内存页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>内存</strong>：直观呈现物理内存占用比例与已用/可用/总容量、虚拟内存（页面文件）状态，提供一键清理内存入口，并列出各插槽物理内存条的品牌、容量、DDR 规格与运行频率。
-              </figcaption>
-            </figure>
-
-            <!-- 6. 存储 -->
-            <figure class="shot-panel" id="panel-storage" role="tabpanel" aria-labelledby="tab-storage" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">06 / 11</span>
-                  <strong class="panel-module-name">存储</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/storage.png" data-zoom-alt="存储页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/storage.png"
-                  alt="芯跳 ChipBeat 存储页实机截图：包含磁盘与健康、空间分析、安全清理三子页，展示实时读写速率、NVMe SSD 健康状态与温度、已用磨损度及各分区容量占用"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/storage.png"
-                  data-lightbox-alt="存储页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>存储</strong>：集成「磁盘与健康 | 空间分析 | 安全清理」三子页，实时监控总读写速率、物理硬盘接口类型、健康状态、温度与已用磨损度，按分区展示容量占比并可一键跳转完整 SMART 传感器详情。
-              </figcaption>
-            </figure>
-
-            <!-- 7. 网络 -->
-            <figure class="shot-panel" id="panel-network" role="tabpanel" aria-labelledby="tab-network" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">07 / 11</span>
-                  <strong class="panel-module-name">网络</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/network.png" data-zoom-alt="网络页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/network.png"
-                  alt="芯跳 ChipBeat 网络页实机截图：展示实时下载/上传速率与累计流量、多时段网络速率历史曲线，以及支持默认网关与公共 DNS 探测的网络延迟与丢包监控（Ping）面板"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/network.png"
-                  data-lightbox-alt="网络页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>网络</strong>：实时统计下载/上传速率与累计流量，提供支持 <code>1m</code>–<code>7d</code> 时段切换与暂停的网络速率曲线，并内置默认网关及自定义目标的 Ping 延迟、抖动与丢包率实时探测工具。
-              </figcaption>
-            </figure>
-
-            <!-- 8. 进程与启动 -->
-            <figure class="shot-panel" id="panel-processes" role="tabpanel" aria-labelledby="tab-processes" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">08 / 11</span>
-                  <strong class="panel-module-name">进程与启动</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/processes.png" data-zoom-alt="进程与启动页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/processes.png"
-                  alt="芯跳 ChipBeat 进程与启动页实机截图：包含进程资源树、网络连接、开机启动项三子页，展示树形/平铺切换、关键词搜索、按 CPU%/内存/PID 排序及结束选中进程控制"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/processes.png"
-                  data-lightbox-alt="进程与启动页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>进程与启动</strong>：聚合「进程资源树 | 网络连接 | 开机启动项」三子页，支持树形分组与平铺排行切换、关键词过滤、按 CPU%/内存/PID 排序、快速展开折叠以及管理选中进程与开机自启项。
-              </figcaption>
-            </figure>
-
-            <!-- 9. 传感器 -->
-            <figure class="shot-panel" id="panel-sensors" role="tabpanel" aria-labelledby="tab-sensors" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">09 / 11</span>
-                  <strong class="panel-module-name">传感器</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/sensors.png" data-zoom-alt="传感器页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/sensors.png"
-                  alt="芯跳 ChipBeat 传感器页实机截图：展示 CPU/GPU/SSD 温度与功耗、风扇转速 RPM 及磁盘 SMART 健康状态与当前/最小/最大极值"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/sensors.png"
-                  data-lightbox-alt="传感器页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>传感器</strong>：按温度与功耗、风扇转速、磁盘 SMART、电压与电流分栏列示当前值及最小/最大极值，覆盖 CPU、GPU 与 NVMe SSD 全套硬件传感器，支持实时搜索筛选。
-              </figcaption>
-            </figure>
-
-            <!-- 10. 告警 -->
-            <figure class="shot-panel" id="panel-alerts" role="tabpanel" aria-labelledby="tab-alerts" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">10 / 11</span>
-                  <strong class="panel-module-name">告警</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/alerts.png" data-zoom-alt="告警页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/alerts.png"
-                  alt="芯跳 ChipBeat 告警页实机截图：包含实时与规则、硬件异常日志双子页，展示托盘通知与静音选项、当前无告警正常状态以及 6 项可自定义阈值与冷却时长的告警规则"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/alerts.png"
-                  data-lightbox-alt="告警页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>告警</strong>：提供「实时与规则 | 硬件异常日志」双子页，支持托盘系统通知、提示音、全局静音与模拟告警演示；可独立启停并配置 CPU/GPU 温度与使用率、内存及磁盘空间 6 项阈值、持续时间与冷却规则（图示为真机无告警触发时的正常状态）。
-              </figcaption>
-            </figure>
-
-            <!-- 11. 系统 -->
-            <figure class="shot-panel" id="panel-system" role="tabpanel" aria-labelledby="tab-system" hidden>
-              <div class="panel-chrome">
-                <div class="panel-chrome-meta">
-                  <span class="panel-module-idx">11 / 11</span>
-                  <strong class="panel-module-name">系统</strong>
-                  <span class="panel-res">1142 × 772 · 实机采集</span>
-                </div>
-                <button class="zoom-hint-btn" type="button" data-zoom-trigger="./assets/screenshots/system.png" data-zoom-alt="系统页实机运行界面">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L8.75 7.25M2.5 13.5L7.25 8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  放大原图
-                </button>
-              </div>
-              <div class="shot-frame">
-                <img
-                  src="./assets/screenshots/system.png"
-                  alt="芯跳 ChipBeat 系统页实机截图：展示电源计划切换与 CPU+GPU 实时/累计/峰值功耗统计、Windows 11 操作系统与硬件配置摘要，以及保存配置图 PNG 和复制配置摘要按钮"
-                  width="1142"
-                  height="772"
-                  loading="lazy"
-                  data-lightbox-src="./assets/screenshots/system.png"
-                  data-lightbox-alt="系统页实机运行界面"
-                >
-              </div>
-              <figcaption class="shot-caption">
-                <strong>系统</strong>：实时统计 CPU+GPU 合计功耗、本次会话累计电量与均值/峰值功耗，支持一键切换 Windows 电源计划，完整汇总操作系统与本机硬件配置，并支持导出配置图（PNG）或一键复制配置摘要。
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 下载与校验区（顶部全宽发布台 + 下方扁平 2×2 SHA-256 校验矩阵） -->
-    <section class="section section-surface" id="download" aria-labelledby="download-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-head-left">
-            <p class="section-eyebrow">官方发布 · SHA-256 可验</p>
-            <h2 id="download-heading">免费下载 芯跳 ChipBeat</h2>
-          </div>
-          <p class="section-desc">当前最新稳定版为 <strong>v1.0.2</strong>，托管于 GitHub Releases，所有发布文件均公开提供 SHA-256 校验值。</p>
-        </div>
-
-        <!-- 上半部：全宽发布命令台（左下载包选择 + 右运行与白名单提示） -->
         <div class="dl-deck">
-          <div class="dl-deck-primary">
-            <div class="dl-meta-bar">
-              <span class="ver-badge">Latest Release · v1.0.2</span>
-              <span class="meta-chip">Windows 10 / 11 64 位</span>
-              <span class="meta-chip">免费 · 免安装</span>
+          <div class="dl-main" data-spotlight data-tilt="2.0">
+            <div class="badges">
+              <span class="badge badge-strong" data-i18n="dl.latest">Latest Release · v1.0.2</span>
+              <span class="badge" data-i18n="dl.os">Windows 10 / 11 64 位</span>
+              <span class="badge" data-i18n="dl.free">免费 · 安装版 / 便携版</span>
             </div>
-
-            <h3>获取官方发布包</h3>
-            <p class="dl-guide">
-              首次安装推荐在 GitHub Releases 页面下载完整便携包 <code>ChipBeat-v1.0.2.zip</code>（内含主程序 <code>ChipBeat.exe</code>、传感器驱动 <code>ChipBeat.sys</code> 与独立更新器 <code>updater.exe</code>），解压到同一文件夹后运行即可；老用户也可按需单独下载 <code>ChipBeat.exe</code>。
-            </p>
-
+            <h3 class="dl-title" data-i18n="dl.title">获取官方发布包</h3>
+            <p class="dl-guide" data-i18n="dl.guide">首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.2.exe</code>，双击后一路「下一步」即可完成。喜欢解压即用？选择完整便携包 <code>ChipBeat-v1.0.2.zip</code>，解压到同一文件夹直接运行。老用户仍可单独下载 <code>ChipBeat.exe</code> 覆盖升级。</p>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
-                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                打开 GitHub Releases 下载页
+                <span data-i18n="cta.getWindows">获取至 Windows</span>
               </a>
-              <a class="btn btn-secondary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat-v1.0.2.zip" target="_blank" rel="noopener noreferrer">
-                直链下载完整包 ZIP (46.7 MB)
+              <a class="btn btn-secondary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="dl.releases">打开 GitHub Releases</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
               </a>
             </div>
-
-            <a class="dl-inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat.exe" target="_blank" rel="noopener noreferrer"><span class="dl-inline-link-text">仅升级老版本：单文件 ChipBeat.exe </span><span class="dl-inline-link-tail nowrap"><span class="dl-inline-link-text">(39.3 MB)</span><svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+            <a class="inline-link dl-exe" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat.exe" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="dl.exeLink">仅升级老版本：单文件 ChipBeat.exe（39.3 MB）</span>
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
           </div>
 
-          <aside class="dl-deck-note" aria-label="运行与驱动加载提示">
-            <p class="dl-note-kicker">部署与驱动加载说明</p>
-            <p class="dl-tip">
-              <strong>运行提示：</strong>解压后请保持三个文件位于同一文件夹；首次启动建议右键选择「以管理员身份运行」以便正常加载底层温度与风扇驱动。若遇 SmartScreen 提示或被火绒拦截驱动，请参见下方<a href="#faq">常见问题</a>。
-            </p>
-            <dl class="dl-bundle-list">
+          <aside class="dl-side" data-spotlight data-tilt="2.4" data-i18n-aria-label="dl.sideAria" aria-label="部署与驱动加载说明">
+            <p class="eyebrow" data-i18n="dl.sideTitle">部署与驱动加载</p>
+            <p class="dl-tip" data-i18n="dl.tip">安装程序会引导完成安装，无需手动解压；若选择便携包，请保持三个文件位于同一文件夹。首次启动建议右键选择「以管理员身份运行」，以便正常加载底层温度与风扇驱动。若遇 SmartScreen 提示或被火绒拦截驱动，请参见<a href="#faq">常见问题</a>。</p>
+            <p class="bundle-label" data-i18n="dl.bundleLabel">便携包内容</p>
+            <dl class="bundle">
               <div>
-                <dt>主程序</dt>
+                <dt data-i18n="dl.fileMain">主程序</dt>
                 <dd><code>ChipBeat.exe</code></dd>
               </div>
               <div>
-                <dt>传感器内核驱动</dt>
+                <dt data-i18n="dl.fileDriver">传感器内核驱动</dt>
                 <dd><code>ChipBeat.sys</code></dd>
               </div>
               <div>
-                <dt>独立原子更新器</dt>
+                <dt data-i18n="dl.fileUpdater">独立原子更新器</dt>
                 <dd><code>updater.exe</code></dd>
               </div>
             </dl>
           </aside>
         </div>
 
-        <!-- 下半部：2×2 SHA-256 校验矩阵 + PowerShell 命令条 -->
-        <div class="verify-bench" role="region" aria-label="文件完整性 SHA-256 校验信息">
-          <div class="verify-bench-head">
-            <h3 class="verify-title">v1.0.2 文件完整性校验（<span class="nowrap">SHA-256</span>）</h3>
-            <span class="verify-badge">4 项官方资产公开可验</span>
+        <div class="verify" role="region" data-spotlight data-tilt="1.5" data-i18n-aria-label="verify.aria" aria-label="SHA-256 文件完整性校验">
+          <div class="verify-head">
+            <h3 class="verify-title" data-i18n="verify.title">v1.0.2 文件完整性校验（SHA-256）</h3>
+            <span class="badge" data-i18n="verify.badge">5 项官方资产公开可验</span>
           </div>
-
-          <div class="hash-grid">
-            <div class="hash-card">
+          <div class="hash-list">
+            <div class="hash-row">
+              <div class="hash-meta">
+                <span class="hash-file">ChipBeat-Setup-v1.0.2.exe</span>
+                <span class="hash-size" data-i18n="verify.installerSize">50,986,168 字节</span>
+              </div>
+              <code id="hash-setup">D27DF06D4CEE5C72B42A4F60711A6E400A0020739B7AB2D045E1F407EC259BAD</code>
+              <button class="copy-btn" type="button" data-copy-target="hash-setup" data-i18n="copy.copy">复制</button>
+            </div>
+            <div class="hash-row">
               <div class="hash-meta">
                 <span class="hash-file">ChipBeat-v1.0.2.zip</span>
-                <span class="hash-size">48,919,584 字节</span>
+                <span class="hash-size" data-i18n="verify.zipSize">48,919,584 字节</span>
               </div>
-              <div class="hash-row">
-                <code id="hash-zip">691DD188BE749808222CBCDBC8ECA9A491C7CEE611F8E864AB73D903E4C6D430</code>
-                <button class="copy-btn" type="button" data-copy-target="hash-zip">复制</button>
-              </div>
+              <code id="hash-zip">691DD188BE749808222CBCDBC8ECA9A491C7CEE611F8E864AB73D903E4C6D430</code>
+              <button class="copy-btn" type="button" data-copy-target="hash-zip" data-i18n="copy.copy">复制</button>
             </div>
-
-            <div class="hash-card">
+            <div class="hash-row">
               <div class="hash-meta">
                 <span class="hash-file">ChipBeat.exe</span>
-                <span class="hash-size">41,237,254 字节</span>
+                <span class="hash-size" data-i18n="verify.exeSize">41,237,254 字节</span>
               </div>
-              <div class="hash-row">
-                <code id="hash-exe">72897613423842919BB009A603A988FDB5ACA1760A2D369DC8009CCFD6A85CCF</code>
-                <button class="copy-btn" type="button" data-copy-target="hash-exe">复制</button>
-              </div>
+              <code id="hash-exe">72897613423842919BB009A603A988FDB5ACA1760A2D369DC8009CCFD6A85CCF</code>
+              <button class="copy-btn" type="button" data-copy-target="hash-exe" data-i18n="copy.copy">复制</button>
             </div>
-
-            <div class="hash-card">
+            <div class="hash-row">
               <div class="hash-meta">
                 <span class="hash-file">ChipBeat.sys</span>
-                <span class="hash-size">14,544 字节</span>
+                <span class="hash-size" data-i18n="verify.sysSize">14,544 字节</span>
               </div>
-              <div class="hash-row">
-                <code id="hash-sys">11BD2C9F9E2397C9A16E0990E4ED2CF0679498FE0FD418A3DFDAC60B5C160EE5</code>
-                <button class="copy-btn" type="button" data-copy-target="hash-sys">复制</button>
-              </div>
+              <code id="hash-sys">11BD2C9F9E2397C9A16E0990E4ED2CF0679498FE0FD418A3DFDAC60B5C160EE5</code>
+              <button class="copy-btn" type="button" data-copy-target="hash-sys" data-i18n="copy.copy">复制</button>
             </div>
-
-            <div class="hash-card">
+            <div class="hash-row">
               <div class="hash-meta">
                 <span class="hash-file">updater.exe</span>
-                <span class="hash-size">8,298,041 字节</span>
+                <span class="hash-size" data-i18n="verify.updaterSize">8,298,041 字节</span>
               </div>
-              <div class="hash-row">
-                <code id="hash-updater">6D77B73BA9CF8399B54866577936839BDE8217FD74099ACAA6820E392E9526CC</code>
-                <button class="copy-btn" type="button" data-copy-target="hash-updater">复制</button>
-              </div>
+              <code id="hash-updater">6D77B73BA9CF8399B54866577936839BDE8217FD74099ACAA6820E392E9526CC</code>
+              <button class="copy-btn" type="button" data-copy-target="hash-updater" data-i18n="copy.copy">复制</button>
             </div>
           </div>
-
           <div class="ps-hint">
             <span class="ps-prompt" aria-hidden="true">PS&gt;</span>
-            <span class="ps-label">PowerShell 校验命令（推荐 ZIP）：</span>
-            <code id="ps-cmd">Get-FileHash ".\ChipBeat-v1.0.2.zip" -Algorithm SHA256</code>
-            <button class="ps-copy-btn" type="button" data-copy-cmd="ps-cmd">复制命令</button>
+            <span class="ps-label" data-i18n="verify.psLabel">PowerShell 校验命令（以安装程序为例）：</span>
+            <code id="ps-cmd">Get-FileHash ".\ChipBeat-Setup-v1.0.2.exe" -Algorithm SHA256</code>
+            <button class="copy-btn" type="button" data-copy-cmd="ps-cmd" data-i18n="copy.cmd">复制命令</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. 更新日志（顶部 v1.0.2 聚焦板 + 下方 2 列历史归档矩阵） -->
-    <section class="section section-canvas" id="changelog" aria-labelledby="changelog-heading">
+    <!-- 更新日志 -->
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
       <div class="wrap">
         <div class="section-head">
-          <div class="section-head-left">
-            <p class="section-eyebrow">版本演进 · v1.0.2 及历史归档</p>
-            <h2 id="changelog-heading">更新日志</h2>
+          <div>
+            <p class="eyebrow" data-i18n="changelog.eyebrow">版本演进 · v1.0.2 → v1.0.0 + 更名前归档</p>
+            <h2 class="section-title" id="changelog-title" data-i18n="changelog.title">更新日志</h2>
           </div>
-          <p class="section-desc">记录已正式发布的版本演进历史（含更名前 v1.3.0–v1.3.4 历史归档），完整资产与说明可在 GitHub Releases 查看。</p>
+          <p class="section-desc" data-i18n="changelog.desc">记录已正式发布的版本演进（v1.0.2、v1.0.1、v1.0.0）与更名前 v1.3.x 历史归档；完整资产与说明可在 GitHub Releases 查看。</p>
         </div>
 
-        <!-- 最新正式版 v1.0.2 全宽聚焦卡片 -->
-        <article class="release-spotlight">
-          <div class="release-spotlight-head">
+        <article class="release-spotlight" data-spotlight data-tilt="1.8">
+          <div class="release-head">
             <div class="release-ver-group">
               <h3 class="release-ver">v1.0.2</h3>
-              <span class="latest-tag">当前最新正式版</span>
+              <span class="badge badge-strong" data-i18n="changelog.latest">当前最新正式版</span>
               <time datetime="2026-12-12">2026-12-12</time>
             </div>
-            <a class="release-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">
-              Release 详情
-              <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="changelog.details">Release 详情</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
           </div>
           <ul class="release-notes release-notes-grid">
-            <li><strong>托盘左键单击打开主界面</strong>：点击右下角系统托盘图标左键即可直接打开、还原并置前主窗口，隐藏前自动记住最大化（<code>zoomed</code>）状态不降级，内置 <code>250ms</code> 双击幂等防抖绝不反向隐藏，同时 100% 保持右键菜单顺序与全部功能。</li>
-            <li><strong>主题新增「跟随系统」三态与实时切换</strong>：设置页新增「浅色模式 / 深色模式 / 跟随系统」三态胶囊，基于 Win32 注册表内核事件（0% 待机 CPU）实时监听 Windows 深浅色变化，无需重启即刻同步主窗、DWM 标题栏、迷你浮窗、OSD 与设置/帮助弹窗。</li>
-            <li><strong>浅色纯白 / 深色纯黑双主题焕新</strong>：浅色主画布升级为纯白（<code>#ffffff</code> + <code>#fafafa</code> 卡片 + <code>#f5f6f8</code> 侧栏），深色主画布升级为纯黑（<code>#000000</code> + <code>#111111</code> 卡片 + <code>#0a0a0a</code> 侧栏），全套 43 项语义配色与硬件配置长图 PNG 同步焕新，通过 WCAG AA 60/60 对比度矩阵校验。</li>
-            <li><strong>老配置无损兼容与一键在线升级</strong>：保留原有 <code>light</code> / <code>dark</code> 偏好配置无损兼容，同视觉态切「跟随系统」零闪屏；底层驱动 <code>ChipBeat.sys</code> 与更新器 <code>updater.exe</code> 保持不变，现有 <code>v1.0.0</code> / <code>v1.0.1</code> 用户可直接通过应用内在线更新一键升级。</li>
+            <li data-i18n="rel.102.1"><strong>托盘左键单击打开主界面</strong>：点击右下角系统托盘图标左键即可直接打开、还原并置前主窗口，隐藏前自动记住最大化（<code>zoomed</code>）状态不降级，内置 <code>250ms</code> 双击幂等防抖绝不反向隐藏，同时 100% 保持右键菜单顺序与全部功能。</li>
+            <li data-i18n="rel.102.2"><strong>主题新增「跟随系统」三态与实时切换</strong>：设置页新增「浅色模式 / 深色模式 / 跟随系统」三态胶囊，基于 Win32 注册表内核事件（0% 待机 CPU）实时监听 Windows 深浅色变化，无需重启即刻同步主窗、DWM 标题栏、迷你浮窗、OSD 与设置 / 帮助弹窗。</li>
+            <li data-i18n="rel.102.3"><strong>浅色纯白 / 深色纯黑双主题焕新</strong>：浅色主画布升级为纯白（<code>#ffffff</code> + <code>#fafafa</code> 卡片 + <code>#f5f6f8</code> 侧栏），深色主画布升级为纯黑（<code>#000000</code> + <code>#111111</code> 卡片 + <code>#0a0a0a</code> 侧栏），全套 43 项语义配色与硬件配置长图 PNG 同步焕新，通过 WCAG AA 60/60 对比度矩阵校验。</li>
+            <li data-i18n="rel.102.4"><strong>老配置无损兼容与一键在线升级</strong>：保留原有 <code>light</code> / <code>dark</code> 偏好配置无损兼容，同视觉态切「跟随系统」零闪屏；底层驱动 <code>ChipBeat.sys</code> 与更新器 <code>updater.exe</code> 保持不变，现有 <code>v1.0.0</code> / <code>v1.0.1</code> 用户可直接通过应用内在线更新一键升级。</li>
           </ul>
         </article>
 
-        <!-- 历史版本归档（v1.0.1 / v1.0.0 / v1.3.4 默认展开，v1.3.3–v1.3.0 默认折叠收起） -->
         <div class="archive-grid">
-          <!-- v1.0.1 -->
-          <article class="release-card release-card-featured">
-            <div class="release-header">
+          <article class="release-card" data-spotlight data-tilt="2.2">
+            <div class="release-head">
               <div class="release-ver-group">
                 <h3 class="release-ver">v1.0.1</h3>
                 <time datetime="2026-12-11">2026-12-11</time>
               </div>
-              <a class="release-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <ul class="release-notes">
-              <li><strong>全新品牌图标「一笔芯跳 C · 深蓝黑」全端焕新</strong>：全面替换改名前沿用的旧图标，启用全新深蓝黑圆角方徽 + 一笔连续白色 C 与冰青心电脉冲设计；完整内置 9 帧多尺寸（<code>16 / 20 / 24 / 32 / 40 / 48 / 64 / 128 / 256px</code>）独立小尺寸光学补偿，覆盖 EXE 资源、Windows 任务栏、系统托盘、窗口标题栏、侧栏品牌标及官网 Logo / Favicon。</li>
-              <li><strong>轻量纯视觉升级，无功能逻辑改动</strong>：底层传感器驱动 <code>ChipBeat.sys</code>、独立更新器 <code>updater.exe</code> 及全部实时监控、多屏诊断与脱敏导出逻辑保持原样；现有 <code>v1.0.0</code> 用户可直接通过应用内在线更新一键无损升级至 <code>v1.0.1</code>。</li>
+              <li data-i18n="rel.101.1"><strong>全新品牌图标「一笔芯跳 C · 深蓝黑」全端焕新</strong>：全面替换改名前沿用的旧图标，启用全新深蓝黑圆角方徽 + 一笔连续白色 C 与冰青心电脉冲设计；完整内置 9 帧多尺寸（<code>16 / 20 / 24 / 32 / 40 / 48 / 64 / 128 / 256px</code>）独立小尺寸光学补偿，覆盖 EXE 资源、Windows 任务栏、系统托盘、窗口标题栏、侧栏品牌标及官网 Logo / Favicon。</li>
+              <li data-i18n="rel.101.2"><strong>轻量纯视觉升级，无功能逻辑改动</strong>：底层传感器驱动 <code>ChipBeat.sys</code>、独立更新器 <code>updater.exe</code> 及全部实时监控、多屏诊断与脱敏导出逻辑保持原样；现有 <code>v1.0.0</code> 用户可直接通过应用内在线更新一键无损升级至 <code>v1.0.1</code>。</li>
             </ul>
           </article>
-          <!-- v1.0.0 -->
-          <article class="release-card release-card-featured">
-            <div class="release-header">
+
+          <article class="release-card" data-spotlight data-tilt="2.2">
+            <div class="release-head">
               <div class="release-ver-group">
                 <h3 class="release-ver">v1.0.0</h3>
                 <time datetime="2026-12-11">2026-12-11</time>
               </div>
-              <a class="release-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
             <ul class="release-notes">
-              <li><strong>全新品牌「芯跳 ChipBeat」正式启航</strong>：启用全新中英文品牌「芯跳 / ChipBeat」，版本号以 <code>v1.0.0</code> 重新起算；窗口标题、侧栏品牌、系统托盘提示（随中英文自动切换）、关于页、诊断报告（HTML / PDF / CSV）与硬件配置长图全面同步，发布文件统一为无空格命名的 <code>ChipBeat.exe</code>、<code>ChipBeat.sys</code> 与 <code>ChipBeat-v1.0.0.zip</code>。</li>
-              <li><strong>老版本无损升级与自动迁移</strong>：旧版 <code>v1.3.x</code> 用户经应用内在线更新升级后，首次启动自动将本地主程序与驱动原子更名为 <code>ChipBeat.exe</code> / <code>ChipBeat.sys</code>，同步修正快捷方式与开机自启注册表项，并将原有配置、SQLite 历史库与多屏扩展拓扑无损复制至 <code>%APPDATA%\ChipBeat\</code>（保留旧目录，失败自动回退）。</li>
-              <li><strong>独立版本清单与动态驱动匹配</strong>：<code>v1.0.0</code> 起启用独立官方清单 <code>chipbeat-version.json</code>，保持 HTTPS + 字节数 + SHA-256 三重校验，并按当前运行可执行文件名动态匹配同目录 <code>.sys</code> 驱动，配合新版 <code>updater.exe</code> 实现安全备份与原子回滚。</li>
-              <li><strong>完整继承既有全套核心能力</strong>：完整保留「参数信息 | 显示设置 | 屏幕工具」三子页多屏工具箱与 15 秒高危回滚、显卡 PCI 板卡厂商识别、<code>880×600</code> 最小窗口布局适配、单线程 LHM 采集与退出句柄清理稳定性修复，以及 OSD / 迷你浮窗跨屏拖拽与点击穿透。</li>
+              <li data-i18n="rel.100.1"><strong>全新品牌「芯跳 ChipBeat」正式启航</strong>：启用全新中英文品牌「芯跳 / ChipBeat」，版本号以 <code>v1.0.0</code> 重新起算；窗口标题、侧栏品牌、系统托盘提示（随中英文自动切换）、关于页、诊断报告（HTML / PDF / CSV）与硬件配置长图全面同步，发布文件统一为无空格命名的 <code>ChipBeat.exe</code>、<code>ChipBeat.sys</code> 与 <code>ChipBeat-v1.0.0.zip</code>。</li>
+              <li data-i18n="rel.100.2"><strong>老版本无损升级与自动迁移</strong>：旧版 <code>v1.3.x</code> 用户经应用内在线更新升级后，首次启动自动将本地主程序与驱动原子更名为 <code>ChipBeat.exe</code> / <code>ChipBeat.sys</code>，同步修正快捷方式与开机自启注册表项，并将原有配置、SQLite 历史库与多屏扩展拓扑无损复制至 <code>%APPDATA%\ChipBeat\</code>（保留旧目录，失败自动回退）。</li>
+              <li data-i18n="rel.100.3"><strong>独立版本清单与动态驱动匹配</strong>：<code>v1.0.0</code> 起启用独立官方清单 <code>chipbeat-version.json</code>，保持 HTTPS + 字节数 + SHA-256 三重校验，并按当前运行可执行文件名动态匹配同目录 <code>.sys</code> 驱动，配合新版 <code>updater.exe</code> 实现安全备份与原子回滚。</li>
+              <li data-i18n="rel.100.4"><strong>完整继承既有全套核心能力</strong>：完整保留「参数信息 | 显示设置 | 屏幕工具」三子页多屏工具箱与 15 秒高危回滚、显卡 PCI 板卡厂商识别、<code>880×600</code> 最小窗口布局适配、单线程 LHM 采集与退出句柄清理稳定性修复，以及 OSD / 迷你浮窗跨屏拖拽与点击穿透。</li>
             </ul>
           </article>
-          <!-- v1.3.4 -->
-          <article class="release-card release-card-featured">
-            <div class="release-header">
-              <div class="release-ver-group">
-                <h3 class="release-ver">v1.3.4</h3>
-                <time datetime="2026-12-10">2026-12-10</time>
-              </div>
-              <a class="release-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.4" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </div>
-            <ul class="release-notes">
-              <li><strong>显示器设置与屏幕工具全面升级</strong>：显示器页升级为「参数信息 | 显示设置 | 屏幕工具」三子页，新增主显示器切换、复制/扩展/仅单屏多显模式切换与扩展拓扑配置保存恢复、分辨率/自定义分辨率/方向/缩放/文字大小调节、交互式多屏排布拖动与 15 秒高危切换自动回滚保护。</li>
-              <li><strong>显卡厂商识别与最小窗口布局优化</strong>：新增 PCI 子系统厂商映射识别（如影驰、华硕、微星等），显卡页直接展示板卡品牌；同时优化 <code>880×600</code> 最小窗口下的概览时间切换、CPU 压力测试熔断档位与存储空间分析 4 列完整展示。</li>
-              <li><strong>稳定性与崩溃根治</strong>：彻底解决系统页电源刷新及开关设置弹窗后因跨线程 GC 触发的致命 <code>Tcl_AsyncDelete</code> 闪退问题，统一 LHM 主线程单线程采集、补齐弹窗与控件销毁清理链路并规范退出期 Tk 句柄递归释放顺序；同步补强关闭后残余 Tk 句柄测试锁。</li>
-              <li><strong>OSD 与迷你浮窗真鼠标拖拽修复</strong>：移除设置弹窗模态抓焦对兄弟浮窗鼠标事件的拦截，修复打开设置窗后 OSD 与迷你浮窗拖不动、右键菜单与 <code>✕</code> 关闭无响应的问题；同步补齐启动定时器防孤儿窗守卫与多屏边缘柔和钳制（贴顶松手贴齐本屏边缘，不再弹回主屏右上角）。</li>
-            </ul>
-          </article>
+        </div>
 
-          <!-- v1.3.3 -->
-          <details class="release-card release-archive-item">
-            <summary class="release-archive-summary">
-              <div class="release-ver-group">
-                <h3 class="release-ver">v1.3.3</h3>
-                <time datetime="2026-12-08">2026-12-08</time>
-              </div>
+        <div class="archive-list">
+          <h3 class="archive-list-title" data-i18n="changelog.archiveTitle">更名前历史归档 · v1.3.x</h3>
+
+          <details class="release-archive-item" data-spotlight data-tilt="1.5">
+            <summary>
+              <span class="archive-ver">v1.3.4</span>
+              <time datetime="2026-12-10">2026-12-10</time>
             </summary>
-            <div class="release-archive-body">
+            <div class="archive-body">
               <ul class="release-notes">
-                <li><strong>浮窗全面升级（OSD 与迷你浮窗）</strong>：修复首次打开落点 <code>(0, 0)</code> 及拖动失效问题，自动迁移旧坐标至主屏右上角；支持跨屏负坐标拖动、四角停靠、精确 X/Y 坐标定位与双浮窗同开自动避让防重叠；新增迷你浮窗点击穿透（<code>Alt+Shift+M</code>）、OSD 横/纵向布局与指标自定义，以及迷你浮窗内存 GB / 实时网速显示。</li>
-                <li><strong>显示器「屏幕工具箱」</strong>：显示器页升级为「参数信息 | 屏幕工具」双子页，新增 ICC 色彩配置文件读取、热插拔自动刷新、三套跨屏全屏检测工具（坏点/漏光、灰阶色带、高刷拖影）、DDC/CI 硬件亮度与对比度调节（含笔记本 WMI 回退）、带 15 秒自动回滚保护的刷新率快捷切换及一键多屏编号识别。</li>
-                <li><strong>日常监控体验增强</strong>：新增系统托盘实时数字温度图标（关闭 / CPU / GPU），历史趋势新增 <code>15m</code> 档位，概览图表支持使用率 / 温度 / 功耗三指标切换与时间窗口峰值温度、峰值功耗标注。</li>
-                <li><strong>诊断三件套</strong>：网络页新增默认网关与自定义目标延迟/丢包率（Ping）监控；系统页新增一键导出深/浅主题硬件配置长图（PNG）；CPU 页新增带温度熔断保护与低优先级防卡顿调度的轻量多核压力自检。</li>
+                <li data-i18n="rel.134.1"><strong>显示器设置与屏幕工具全面升级</strong>：显示器页升级为「参数信息 | 显示设置 | 屏幕工具」三子页，新增主显示器切换、复制 / 扩展 / 仅单屏多显模式切换与扩展拓扑配置保存恢复、分辨率 / 自定义分辨率 / 方向 / 缩放 / 文字大小调节、交互式多屏排布拖动与 15 秒高危切换自动回滚保护。</li>
+                <li data-i18n="rel.134.2"><strong>显卡厂商识别与最小窗口布局优化</strong>：新增 PCI 子系统厂商映射识别（如影驰、华硕、微星等），显卡页直接展示板卡品牌；同时优化 <code>880×600</code> 最小窗口下的概览时间切换、CPU 压力测试熔断档位与存储空间分析 4 列完整展示。</li>
+                <li data-i18n="rel.134.3"><strong>稳定性与崩溃根治</strong>：彻底解决系统页电源刷新及开关设置弹窗后因跨线程 GC 触发的致命 <code>Tcl_AsyncDelete</code> 闪退问题，统一 LHM 主线程单线程采集、补齐弹窗与控件销毁清理链路并规范退出期 Tk 句柄递归释放顺序；同步补强关闭后残余 Tk 句柄测试锁。</li>
+                <li data-i18n="rel.134.4"><strong>OSD 与迷你浮窗真鼠标拖拽修复</strong>：移除设置弹窗模态抓焦对兄弟浮窗鼠标事件的拦截，修复打开设置窗后 OSD 与迷你浮窗拖不动、右键菜单与 <code>✕</code> 关闭无响应的问题；同步补齐启动定时器防孤儿窗守卫与多屏边缘柔和钳制（贴顶松手贴齐本屏边缘，不再弹回主屏右上角）。</li>
               </ul>
-              <a class="release-link release-archive-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.3" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.4" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
           </details>
 
-          <!-- v1.3.2 -->
-          <details class="release-card release-archive-item">
-            <summary class="release-archive-summary">
-              <div class="release-ver-group">
-                <h3 class="release-ver">v1.3.2</h3>
-                <time datetime="2026-12-08">2026-12-08</time>
-              </div>
+          <details class="release-archive-item" data-spotlight data-tilt="1.5">
+            <summary>
+              <span class="archive-ver">v1.3.3</span>
+              <time datetime="2026-12-08">2026-12-08</time>
             </summary>
-            <div class="release-archive-body">
+            <div class="archive-body">
               <ul class="release-notes">
-                <li>新增独立「显示器」页面，展示多屏拓扑布局预览、分辨率与精确刷新率、色深与 HDR/WCG、连接接口、DPI 缩放及 EDID 物理尺寸与制造日期，并同步写入系统页、配置摘要及 HTML / PDF / CSV 诊断报告。</li>
-                <li>系统页电源计划卡片新增「一键解锁卓越性能」按钮，支持幂等解锁 Windows 隐藏的卓越性能电源模式。</li>
-                <li>修复页面切换与动态内容高度变化后滚动条偶发无法恢复及鼠标滚轮失效的问题。</li>
+                <li data-i18n="rel.133.1"><strong>浮窗全面升级（OSD 与迷你浮窗）</strong>：修复首次打开落点 <code>(0, 0)</code> 及拖动失效问题，自动迁移旧坐标至主屏右上角；支持跨屏负坐标拖动、四角停靠、精确 X/Y 坐标定位与双浮窗同开自动避让防重叠；新增迷你浮窗点击穿透（<code>Alt+Shift+M</code>）、OSD 横 / 纵向布局与指标自定义，以及迷你浮窗内存 GB / 实时网速显示。</li>
+                <li data-i18n="rel.133.2"><strong>显示器「屏幕工具箱」</strong>：显示器页升级为「参数信息 | 屏幕工具」双子页，新增 ICC 色彩配置文件读取、热插拔自动刷新、三套跨屏全屏检测工具（坏点 / 漏光、灰阶色带、高刷拖影）、DDC/CI 硬件亮度与对比度调节（含笔记本 WMI 回退）、带 15 秒自动回滚保护的刷新率快捷切换及一键多屏编号识别。</li>
+                <li data-i18n="rel.133.3"><strong>日常监控体验增强</strong>：新增系统托盘实时数字温度图标（关闭 / CPU / GPU），历史趋势新增 <code>15m</code> 档位，概览图表支持使用率 / 温度 / 功耗三指标切换与时间窗口峰值温度、峰值功耗标注。</li>
+                <li data-i18n="rel.133.4"><strong>诊断三件套</strong>：网络页新增默认网关与自定义目标延迟 / 丢包率（Ping）监控；系统页新增一键导出深 / 浅主题硬件配置长图（PNG）；CPU 页新增带温度熔断保护与低优先级防卡顿调度的轻量多核压力自检。</li>
               </ul>
-              <a class="release-link release-archive-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.2" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.3" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
           </details>
 
-          <!-- v1.3.1 -->
-          <details class="release-card release-archive-item">
-            <summary class="release-archive-summary">
-              <div class="release-ver-group">
-                <h3 class="release-ver">v1.3.1</h3>
-                <time datetime="2026-12-06">2026-12-06</time>
-              </div>
+          <details class="release-archive-item" data-spotlight data-tilt="1.5">
+            <summary>
+              <span class="archive-ver">v1.3.2</span>
+              <time datetime="2026-12-08">2026-12-08</time>
             </summary>
-            <div class="release-archive-body">
+            <div class="archive-body">
               <ul class="release-notes">
-                <li>进程页面默认折叠子进程，列表更清爽，支持一键全部展开/折叠，搜索关键字时自动展开匹配项。</li>
-                <li>修复深色模式下告警规则页表头背景溢出问题，并统一排查同类表头渲染细节。</li>
-                <li>修复存储空间分析中点击「选择目录」偶发导致界面未响应的问题。</li>
+                <li data-i18n="rel.132.1">新增独立「显示器」页面，展示多屏拓扑布局预览、分辨率与精确刷新率、色深与 HDR/WCG、连接接口、DPI 缩放及 EDID 物理尺寸与制造日期，并同步写入系统页、配置摘要及 HTML / PDF / CSV 诊断报告。</li>
+                <li data-i18n="rel.132.2">系统页电源计划卡片新增「一键解锁卓越性能」按钮，支持幂等解锁 Windows 隐藏的卓越性能电源模式。</li>
+                <li data-i18n="rel.132.3">修复页面切换与动态内容高度变化后滚动条偶发无法恢复及鼠标滚轮失效的问题。</li>
               </ul>
-              <a class="release-link release-archive-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.1" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.2" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
             </div>
           </details>
 
-          <!-- v1.3.0 -->
-          <details class="release-card release-archive-item">
-            <summary class="release-archive-summary">
-              <div class="release-ver-group">
-                <h3 class="release-ver">v1.3.0</h3>
-                <time datetime="2026-12-06">2026-12-06</time>
-              </div>
+          <details class="release-archive-item" data-spotlight data-tilt="1.5">
+            <summary>
+              <span class="archive-ver">v1.3.1</span>
+              <time datetime="2026-12-06">2026-12-06</time>
             </summary>
-            <div class="release-archive-body">
+            <div class="archive-body">
               <ul class="release-notes">
-                <li>新增在线自动更新：启动后后台静默检查新版本，支持在设置页手动检查、稍后提醒或跳过指定版本。</li>
-                <li>升级包下载强制执行 HTTPS + 文件字节大小 + SHA-256 哈希值三重校验，支持下载进度展示与随时取消。</li>
-                <li>新增独立更新器 <code>updater.exe</code>，实现旧版安全备份、原子替换、异常失败自动回滚及驱动占用重启提示。</li>
+                <li data-i18n="rel.131.1">进程页面默认折叠子进程，列表更清爽，支持一键全部展开 / 折叠，搜索关键字时自动展开匹配项。</li>
+                <li data-i18n="rel.131.2">修复深色模式下告警规则页表头背景溢出问题，并统一排查同类表头渲染细节。</li>
+                <li data-i18n="rel.131.3">修复存储空间分析中点击「选择目录」偶发导致界面未响应的问题。</li>
               </ul>
-              <a class="release-link release-archive-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">
-                Release 详情
-                <svg class="m-arrow" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.1" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </details>
+
+          <details class="release-archive-item" data-spotlight data-tilt="1.5">
+            <summary>
+              <span class="archive-ver">v1.3.0</span>
+              <time datetime="2026-12-06">2026-12-06</time>
+            </summary>
+            <div class="archive-body">
+              <ul class="release-notes">
+                <li data-i18n="rel.130.1">新增在线自动更新：启动后后台静默检查新版本，支持在设置页手动检查、稍后提醒或跳过指定版本。</li>
+                <li data-i18n="rel.130.2">升级包下载强制执行 HTTPS + 文件字节大小 + SHA-256 哈希值三重校验，支持下载进度展示与随时取消。</li>
+                <li data-i18n="rel.130.3">新增独立更新器 <code>updater.exe</code>，实现旧版安全备份、原子替换、异常失败自动回滚及驱动占用重启提示。</li>
+              </ul>
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.3.0" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
@@ -1149,57 +956,67 @@
       </div>
     </section>
 
-    <!-- 6. 常见问题（A 版左 4 右 8 分栏细线问答布局） -->
-    <section class="section section-surface" id="faq" aria-labelledby="faq-heading">
+    <!-- 常见问题 -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-layout">
         <div class="faq-aside">
-          <p class="section-eyebrow">排查与说明</p>
-          <h2 id="faq-heading">常见问题</h2>
-          <p class="section-desc">首次运行或遇到传感器无读数时，可按右侧说明快速排查；如遇其他问题欢迎在开源仓库反馈。</p>
-          <a class="faq-issue-link" href="https://github.com/RafaelSu8/chipbeat/issues" target="_blank" rel="noopener noreferrer">
-            <span>前往 GitHub Issues 反馈</span>
-            <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <p class="eyebrow" data-i18n="faq.eyebrow">排查与说明</p>
+          <h2 class="section-title" id="faq-title" data-i18n="faq.title">常见问题</h2>
+          <p class="section-desc" data-i18n="faq.desc">首次运行或传感器无读数时，可按右侧说明快速排查；其他问题欢迎在 GitHub 仓库反馈。</p>
+          <a class="inline-link faq-issue" href="https://github.com/RafaelSu8/chipbeat/issues" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="faq.issues">前往 GitHub Issues 反馈</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </a>
         </div>
 
         <div class="faq-list">
-          <details class="faq-item" open>
-            <summary><span class="faq-q">为什么 CPU / 主板温度或风扇传感器显示 <code>N/A</code>（不可用）？</span></summary>
-            <div class="faq-body">
+          <details class="faq-item" open data-spotlight data-tilt="1.8">
+            <summary>
+              <span class="faq-q" data-i18n="faq.q1">为什么 CPU / 主板温度或风扇传感器显示 <code>N/A</code>（不可用）？</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a1">
               <p>Windows 下读取底层硬件温度、风扇转速与主板电压需要加载同目录下的传感器内核驱动（<code>ChipBeat.sys</code>）。若界面显示 <code>N/A</code> 或提示未检测到传感器，请按以下两步排查：</p>
               <ol>
                 <li><strong>添加火绒白名单</strong>：火绒安全软件等防护工具默认可能静默拦截硬件监控驱动加载。请打开<strong>火绒安全软件 → 防护中心 / 信任区 → 添加文件夹</strong>，将 <code>ChipBeat</code> 所在的<strong>整个软件目录加入火绒白名单（信任区）</strong>。</li>
-                <li><strong>以管理员身份运行</strong>：确认解压后的 <code>ChipBeat.exe</code>、<code>ChipBeat.sys</code>、<code>updater.exe</code> 三个文件在同一文件夹内，右键点击 <code>ChipBeat.exe</code> 选择<strong>「以管理员身份运行」</strong>即可正常读取传感器。</li>
+                <li><strong>以管理员身份运行</strong>：安装版请确认安装目录中 <code>ChipBeat.exe</code>、<code>ChipBeat.sys</code>、<code>updater.exe</code> 完整；便携版请确认解压后三个文件在同一文件夹。右键点击 <code>ChipBeat.exe</code> 选择<strong>「以管理员身份运行」</strong>即可正常读取传感器。</li>
               </ol>
             </div>
           </details>
 
-          <details class="faq-item" open>
-            <summary><span class="faq-q">首次运行出现 Windows SmartScreen「已保护你的电脑」提示怎么办？</span></summary>
-            <div class="faq-body">
-              <p>由于新版 <code>ChipBeat.exe</code> 暂未配置商业代码签名，Windows SmartScreen 在首次运行时可能会弹出风险拦截提示；请先核对上方 <code>SHA-256</code> 校验值一致，再点击弹窗中的<strong>「更多信息」→「仍要运行」</strong>即可正常启动。</p>
+          <details class="faq-item" data-spotlight data-tilt="1.8">
+            <summary>
+              <span class="faq-q" data-i18n="faq.q2">首次运行安装器或主程序出现 Windows SmartScreen「已保护你的电脑」提示怎么办？</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a2">
+              <p>由于新版安装器与 <code>ChipBeat.exe</code> 暂未配置商业代码签名，Windows SmartScreen 在首次运行时可能会弹出风险拦截提示；请先确认下载来源为官方 GitHub Releases，并核对上方已公布的 <code>SHA-256</code> 校验值一致，再点击弹窗中的<strong>「更多信息」→「仍要运行」</strong>即可正常启动。</p>
             </div>
           </details>
 
-          <details class="faq-item" open>
-            <summary><span class="faq-q">软件支持哪些操作系统？系统配置要求是什么？</span></summary>
-            <div class="faq-body">
+          <details class="faq-item" data-spotlight data-tilt="1.8">
+            <summary>
+              <span class="faq-q" data-i18n="faq.q3">软件支持哪些操作系统？系统配置要求是什么？</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a3">
               <p>仅支持 <strong>Windows 10 / Windows 11 64 位（x64）</strong>操作系统。不支持 32 位系统、Windows 7 / 8，也不支持 macOS 或 Linux。</p>
             </div>
           </details>
 
-          <details class="faq-item">
-            <summary><span class="faq-q">首次下载应该选 ZIP 压缩包还是单独的 <code>ChipBeat.exe</code>？</span></summary>
-            <div class="faq-body">
-              <p>首次使用请下载 <code>ChipBeat-v1.0.2.zip</code> 完整压缩包并完整解压。压缩包内包含主程序、底层传感器驱动 <code>ChipBeat.sys</code> 与独立在线更新器 <code>updater.exe</code>，三者放在同一目录才能保证驱动加载与后续一键在线更新正常工作。<code>ChipBeat.exe</code> 单文件仅供已有完整目录的老版本手动覆盖升级或由内置更新器拉取使用。</p>
+          <details class="faq-item" data-spotlight data-tilt="1.8">
+            <summary>
+              <span class="faq-q" data-i18n="faq.q4">首次安装应该选安装程序、便携 ZIP，还是单独的 <code>ChipBeat.exe</code>？</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a4">
+              <p>首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.2.exe</code>，双击后一路「下一步」即可完成，无需手动解压或放置文件。希望解压即用可选择完整便携包 <code>ChipBeat-v1.0.2.zip</code>，请保持包内主程序、底层传感器驱动 <code>ChipBeat.sys</code> 与独立在线更新器 <code>updater.exe</code> 位于同一文件夹。<code>ChipBeat.exe</code> 单文件仅供已有完整目录的老版本手动覆盖升级或由内置更新器拉取使用。</p>
             </div>
           </details>
 
-          <details class="faq-item">
-            <summary><span class="faq-q">软件是否完全免费？会不会联网上传我的硬件信息？</span></summary>
-            <div class="faq-body">
+          <details class="faq-item" data-spotlight data-tilt="1.8">
+            <summary>
+              <span class="faq-q" data-i18n="faq.q5">软件是否完全免费？会不会联网上传我的硬件信息？</span>
+            </summary>
+            <div class="faq-body" data-i18n="faq.a5">
               <p>软件<strong>完全免费、无广告、无后台常驻服务捆绑</strong>。所有硬件监控数据、SQLite 历史趋势数据库（<code>history.db</code>）与配置文件（<code>config.json</code>）均保存在本机 <code>%APPDATA%\ChipBeat\</code> 目录；导出的诊断报告默认自动脱敏主机名、用户名、MAC 地址与远端 IP。除检查 GitHub 官方版本清单（<code>chipbeat-version.json</code>）及用户主动开启的网络 Ping 检测外，不会向任何外部服务器发送数据。</p>
             </div>
           </details>
@@ -1208,59 +1025,122 @@
     </section>
   </main>
 
-  <!-- 页脚收口（A 版浅色收口布局：上层标语与主按钮 + 下层 1px 细线分隔品牌与三链接） -->
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-close">
-        <div class="footer-close-copy">
-          <h2>轻量、透明、纯本地运行。</h2>
-          <p>下载 <strong>v1.0.2</strong> 便携包，解压即看整机硬件状态与多屏参数。</p>
+        <div>
+          <h2 class="footer-title" data-i18n="footer.title">轻量、透明、纯本地运行。</h2>
+          <p class="footer-desc" data-i18n="footer.desc">下载 v1.0.2，安装程序一路「下一步」，或取便携包解压即用。</p>
         </div>
         <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
-          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          前往 GitHub 下载 v1.0.2
+          <span data-i18n="footer.cta">前往 GitHub 下载 v1.0.2</span>
         </a>
       </div>
 
       <div class="footer-directory">
         <div class="footer-brand">
-          <div class="footer-title-row">
-            <img src="./assets/logo.png" alt="" width="24" height="24">
-            <strong>芯跳 ChipBeat</strong>
-            <span class="footer-ver">v1.0.2</span>
+          <div class="footer-brand-row">
+            <img src="./assets/logo.png" alt="" width="22" height="22">
+            <strong data-i18n="brand.name">芯跳 ChipBeat</strong>
           </div>
-          <p>免费、轻量、纯本地运行的 Windows 10/11 64 位硬件实时监控与诊断工具。</p>
+          <p data-i18n="footer.tagline">免费、轻量、纯本地运行的 Windows 10/11 64 位硬件监控与诊断工具。</p>
         </div>
 
-        <nav class="footer-links" aria-label="开源仓库与问题反馈链接">
-          <a href="https://github.com/RafaelSu8/chipbeat" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-          <a href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">GitHub Releases 下载</a>
-          <a href="https://github.com/RafaelSu8/chipbeat/issues" target="_blank" rel="noopener noreferrer">Issues 问题反馈</a>
+        <nav class="footer-links" data-i18n-aria-label="footer.linksAria" aria-label="GitHub 链接">
+          <a href="https://github.com/RafaelSu8/chipbeat" target="_blank" rel="noopener noreferrer" data-i18n="footer.repo">GitHub 仓库</a>
+          <a href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">GitHub Releases 下载</a>
+          <a href="https://github.com/RafaelSu8/chipbeat/issues" target="_blank" rel="noopener noreferrer" data-i18n="footer.issues">Issues 问题反馈</a>
         </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.legal">© 2026 Rafael Su · 芯跳 ChipBeat</span>
+        <span class="footer-build">ChipBeat · v1.0.2</span>
       </div>
     </div>
   </footer>
 
-  <!-- 原图放大预览弹窗 -->
-  <dialog class="lightbox" id="lightbox" aria-label="界面截图原图预览">
+  <dialog class="lightbox" id="lightbox" data-i18n-aria-label="lightbox.aria" aria-label="截图原图预览">
     <div class="lightbox-bar">
-      <span class="lightbox-caption" id="lightboxCaption">界面预览</span>
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图预览">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <span class="lightbox-caption" id="lightboxCaption" data-i18n="lightbox.caption">截图预览</span>
+      <button class="lightbox-close" id="lightboxClose" type="button">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        关闭
+        <span data-i18n="lightbox.close">关闭</span>
       </button>
     </div>
     <div class="lightbox-body">
-      <img id="lightboxImg" src="./assets/screenshots/overview.png" alt="系统概览页实机运行界面" width="1142" height="772">
+      <img id="lightboxImg" src="./assets/screenshots/overview.png" width="1142" height="772" alt="">
     </div>
   </dialog>
 
-  <div class="sr-only" role="status" aria-live="polite" id="liveAnnouncer"></div>
+  <dialog class="dl-dialog" id="downloadDialog" role="dialog" aria-modal="true" aria-labelledby="downloadDialogTitle">
+    <div class="dl-dialog-card">
+      <div class="dl-dialog-head">
+        <div>
+          <p class="eyebrow" data-i18n="modal.eyebrow">获取芯跳</p>
+          <h2 class="dl-dialog-title" id="downloadDialogTitle" data-i18n="modal.title">选择下载方式</h2>
+          <p class="dl-dialog-desc" data-i18n="modal.desc">推荐使用安装程序，一路「下一步」即可完成；喜欢解压即用，可选择完整便携包。</p>
+        </div>
+        <button class="dl-dialog-close" id="downloadClose" type="button" data-i18n-aria-label="modal.closeAria" aria-label="关闭下载弹窗">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
 
-  <script src="./main.js" defer></script>
+      <div class="dl-options">
+        <a class="dl-option dl-option-primary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat-Setup-v1.0.2.exe" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
+          <span class="dl-option-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5V13M12 13L8 9M12 13L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.5 16.5V19A1.5 1.5 0 0 0 6 20.5h12A1.5 1.5 0 0 0 19.5 19v-2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="dl-option-body">
+            <span class="dl-option-title" data-i18n="modal.installer">免费安装到 Windows</span>
+            <span class="dl-option-desc" data-i18n="modal.installerDesc">推荐 · 安装向导一路「下一步」，自动完成部署</span>
+            <span class="dl-option-meta">ChipBeat-Setup-v1.0.2.exe ·&nbsp;48.6&nbsp;MB</span>
+          </span>
+          <span class="dl-option-go" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+
+        <a class="dl-option" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat-v1.0.2.zip" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
+          <span class="dl-option-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="4" width="18" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M5 9v9.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V9" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 13h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="dl-option-body">
+            <span class="dl-option-title" data-i18n="modal.zip">下载完整包 ZIP</span>
+            <span class="dl-option-desc" data-i18n="modal.zipDesc">便携版 · 解压到同一文件夹直接运行</span>
+            <span class="dl-option-meta">ChipBeat-v1.0.2.zip ·&nbsp;46.7&nbsp;MB</span>
+          </span>
+          <span class="dl-option-go" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <p class="dl-dialog-note" data-i18n="modal.note">全部文件来自官方 GitHub Releases；SHA-256 校验值见下载页。</p>
+    </div>
+  </dialog>
+
+  <div class="sr-only" role="status" aria-live="polite" id="liveRegion"></div>
+
+  <script src="./script.js" defer></script>
+  <script src="./motion.js" defer></script>
 </body>
 </html>
