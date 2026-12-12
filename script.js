@@ -20,7 +20,7 @@
      ------------------------------------------------------------------ */
   var EN = {
     "skip": "Skip to main content",
-    "ann.text": "v1.0.2 is out — tray left-click opens the main window, and themes now follow Windows",
+    "ann.text": "v1.0.3 is out — PawnIO driver migration and automatic legacy-driver cleanup",
     "ann.link": "Read the changelog",
     "ann.closeAria": "Dismiss announcement",
 
@@ -47,7 +47,7 @@
 
     "demo.aria": "ChipBeat live screenshot viewer",
     "demo.label": "Live screenshots",
-    "demo.source": "v1.0.2 · real captures, dark theme",
+    "demo.source": "v1.0.3 · real captures, dark theme",
     "demo.zoomAria": "Enlarge the current screenshot",
     "demo.zoomLabel": "View full size",
     "demo.tablistAria": "Switch between 11 live screenshots",
@@ -64,8 +64,8 @@
     "shot.alerts.tab": "Alerts",
     "shot.system.tab": "System",
 
-    "proof.aria": "Release numbers and what is new in v1.0.2",
-    "proof.eyebrow": "Real numbers · v1.0.2",
+    "proof.aria": "Release numbers and what is new in v1.0.3",
+    "proof.eyebrow": "Real numbers · v1.0.3",
     "metric.pages.label": "Functional pages",
     "metric.pages.sub": "Overview to system",
     "metric.themes.label": "Theme modes",
@@ -75,13 +75,13 @@
     "metric.telemetry.label": "Telemetry",
     "metric.telemetry.sub": "Local only · nothing uploaded",
 
-    "new.title": "New in v1.0.2",
-    "new1.title": "Tray left-click, straight in",
-    "new1.text": "Left-click the tray icon to open, restore, and focus the main window—its previous maximized state is kept.",
-    "new2.title": "Theme, three ways",
-    "new2.text": "Light, dark, or follow Windows. When Windows switches, the main window, mini window, OSD, and dialogs follow instantly.",
-    "new3.title": "Pure white, pure black",
-    "new3.text": "A pure-white light canvas and a pure-black dark canvas, with all 43 semantic colors and the config image refreshed together.",
+    "new.title": "New in v1.0.3",
+    "new1.title": "PawnIO driver migration",
+    "new1.text": "Moves to the Microsoft-signed PawnIO 2.2.0 driver instead of the WinRing0 ChipBeat.sys that security tools and anti-cheat often flag. Upgrades stop R0ChipBeat and remove leftover driver files automatically.",
+    "new2.title": "Updates from a normal account",
+    "new2.text": "Runs without admin rights under Program Files and raises a single UAC prompt only when updating. The install folder keeps the standard Users(RX) ACL, with no write access for standard users.",
+    "new3.title": "Finishing touches",
+    "new3.text": "D-variant pure-black icons everywhere, the memory-cleanup result disappears after exactly 15 seconds, and DIMM text on physical memory cards is no longer truncated.",
 
     "features.eyebrow": "Core capabilities · 8 modules",
     "features.title": "Hardware, displays, and storage in one view",
@@ -131,7 +131,7 @@
     "f6.b1": "Left-click the tray icon to open, restore, and focus the main window",
     "f6.b2": "Cross-display dragging, edge clamping, and overlap avoidance for the mini window and OSD",
     "f6.b3": "Click-through (<code>Alt+Shift+M</code>) and custom layout metrics",
-    "f6.link": "See what's new in v1.0.2",
+    "f6.link": "See what's new in v1.0.3",
 
     "f7.eyebrow": "Space & cleanup",
     "f7.title": "Storage analysis and safe cleanup",
@@ -149,7 +149,7 @@
 
     "util.title": "Also built in",
     "util.aria": "More built-in tools",
-    "util.meta": "Included in v1.0.2 · ready out of the box",
+    "util.meta": "Included in v1.0.3 · ready out of the box",
     "util.1": "Threshold alert center with durations and cooldowns",
     "util.2": "Unlock Windows Ultimate Performance in one click",
     "util.3": "Export the hardware profile as a PNG",
@@ -159,41 +159,48 @@
 
     "download.eyebrow": "Official release · SHA-256 verifiable",
     "download.title": "Download free",
-    "download.desc": "The latest stable release is v1.0.2, hosted on GitHub Releases. All five published assets list SHA-256 checksums you can verify in PowerShell.",
+    "download.desc": "The latest stable release is v1.0.3, hosted on GitHub Releases. All four published assets list SHA-256 checksums you can verify in PowerShell.",
 
-    "dl.latest": "Latest Release · v1.0.2",
+    "dl.latest": "Latest Release · v1.0.3",
     "dl.os": "Windows 10 / 11 64-bit",
     "dl.free": "Free · installer or portable",
     "dl.title": "Get the official package",
-    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.2.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.2.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
+    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.3.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.3.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
     "dl.releases": "Open GitHub Releases",
-    "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (39.3 MB)",
+    "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (41.1 MB)",
     "dl.sideAria": "Setup and driver loading",
     "dl.sideTitle": "Setup and driver loading",
-    "dl.tip": "The installer walks you through setup—no manual extraction needed. If you choose the portable ZIP, keep all three files in the same folder. For the first launch, right-click and choose “Run as administrator” so the low-level temperature and fan driver can load. If SmartScreen warns you or Huorong blocks the driver, see the <a href=\"#faq\">FAQ</a>.",
+    "dl.tip": "The installer walks you through setup—no manual extraction needed. If you choose the portable ZIP, keep all three files in the same folder. For the first launch, right-click and choose “Run as administrator” so the PawnIO temperature and fan driver can load. If SmartScreen warns you, see the <a href=\"#faq\">FAQ</a>.",
     "dl.bundleLabel": "Inside the portable ZIP",
     "dl.fileMain": "Main executable",
-    "dl.fileDriver": "Sensor kernel driver",
+    "dl.fileDriver": "Official PawnIO installer",
     "dl.fileUpdater": "Standalone atomic updater",
 
     "verify.aria": "SHA-256 file integrity verification",
-    "verify.title": "v1.0.2 file integrity (SHA-256)",
-    "verify.badge": "5 official assets, publicly verifiable",
-    "verify.installerSize": "50,986,168 bytes",
-    "verify.zipSize": "48,919,584 bytes",
-    "verify.exeSize": "41,237,254 bytes",
+    "verify.title": "v1.0.3 file integrity (SHA-256)",
+    "verify.badge": "4 official assets, publicly verifiable",
+    "verify.installerSize": "55,786,977 bytes",
+    "verify.zipSize": "53,756,197 bytes",
+    "verify.exeSize": "43,099,228 bytes",
     "verify.sysSize": "14,544 bytes",
-    "verify.updaterSize": "8,298,041 bytes",
+    "verify.updaterSize": "8,314,531 bytes",
     "verify.psLabel": "PowerShell verification command (installer shown):",
     "copy.copy": "Copy",
     "copy.cmd": "Copy command",
 
-    "changelog.eyebrow": "Release history · v1.0.2 → v1.0.0 + pre-rename archive",
+    "changelog.eyebrow": "Release history · v1.0.3 → v1.0.0 + pre-rename archive",
     "changelog.title": "Changelog",
-    "changelog.desc": "The release history for v1.0.2, v1.0.1, and v1.0.0, plus the pre-rename v1.3.x archive. Full assets and notes live on GitHub Releases.",
+    "changelog.desc": "The release history for v1.0.3, v1.0.2, v1.0.1, and v1.0.0, plus the pre-rename v1.3.x archive. Full assets and notes live on GitHub Releases.",
     "changelog.latest": "Current stable",
     "changelog.details": "Release notes",
     "changelog.archiveTitle": "Pre-rename archive · v1.3.x",
+
+    "rel.103.1": "<strong>Sensor driver migrates to PawnIO</strong>: switches to the Microsoft-signed PawnIO 2.2.0 read-only hardware driver instead of the WinRing0 <code>ChipBeat.sys</code> that security tools and anti-cheat often flag. In-place upgrades stop and delete the legacy <code>R0ChipBeat</code> service and leftover driver files automatically.",
+    "rel.103.2": "<strong>Smooth migration with a safe fallback</strong>: after an in-app update, the driver guide offers to install PawnIO. Decline and the app runs in basic mode, falling back to WMI for CPU temperature or showing it as unavailable—never a fake 0°C / 0W. When PawnIO is installed, the full sensor set recovers in-process without a restart.",
+    "rel.103.3": "<strong>Updates from Program Files raise a single UAC prompt</strong>: the install folder keeps the standard <code>Users(RX)</code> ACL, and a normal-privilege update elevates only <code>updater.exe</code> through UAC. Standard users never get write access to Program Files.",
+    "rel.103.4": "<strong>D-variant pure-black icons everywhere</strong>: the app, taskbar, tray, desktop / Start-menu shortcuts, installer, and uninstaller all use the D-variant one-stroke C mark, with nine PE icon sizes embedded.",
+    "rel.103.5": "<strong>Memory cleanup and DIMM card polish</strong>: the one-click memory result disappears after exactly 15 seconds, and physical DIMM card text is no longer truncated.",
+    "rel.103.6": "<strong>Uninstall keeps PawnIO</strong>: PawnIO is a system-wide shared driver and stays installed by default when ChipBeat is removed. To remove it completely, uninstall PawnIO separately in Windows Settings › Apps.",
 
     "rel.102.1": "<strong>Left-click on the tray icon opens the main window</strong>: a left click on the notification-area icon opens, restores, and brings the main window to the front. The maximized (<code>zoomed</code>) state is remembered before hiding, a built-in <code>250ms</code> debounce makes double clicks idempotent, and the right-click menu keeps its original order and full feature set.",
     "rel.102.2": "<strong>New tri-state theme with live system sync</strong>: Settings gains a three-way control—Light / Dark / Follow system. A Win32 registry-based watcher (0% idle CPU) listens for Windows light/dark changes and updates the main window, DWM title bar, mini window, OSD, and settings/help dialogs instantly, with no restart.",
@@ -235,20 +242,20 @@
     "faq.desc": "If a sensor shows no reading on first run, start with the notes on the right. For anything else, open an issue on the GitHub repository.",
     "faq.issues": "Report on GitHub Issues",
     "faq.q1": "Why do CPU / motherboard temperatures or fan sensors show <code>N/A</code>?",
-    "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the kernel sensor driver in the same folder (<code>ChipBeat.sys</code>). If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Add a Huorong allowlist entry</strong>: security tools such as Huorong may block hardware-monitor drivers silently. Open <strong>Huorong Security → Protection Center / Trust Zone → Add folder</strong> and add the <strong>entire ChipBeat folder</strong> to the allowlist.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code>, <code>ChipBeat.sys</code>, and <code>updater.exe</code> are all present in the install folder; with the portable build, keep all three in the same folder after extracting. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
+    "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the Microsoft-signed PawnIO driver. From v1.0.3 the installer installs PawnIO 2.2.0 silently. If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Install the driver</strong>: open the in-app driver guide and click “Install driver now”, or run <code>ChipBeat-Setup-v1.0.3.exe</code> again. The full sensor set recovers in-process without a reboot.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code> and <code>updater.exe</code> are present in the install folder; with the portable build, keep the extracted files in the same folder. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
     "faq.q2": "What should I do when Windows SmartScreen says “Windows protected your PC” on the installer or app's first run?",
     "faq.a2": "<p>Neither the current installer nor <code>ChipBeat.exe</code> uses a commercial code-signing certificate, so SmartScreen may warn on first launch. Confirm the download comes from the official GitHub Releases and that the published <code>SHA-256</code> checksum above matches, then click <strong>“More info” → “Run anyway”</strong>.</p>",
     "faq.q3": "Which operating systems are supported, and what are the requirements?",
     "faq.a3": "<p>Windows 10 / Windows 11 64-bit (x64) only. 32-bit systems, Windows 7 / 8, macOS, and Linux are not supported.</p>",
     "faq.q4": "First install: the installer, the portable ZIP, or the standalone <code>ChipBeat.exe</code>?",
-    "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.2.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.2.zip</code> and keep the main executable, the low-level sensor driver <code>ChipBeat.sys</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
+    "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.3.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.3.zip</code> and keep the main executable, the official PawnIO installer <code>PawnIO_setup.exe</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
     "faq.q5": "Is the app completely free? Does it upload my hardware information?",
     "faq.a5": "<p>The app is <strong>completely free, ad-free, and bundles no background service</strong>. All monitoring data, the SQLite history database (<code>history.db</code>), and settings (<code>config.json</code>) stay in <code>%APPDATA%\\ChipBeat\\</code> on your PC. Exported diagnostic reports redact hostname, username, MAC address, and remote IPs by default. Apart from checking the official GitHub version manifest (<code>chipbeat-version.json</code>) and network Ping tests you start yourself, nothing is sent to any external server.</p>",
 
     "footer.linksAria": "GitHub links",
     "footer.title": "Light, transparent, fully local.",
-    "footer.desc": "Download v1.0.2—run the installer, or grab the portable ZIP and unzip.",
-    "footer.cta": "Download v1.0.2 on GitHub",
+    "footer.desc": "Download v1.0.3—run the installer, or grab the portable ZIP and unzip.",
+    "footer.cta": "Download v1.0.3 on GitHub",
     "footer.tagline": "A free, lightweight, fully local hardware monitor and diagnostics tool for Windows 10/11 64-bit.",
     "footer.repo": "GitHub repository",
     "footer.releases": "GitHub Releases",
@@ -863,7 +870,7 @@
   var annClose = document.getElementById("announcementClose");
 
   if (annBar && annClose) {
-    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.2";
+    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.3";
     try {
       if (localStorage.getItem(ANN_KEY) === annVersion) {
         docEl.classList.add("ann-dismissed");

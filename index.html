@@ -32,7 +32,7 @@
             document.documentElement.classList.remove("i18n-pending");
           }, 1600);
         }
-        if (localStorage.getItem("chipbeat-graphite-ann-dismissed") === "v1.0.2") {
+        if (localStorage.getItem("chipbeat-graphite-ann-dismissed") === "v1.0.3") {
           document.documentElement.classList.add("ann-dismissed");
         }
       } catch (e) {}
@@ -65,10 +65,10 @@
   <a class="skip-link" href="#main" data-i18n="skip">跳至主要内容</a>
 
   <!-- 公告条 -->
-  <div class="announcement" id="announcementBar" data-ann-version="v1.0.2">
+  <div class="announcement" id="announcementBar" data-ann-version="v1.0.3">
     <div class="announcement-inner">
       <span class="announcement-dot" aria-hidden="true"></span>
-      <span data-i18n="ann.text">v1.0.2 已发布 — 托盘左键直达主界面，主题新增跟随系统</span>
+      <span data-i18n="ann.text">v1.0.3 已发布 — 驱动迁移 PawnIO，旧驱动自动清理</span>
       <a class="announcement-link" href="#changelog">
         <span data-i18n="ann.link">查看更新日志</span>
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -233,7 +233,7 @@
             <div class="demo-chrome-right">
               <span>1142 × 772</span>
               <span aria-hidden="true">·</span>
-              <span data-i18n="demo.source">v1.0.2 · 纯黑主题实机采集</span>
+              <span data-i18n="demo.source">v1.0.3 · 纯黑主题实机采集</span>
             </div>
           </div>
 
@@ -344,10 +344,10 @@
       </div>
     </section>
 
-    <!-- 指标 + v1.0.2 新功能 -->
-    <section class="proof-band" data-i18n-aria-label="proof.aria" aria-label="版本数据与 v1.0.2 新功能">
+    <!-- 指标 + v1.0.3 新功能 -->
+    <section class="proof-band" data-i18n-aria-label="proof.aria" aria-label="版本数据与 v1.0.3 新功能">
       <div class="wrap">
-        <p class="eyebrow proof-eyebrow" data-i18n="proof.eyebrow">真实数字 · v1.0.2</p>
+        <p class="eyebrow proof-eyebrow" data-i18n="proof.eyebrow">真实数字 · v1.0.3</p>
         <div class="metrics-panel" data-spotlight data-tilt="2.2">
           <div class="metrics">
             <div class="metric">
@@ -375,7 +375,7 @@
 
         <div class="whats-new">
           <div class="whats-new-head">
-            <h2 class="whats-new-title" data-i18n="new.title">v1.0.2 新功能</h2>
+            <h2 class="whats-new-title" data-i18n="new.title">v1.0.3 新功能</h2>
           </div>
           <div class="whats-new-grid">
             <div class="news-item" data-spotlight data-tilt="2.2">
@@ -386,8 +386,8 @@
                 </svg>
               </span>
               <div>
-                <h3 data-i18n="new1.title">托盘左键直达</h3>
-                <p data-i18n="new1.text">左键单击托盘图标，直接打开、还原并置前主界面；隐藏前的最大化状态原样保留。</p>
+                <h3 data-i18n="new1.title">驱动迁移 PawnIO</h3>
+                <p data-i18n="new1.text">改用微软签名 PawnIO 2.2.0，替换易被火绒 / 反作弊误拦的旧 WinRing0 驱动；升级时自动停止并清理旧 R0ChipBeat 服务与残留驱动。</p>
               </div>
             </div>
             <div class="news-item" data-spotlight data-tilt="2.2">
@@ -398,8 +398,8 @@
                 </svg>
               </span>
               <div>
-                <h3 data-i18n="new2.title">三态主题</h3>
-                <p data-i18n="new2.text">浅色、深色、跟随系统。系统切换深浅色时，主窗、浮窗、OSD 与弹窗即时同步。</p>
+                <h3 data-i18n="new2.title">普通权限也能更新</h3>
+                <p data-i18n="new2.text">Program Files 下以普通权限运行，更新时单次 UAC 提权；安装目录保持标准 Users(RX) 安全 ACL，不开放普通用户写入。</p>
               </div>
             </div>
             <div class="news-item" data-spotlight data-tilt="2.2">
@@ -412,8 +412,8 @@
                 </svg>
               </span>
               <div>
-                <h3 data-i18n="new3.title">纯白与纯黑</h3>
-                <p data-i18n="new3.text">浅色升级为纯白画布，深色升级为纯黑画布，43 项语义配色与配置长图同步焕新。</p>
+                <h3 data-i18n="new3.title">细节收尾</h3>
+                <p data-i18n="new3.text">D 版纯黑图标全端统一；内存清理结果 15 秒自动消失；物理内存条 DIMM 卡片文字不再截断。</p>
               </div>
             </div>
           </div>
@@ -579,7 +579,7 @@
               <li data-i18n="f6.b3">点击穿透（<code>Alt+Shift+M</code>）与布局指标自定义</li>
             </ul>
             <a class="card-link" href="#changelog">
-              <span data-i18n="f6.link">查看 v1.0.2 更新</span>
+              <span data-i18n="f6.link">查看 v1.0.3 更新</span>
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -639,7 +639,7 @@
         <div class="utility-strip" role="region" data-spotlight data-tilt="1.8" data-i18n-aria-label="util.aria" aria-label="更多内置工具">
           <div class="utility-head">
             <span class="eyebrow" data-i18n="util.title">另有这些内置工具</span>
-            <span class="utility-meta" data-i18n="util.meta">v1.0.2 均已内置 · 开箱即用</span>
+            <span class="utility-meta" data-i18n="util.meta">v1.0.3 均已内置 · 开箱即用</span>
           </div>
           <ul class="utility-grid">
             <li data-i18n="util.1">阈值告警中心（持续时长 / 冷却期）</li>
@@ -661,18 +661,18 @@
             <p class="eyebrow" data-i18n="download.eyebrow">官方发布 · SHA-256 可验</p>
             <h2 class="section-title" id="download-title" data-i18n="download.title">免费下载</h2>
           </div>
-          <p class="section-desc" data-i18n="download.desc">当前最新稳定版为 v1.0.2，托管于 GitHub Releases；5 个发布文件均公开提供 SHA-256 校验值，下载后可在 PowerShell 中逐项核对。</p>
+          <p class="section-desc" data-i18n="download.desc">当前最新稳定版为 v1.0.3，托管于 GitHub Releases；4 个发布文件均公开提供 SHA-256 校验值，下载后可在 PowerShell 中逐项核对。</p>
         </div>
 
         <div class="dl-deck">
           <div class="dl-main" data-spotlight data-tilt="2.0">
             <div class="badges">
-              <span class="badge badge-strong" data-i18n="dl.latest">Latest Release · v1.0.2</span>
+              <span class="badge badge-strong" data-i18n="dl.latest">Latest Release · v1.0.3</span>
               <span class="badge" data-i18n="dl.os">Windows 10 / 11 64 位</span>
               <span class="badge" data-i18n="dl.free">免费 · 安装版 / 便携版</span>
             </div>
             <h3 class="dl-title" data-i18n="dl.title">获取官方发布包</h3>
-            <p class="dl-guide" data-i18n="dl.guide">首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.2.exe</code>，双击后一路「下一步」即可完成。喜欢解压即用？选择完整便携包 <code>ChipBeat-v1.0.2.zip</code>，解压到同一文件夹直接运行。老用户仍可单独下载 <code>ChipBeat.exe</code> 覆盖升级。</p>
+            <p class="dl-guide" data-i18n="dl.guide">首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.3.exe</code>，双击后一路「下一步」即可完成。喜欢解压即用？选择完整便携包 <code>ChipBeat-v1.0.3.zip</code>，解压到同一文件夹直接运行。老用户仍可单独下载 <code>ChipBeat.exe</code> 覆盖升级。</p>
             <div class="dl-actions">
               <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -687,8 +687,8 @@
                 </svg>
               </a>
             </div>
-            <a class="inline-link dl-exe" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat.exe" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="dl.exeLink">仅升级老版本：单文件 ChipBeat.exe（39.3 MB）</span>
+            <a class="inline-link dl-exe" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat.exe" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="dl.exeLink">仅升级老版本：单文件 ChipBeat.exe（41.1 MB）</span>
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -697,7 +697,7 @@
 
           <aside class="dl-side" data-spotlight data-tilt="2.4" data-i18n-aria-label="dl.sideAria" aria-label="部署与驱动加载说明">
             <p class="eyebrow" data-i18n="dl.sideTitle">部署与驱动加载</p>
-            <p class="dl-tip" data-i18n="dl.tip">安装程序会引导完成安装，无需手动解压；若选择便携包，请保持三个文件位于同一文件夹。首次启动建议右键选择「以管理员身份运行」，以便正常加载底层温度与风扇驱动。若遇 SmartScreen 提示或被火绒拦截驱动，请参见<a href="#faq">常见问题</a>。</p>
+            <p class="dl-tip" data-i18n="dl.tip">安装程序会引导完成安装，无需手动解压；若选择便携包，请保持三个文件位于同一文件夹。首次启动建议右键选择「以管理员身份运行」，以便正常加载 PawnIO 温度与风扇驱动。若遇 SmartScreen 提示，请参见<a href="#faq">常见问题</a>。</p>
             <p class="bundle-label" data-i18n="dl.bundleLabel">便携包内容</p>
             <dl class="bundle">
               <div>
@@ -705,8 +705,8 @@
                 <dd><code>ChipBeat.exe</code></dd>
               </div>
               <div>
-                <dt data-i18n="dl.fileDriver">传感器内核驱动</dt>
-                <dd><code>ChipBeat.sys</code></dd>
+                <dt data-i18n="dl.fileDriver">官方 PawnIO 安装器</dt>
+                <dd><code>PawnIO_setup.exe</code></dd>
               </div>
               <div>
                 <dt data-i18n="dl.fileUpdater">独立原子更新器</dt>
@@ -718,55 +718,47 @@
 
         <div class="verify" role="region" data-spotlight data-tilt="1.5" data-i18n-aria-label="verify.aria" aria-label="SHA-256 文件完整性校验">
           <div class="verify-head">
-            <h3 class="verify-title" data-i18n="verify.title">v1.0.2 文件完整性校验（SHA-256）</h3>
-            <span class="badge" data-i18n="verify.badge">5 项官方资产公开可验</span>
+            <h3 class="verify-title" data-i18n="verify.title">v1.0.3 文件完整性校验（SHA-256）</h3>
+            <span class="badge" data-i18n="verify.badge">4 项官方资产公开可验</span>
           </div>
           <div class="hash-list">
             <div class="hash-row">
               <div class="hash-meta">
-                <span class="hash-file">ChipBeat-Setup-v1.0.2.exe</span>
-                <span class="hash-size" data-i18n="verify.installerSize">50,986,168 字节</span>
+                <span class="hash-file">ChipBeat-Setup-v1.0.3.exe</span>
+                <span class="hash-size" data-i18n="verify.installerSize">55,786,977 字节</span>
               </div>
-              <code id="hash-setup">D27DF06D4CEE5C72B42A4F60711A6E400A0020739B7AB2D045E1F407EC259BAD</code>
+              <code id="hash-setup">032BE22BD8639F6D55C176E93C7191EC15D89D272F84C01F0BCA0AFF0A7CF428</code>
               <button class="copy-btn" type="button" data-copy-target="hash-setup" data-i18n="copy.copy">复制</button>
             </div>
             <div class="hash-row">
               <div class="hash-meta">
-                <span class="hash-file">ChipBeat-v1.0.2.zip</span>
-                <span class="hash-size" data-i18n="verify.zipSize">48,919,584 字节</span>
+                <span class="hash-file">ChipBeat-v1.0.3.zip</span>
+                <span class="hash-size" data-i18n="verify.zipSize">53,756,197 字节</span>
               </div>
-              <code id="hash-zip">691DD188BE749808222CBCDBC8ECA9A491C7CEE611F8E864AB73D903E4C6D430</code>
+              <code id="hash-zip">ADD4CBC5EE97DDF328EF38A87C60855B31B64C7D6E5AEB99C1D8D4D1865C430E</code>
               <button class="copy-btn" type="button" data-copy-target="hash-zip" data-i18n="copy.copy">复制</button>
             </div>
             <div class="hash-row">
               <div class="hash-meta">
                 <span class="hash-file">ChipBeat.exe</span>
-                <span class="hash-size" data-i18n="verify.exeSize">41,237,254 字节</span>
+                <span class="hash-size" data-i18n="verify.exeSize">43,099,228 字节</span>
               </div>
-              <code id="hash-exe">72897613423842919BB009A603A988FDB5ACA1760A2D369DC8009CCFD6A85CCF</code>
+              <code id="hash-exe">C3436E20D3E096440C47B273A52FD314A009A8F5E93939939EC0AFB14BC20399</code>
               <button class="copy-btn" type="button" data-copy-target="hash-exe" data-i18n="copy.copy">复制</button>
             </div>
             <div class="hash-row">
               <div class="hash-meta">
-                <span class="hash-file">ChipBeat.sys</span>
-                <span class="hash-size" data-i18n="verify.sysSize">14,544 字节</span>
-              </div>
-              <code id="hash-sys">11BD2C9F9E2397C9A16E0990E4ED2CF0679498FE0FD418A3DFDAC60B5C160EE5</code>
-              <button class="copy-btn" type="button" data-copy-target="hash-sys" data-i18n="copy.copy">复制</button>
-            </div>
-            <div class="hash-row">
-              <div class="hash-meta">
                 <span class="hash-file">updater.exe</span>
-                <span class="hash-size" data-i18n="verify.updaterSize">8,298,041 字节</span>
+                <span class="hash-size" data-i18n="verify.updaterSize">8,314,531 字节</span>
               </div>
-              <code id="hash-updater">6D77B73BA9CF8399B54866577936839BDE8217FD74099ACAA6820E392E9526CC</code>
+              <code id="hash-updater">9C198A3B031AE1563C003DB26B9EEEB87AC6C463490649BE497C71CD79C12378</code>
               <button class="copy-btn" type="button" data-copy-target="hash-updater" data-i18n="copy.copy">复制</button>
             </div>
           </div>
           <div class="ps-hint">
             <span class="ps-prompt" aria-hidden="true">PS&gt;</span>
             <span class="ps-label" data-i18n="verify.psLabel">PowerShell 校验命令（以安装程序为例）：</span>
-            <code id="ps-cmd">Get-FileHash ".\ChipBeat-Setup-v1.0.2.exe" -Algorithm SHA256</code>
+            <code id="ps-cmd">Get-FileHash ".\ChipBeat-Setup-v1.0.3.exe" -Algorithm SHA256</code>
             <button class="copy-btn" type="button" data-copy-cmd="ps-cmd" data-i18n="copy.cmd">复制命令</button>
           </div>
         </div>
@@ -778,20 +770,20 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-i18n="changelog.eyebrow">版本演进 · v1.0.2 → v1.0.0 + 更名前归档</p>
+            <p class="eyebrow" data-i18n="changelog.eyebrow">版本演进 · v1.0.3 → v1.0.0 + 更名前归档</p>
             <h2 class="section-title" id="changelog-title" data-i18n="changelog.title">更新日志</h2>
           </div>
-          <p class="section-desc" data-i18n="changelog.desc">记录已正式发布的版本演进（v1.0.2、v1.0.1、v1.0.0）与更名前 v1.3.x 历史归档；完整资产与说明可在 GitHub Releases 查看。</p>
+          <p class="section-desc" data-i18n="changelog.desc">记录已正式发布的版本演进（v1.0.3、v1.0.2、v1.0.1、v1.0.0）与更名前 v1.3.x 历史归档；完整资产与说明可在 GitHub Releases 查看。</p>
         </div>
 
         <article class="release-spotlight" data-spotlight data-tilt="1.8">
           <div class="release-head">
             <div class="release-ver-group">
-              <h3 class="release-ver">v1.0.2</h3>
+              <h3 class="release-ver">v1.0.3</h3>
               <span class="badge badge-strong" data-i18n="changelog.latest">当前最新正式版</span>
-              <time datetime="2026-12-12">2026-12-12</time>
+              <time datetime="2026-12-13">2026-12-13</time>
             </div>
-            <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">
+            <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.3" target="_blank" rel="noopener noreferrer">
               <span data-i18n="changelog.details">Release 详情</span>
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -799,14 +791,37 @@
             </a>
           </div>
           <ul class="release-notes release-notes-grid">
-            <li data-i18n="rel.102.1"><strong>托盘左键单击打开主界面</strong>：点击右下角系统托盘图标左键即可直接打开、还原并置前主窗口，隐藏前自动记住最大化（<code>zoomed</code>）状态不降级，内置 <code>250ms</code> 双击幂等防抖绝不反向隐藏，同时 100% 保持右键菜单顺序与全部功能。</li>
-            <li data-i18n="rel.102.2"><strong>主题新增「跟随系统」三态与实时切换</strong>：设置页新增「浅色模式 / 深色模式 / 跟随系统」三态胶囊，基于 Win32 注册表内核事件（0% 待机 CPU）实时监听 Windows 深浅色变化，无需重启即刻同步主窗、DWM 标题栏、迷你浮窗、OSD 与设置 / 帮助弹窗。</li>
-            <li data-i18n="rel.102.3"><strong>浅色纯白 / 深色纯黑双主题焕新</strong>：浅色主画布升级为纯白（<code>#ffffff</code> + <code>#fafafa</code> 卡片 + <code>#f5f6f8</code> 侧栏），深色主画布升级为纯黑（<code>#000000</code> + <code>#111111</code> 卡片 + <code>#0a0a0a</code> 侧栏），全套 43 项语义配色与硬件配置长图 PNG 同步焕新，通过 WCAG AA 60/60 对比度矩阵校验。</li>
-            <li data-i18n="rel.102.4"><strong>老配置无损兼容与一键在线升级</strong>：保留原有 <code>light</code> / <code>dark</code> 偏好配置无损兼容，同视觉态切「跟随系统」零闪屏；底层驱动 <code>ChipBeat.sys</code> 与更新器 <code>updater.exe</code> 保持不变，现有 <code>v1.0.0</code> / <code>v1.0.1</code> 用户可直接通过应用内在线更新一键升级。</li>
+            <li data-i18n="rel.103.1"><strong>传感器驱动迁移 PawnIO</strong>：改用微软签名的 PawnIO 2.2.0 只读硬件驱动，不再使用易被火绒 / 反作弊误拦的 WinRing0 <code>ChipBeat.sys</code>；覆盖升级时自动停止并删除旧 <code>R0ChipBeat</code> 服务与残留驱动文件。</li>
+            <li data-i18n="rel.103.2"><strong>老用户平滑迁移与安全降级</strong>：在线更新后引导安装 PawnIO，拒绝则以基础模式运行，CPU 温度回退 WMI 或显示不可用，绝不产生 0°C / 0W 假值；安装成功后同进程热重载恢复完整传感器，无需重启。</li>
+            <li data-i18n="rel.103.3"><strong>Program Files 普通启动更新走 UAC</strong>：安装版默认目录保持标准 <code>Users(RX)</code> 安全 ACL，普通权限更新时由更新器单次 UAC 提权，绝不向普通用户开放 Program Files 写入权限。</li>
+            <li data-i18n="rel.103.4"><strong>D 版纯黑图标全端统一</strong>：主程序、任务栏、系统托盘、桌面 / 开始菜单快捷方式、安装器与卸载器全部启用 D 版纯黑一笔 C 图标，PE 内嵌 9 帧多尺寸资源。</li>
+            <li data-i18n="rel.103.5"><strong>内存清理与 DIMM 卡片收尾</strong>：一键清理内存的结果提示精确 15 秒自动消失；物理内存条 DIMM 卡片文字完整显示，不再截断。</li>
+            <li data-i18n="rel.103.6"><strong>卸载保留 PawnIO</strong>：PawnIO 为系统级共享驱动，卸载芯跳时默认保留；如需彻底移除，请在 Windows「设置 › 应用」中单独卸载。</li>
           </ul>
         </article>
 
         <div class="archive-grid">
+          <article class="release-card" data-spotlight data-tilt="2.2">
+            <div class="release-head">
+              <div class="release-ver-group">
+                <h3 class="release-ver">v1.0.2</h3>
+                <time datetime="2026-12-12">2026-12-12</time>
+              </div>
+              <a class="inline-link" href="https://github.com/RafaelSu8/chipbeat/releases/tag/v1.0.2" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="changelog.details">Release 详情</span>
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+            <ul class="release-notes">
+              <li data-i18n="rel.102.1"><strong>托盘左键单击打开主界面</strong>：点击右下角系统托盘图标左键即可直接打开、还原并置前主窗口，隐藏前自动记住最大化（<code>zoomed</code>）状态不降级，内置 <code>250ms</code> 双击幂等防抖绝不反向隐藏，同时 100% 保持右键菜单顺序与全部功能。</li>
+              <li data-i18n="rel.102.2"><strong>主题新增「跟随系统」三态与实时切换</strong>：设置页新增「浅色模式 / 深色模式 / 跟随系统」三态胶囊，基于 Win32 注册表内核事件（0% 待机 CPU）实时监听 Windows 深浅色变化，无需重启即刻同步主窗、DWM 标题栏、迷你浮窗、OSD 与设置 / 帮助弹窗。</li>
+              <li data-i18n="rel.102.3"><strong>浅色纯白 / 深色纯黑双主题焕新</strong>：浅色主画布升级为纯白（<code>#ffffff</code> + <code>#fafafa</code> 卡片 + <code>#f5f6f8</code> 侧栏），深色主画布升级为纯黑（<code>#000000</code> + <code>#111111</code> 卡片 + <code>#0a0a0a</code> 侧栏），全套 43 项语义配色与硬件配置长图 PNG 同步焕新，通过 WCAG AA 60/60 对比度矩阵校验。</li>
+              <li data-i18n="rel.102.4"><strong>老配置无损兼容与一键在线升级</strong>：保留原有 <code>light</code> / <code>dark</code> 偏好配置无损兼容，同视觉态切「跟随系统」零闪屏；底层驱动 <code>ChipBeat.sys</code> 与更新器 <code>updater.exe</code> 保持不变，现有 <code>v1.0.0</code> / <code>v1.0.1</code> 用户可直接通过应用内在线更新一键升级。</li>
+            </ul>
+          </article>
+
           <article class="release-card" data-spotlight data-tilt="2.2">
             <div class="release-head">
               <div class="release-ver-group">
@@ -977,10 +992,10 @@
               <span class="faq-q" data-i18n="faq.q1">为什么 CPU / 主板温度或风扇传感器显示 <code>N/A</code>（不可用）？</span>
             </summary>
             <div class="faq-body" data-i18n="faq.a1">
-              <p>Windows 下读取底层硬件温度、风扇转速与主板电压需要加载同目录下的传感器内核驱动（<code>ChipBeat.sys</code>）。若界面显示 <code>N/A</code> 或提示未检测到传感器，请按以下两步排查：</p>
+              <p>Windows 下读取底层硬件温度、风扇转速与主板电压需要加载微软签名的 PawnIO 驱动。v1.0.3 起安装器会自动静默安装 PawnIO 2.2.0；若界面显示 <code>N/A</code> 或提示未检测到传感器，请按以下两步排查：</p>
               <ol>
-                <li><strong>添加火绒白名单</strong>：火绒安全软件等防护工具默认可能静默拦截硬件监控驱动加载。请打开<strong>火绒安全软件 → 防护中心 / 信任区 → 添加文件夹</strong>，将 <code>ChipBeat</code> 所在的<strong>整个软件目录加入火绒白名单（信任区）</strong>。</li>
-                <li><strong>以管理员身份运行</strong>：安装版请确认安装目录中 <code>ChipBeat.exe</code>、<code>ChipBeat.sys</code>、<code>updater.exe</code> 完整；便携版请确认解压后三个文件在同一文件夹。右键点击 <code>ChipBeat.exe</code> 选择<strong>「以管理员身份运行」</strong>即可正常读取传感器。</li>
+                <li><strong>安装驱动</strong>：打开软件内的驱动引导窗点击「立即安装驱动」，或重新运行 <code>ChipBeat-Setup-v1.0.3.exe</code>；安装后无需重启即可热恢复完整传感器。</li>
+                <li><strong>以管理员身份运行</strong>：安装版请确认安装目录中 <code>ChipBeat.exe</code>、<code>updater.exe</code> 完整；便携版请确认解压后文件在同一文件夹。右键点击 <code>ChipBeat.exe</code> 选择<strong>「以管理员身份运行」</strong>即可正常读取传感器。</li>
               </ol>
             </div>
           </details>
@@ -1008,7 +1023,7 @@
               <span class="faq-q" data-i18n="faq.q4">首次安装应该选安装程序、便携 ZIP，还是单独的 <code>ChipBeat.exe</code>？</span>
             </summary>
             <div class="faq-body" data-i18n="faq.a4">
-              <p>首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.2.exe</code>，双击后一路「下一步」即可完成，无需手动解压或放置文件。希望解压即用可选择完整便携包 <code>ChipBeat-v1.0.2.zip</code>，请保持包内主程序、底层传感器驱动 <code>ChipBeat.sys</code> 与独立在线更新器 <code>updater.exe</code> 位于同一文件夹。<code>ChipBeat.exe</code> 单文件仅供已有完整目录的老版本手动覆盖升级或由内置更新器拉取使用。</p>
+              <p>首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.3.exe</code>，双击后一路「下一步」即可完成，无需手动解压或放置文件。希望解压即用可选择完整便携包 <code>ChipBeat-v1.0.3.zip</code>，请保持包内主程序、官方 PawnIO 安装器 <code>PawnIO_setup.exe</code> 与独立在线更新器 <code>updater.exe</code> 位于同一文件夹。<code>ChipBeat.exe</code> 单文件仅供已有完整目录的老版本手动覆盖升级或由内置更新器拉取使用。</p>
             </div>
           </details>
 
@@ -1030,13 +1045,13 @@
       <div class="footer-close">
         <div>
           <h2 class="footer-title" data-i18n="footer.title">轻量、透明、纯本地运行。</h2>
-          <p class="footer-desc" data-i18n="footer.desc">下载 v1.0.2，安装程序一路「下一步」，或取便携包解压即用。</p>
+          <p class="footer-desc" data-i18n="footer.desc">下载 v1.0.3，安装程序一路「下一步」，或取便携包解压即用。</p>
         </div>
         <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span data-i18n="footer.cta">前往 GitHub 下载 v1.0.2</span>
+          <span data-i18n="footer.cta">前往 GitHub 下载 v1.0.3</span>
         </a>
       </div>
 
@@ -1058,7 +1073,7 @@
 
       <div class="footer-bottom">
         <span data-i18n="footer.legal">© 2026 Rafael Su · 芯跳 ChipBeat</span>
-        <span class="footer-build">ChipBeat · v1.0.2</span>
+        <span class="footer-build">ChipBeat · v1.0.3</span>
       </div>
     </div>
   </footer>
@@ -1094,7 +1109,7 @@
       </div>
 
       <div class="dl-options">
-        <a class="dl-option dl-option-primary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat-Setup-v1.0.2.exe" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
+        <a class="dl-option dl-option-primary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat-Setup-v1.0.3.exe" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
           <span class="dl-option-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M12 3.5V13M12 13L8 9M12 13L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1104,7 +1119,7 @@
           <span class="dl-option-body">
             <span class="dl-option-title" data-i18n="modal.installer">免费安装到 Windows</span>
             <span class="dl-option-desc" data-i18n="modal.installerDesc">推荐 · 安装向导一路「下一步」，自动完成部署</span>
-            <span class="dl-option-meta">ChipBeat-Setup-v1.0.2.exe ·&nbsp;48.6&nbsp;MB</span>
+            <span class="dl-option-meta">ChipBeat-Setup-v1.0.3.exe ·&nbsp;53.2&nbsp;MB</span>
           </span>
           <span class="dl-option-go" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -1113,7 +1128,7 @@
           </span>
         </a>
 
-        <a class="dl-option" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.2/ChipBeat-v1.0.2.zip" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
+        <a class="dl-option" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat-v1.0.3.zip" target="_blank" rel="noopener noreferrer" data-spotlight data-tilt="2.4">
           <span class="dl-option-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <rect x="3" y="4" width="18" height="5" rx="1" stroke="currentColor" stroke-width="1.6"/>
@@ -1124,7 +1139,7 @@
           <span class="dl-option-body">
             <span class="dl-option-title" data-i18n="modal.zip">下载完整包 ZIP</span>
             <span class="dl-option-desc" data-i18n="modal.zipDesc">便携版 · 解压到同一文件夹直接运行</span>
-            <span class="dl-option-meta">ChipBeat-v1.0.2.zip ·&nbsp;46.7&nbsp;MB</span>
+            <span class="dl-option-meta">ChipBeat-v1.0.3.zip ·&nbsp;51.3&nbsp;MB</span>
           </span>
           <span class="dl-option-go" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
