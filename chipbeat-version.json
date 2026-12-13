@@ -3,7 +3,7 @@
   "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat.exe",
   "sha256": "c3436e20d3e096440c47b273a52fd314a009a8f5e93939939ec0afb14bc20399",
   "size": 43099228,
-  "release_notes": "芯跳 ChipBeat v1.0.3（PawnIO 驱动迁移 · 旧驱动自动清理 · D 版图标）\n1. 传感器驱动迁移至微软签名 PawnIO 2.2.0：不再使用易被火绒 / 反作弊误拦的 WinRing0 ChipBeat.sys；覆盖升级时自动停止并删除旧 R0ChipBeat 服务与残留驱动文件。\n2. 老用户在线更新会引导安装 PawnIO：拒绝则以基础模式安全降级，CPU 温度回退 WMI 或显示不可用，绝不产生 0°C / 0W 假值；安装后无需重启即可热恢复完整传感器。\n3. Program Files 普通启动更新走单次 UAC 提权，安装目录保持标准 Users(RX) 安全 ACL；安装器捆绑官方未修改 PawnIO_setup.exe。\n4. 全端切换 D 版纯黑图标（主程序 / 任务栏 / 托盘 / 快捷方式 / 安装器）；内存清理结果 15 秒自动消失；物理内存条 DIMM 卡片文字不再截断。\n5. 卸载默认保留系统级 PawnIO 共享驱动；如需彻底移除请在 Windows 设置 › 应用中单独卸载。",
+  "release_notes": "【重要】v1.0.2 安装版更新失败处理：如果你用的是安装在 Program Files 的 v1.0.2 且以普通权限启动，点击更新可能报 Permission denied，这是旧版更新器缺少提权导致的，不影响软件继续使用。请直接下载 ChipBeat-Setup-v1.0.3.exe 覆盖安装（官网下载区或 GitHub Release），保留配置、无需先卸载。桌面便携版与管理员启动不受影响。\n芯跳 ChipBeat v1.0.3（PawnIO 驱动迁移 · 旧驱动自动清理 · D 版图标）\n1. 传感器驱动迁移至微软签名 PawnIO 2.2.0：不再使用易被火绒 / 反作弊误拦的 WinRing0 ChipBeat.sys；覆盖升级时自动停止并删除旧 R0ChipBeat 服务与残留驱动文件。\n2. 老用户在线更新会引导安装 PawnIO：拒绝则以基础模式安全降级，CPU 温度回退 WMI 或显示不可用，绝不产生 0°C / 0W 假值；安装后无需重启即可热恢复完整传感器。\n3. Program Files 普通启动更新走单次 UAC 提权，安装目录保持标准 Users(RX) 安全 ACL；安装器捆绑官方未修改 PawnIO_setup.exe。\n4. 全端切换 D 版纯黑图标（主程序 / 任务栏 / 托盘 / 快捷方式 / 安装器）；内存清理结果 15 秒自动消失；物理内存条 DIMM 卡片文字不再截断。\n5. 卸载默认保留系统级 PawnIO 共享驱动；如需彻底移除请在 Windows 设置 › 应用中单独卸载。",
   "force_update": false,
   "driver_updated": false,
   "driver_url": "",
