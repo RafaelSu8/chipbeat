@@ -939,6 +939,351 @@
   }
 
   /* ------------------------------------------------------------------
+     Magnetic CTA buttons (nav-cta, hero, hotfix & download primary buttons)
+     Springs ported from designbookmark.com/motion-src/magnetic-button:
+     body (170, 13), label parallax (220, 15), press/hover scale (400, 18),
+     4-substep Euler integrator matching shared/motion.js.
+     ------------------------------------------------------------------ */
+  (function initMagneticButtons() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll("[data-magnetic]"));
+    if (!targets.length || !window.matchMedia || !window.requestAnimationFrame) return;
+
+    var mqFineHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+    var mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function readSpringToken(name, fallbackK, fallbackC) {
+      try {
+        var raw = getComputedStyle(docEl).getPropertyValue(name).trim();
+        if (raw) {
+          var parts = raw.split(/\s+/).map(Number);
+          if (parts.length >= 2 && isFinite(parts[0]) && isFinite(parts[1])) {
+            return [parts[0], parts[1]];
+          }
+        }
+      } catch (e) {}
+      return [fallbackK, fallbackC];
+    }
+
+    function makeSpring(x, k, c) {
+      return { x: x, v: 0, t: x, k: k, c: c };
+    }
+
+    function stepSpring(s, dt) {
+      var a = -s.k * (s.x - s.t) - s.c * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+    }
+
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function isAtRest(s, restVal) {
+      return Math.abs(s.x - restVal) < 0.002 && Math.abs(s.t - restVal) < 0.002 && Math.abs(s.v) < 0.01;
+    }
+
+    var bodySpring = readSpringToken("--magnetic-spring-body", 170, 13);
+    var labelSpring = readSpringToken("--magnetic-spring-label", 220, 15);
+    var scaleSpring = readSpringToken("--magnetic-spring-scale", 400, 18);
+
+    // Label-to-body parallax ratios preserved from magnet.js (0.14/0.32 and 0.18/0.38)
+    var LABEL_RATIO_X = 0.14 / 0.32;
+    var LABEL_RATIO_Y = 0.18 / 0.38;
+
+    // Restrained per-slot amplitude so buttons stay clear of adjacent controls
+    // (.lang-switch is 20px left of nav-cta; .btn-secondary is 12px right of hero CTA;
+    //  .hotfix-note is 9px below hotfix CTA; .btn-secondary is 10px right of download CTA)
+    var PRESETS = {
+      nav: { haloX: 24, haloY: 18, maxX: 6.5, maxY: 4.5, scaleBoost: 0.025, pressScale: 0.95 },
+      hero: { haloX: 34, haloY: 28, maxX: 7.5, maxY: 5.5, scaleBoost: 0.03, pressScale: 0.95 },
+      hotfix: { haloX: 28, haloY: 20, maxX: 7.0, maxY: 4.0, scaleBoost: 0.025, pressScale: 0.95 },
+      download: { haloX: 28, haloY: 24, maxX: 5.5, maxY: 5.0, scaleBoost: 0.025, pressScale: 0.95 }
+    };
+
+    var items = targets.map(function (el) {
+      var slot = el.getAttribute("data-magnetic");
+      var cfg = PRESETS[slot] || PRESETS.hero;
+      var label = el.querySelector(".magnetic-label");
+      return {
+        el: el,
+        label: label,
+        cfg: cfg,
+        bx: makeSpring(0, bodySpring[0], bodySpring[1]),
+        by: makeSpring(0, bodySpring[0], bodySpring[1]),
+        lx: makeSpring(0, labelSpring[0], labelSpring[1]),
+        ly: makeSpring(0, labelSpring[0], labelSpring[1]),
+        sc: makeSpring(1, scaleSpring[0], scaleSpring[1]),
+        inField: false,
+        lastPull: 0,
+        pressed: false,
+        active: false
+      };
+    });
+
+    var enabled = false;
+    var rafId = 0;
+    var lastTime = 0;
+
+    function resetItemImmediate(item) {
+      item.bx.x = item.bx.v = item.bx.t = 0;
+      item.by.x = item.by.v = item.by.t = 0;
+      item.lx.x = item.lx.v = item.lx.t = 0;
+      item.ly.x = item.ly.v = item.ly.t = 0;
+      item.sc.x = item.sc.t = 1;
+      item.sc.v = 0;
+      item.inField = false;
+      item.lastPull = 0;
+      item.pressed = false;
+      item.active = false;
+      item.el.classList.remove("is-magnetic-active");
+      item.el.style.transform = "";
+      if (item.label) item.label.style.transform = "";
+    }
+
+    function releaseItem(item) {
+      item.inField = false;
+      item.lastPull = 0;
+      item.bx.t = 0;
+      item.by.t = 0;
+      item.lx.t = 0;
+      item.ly.t = 0;
+      if (!item.pressed) item.sc.t = 1;
+    }
+
+    function releaseAll() {
+      var anyMoving = false;
+      for (var i = 0; i < items.length; i++) {
+        releaseItem(items[i]);
+        if (items[i].active) anyMoving = true;
+      }
+      if (anyMoving) ensureLoop();
+    }
+
+    function ensureLoop() {
+      if (!enabled || rafId) return;
+      lastTime = performance.now();
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    function tick(now) {
+      rafId = 0;
+      if (!enabled) return;
+
+      var dt = Math.min((now - lastTime) / 1000, 1 / 30);
+      lastTime = now;
+      var sub = 4;
+      var subDt = dt / sub;
+      var stillActive = false;
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (!it.active && !it.inField && !it.pressed &&
+            isAtRest(it.bx, 0) && isAtRest(it.by, 0) &&
+            isAtRest(it.lx, 0) && isAtRest(it.ly, 0) &&
+            isAtRest(it.sc, 1)) {
+          continue;
+        }
+
+        for (var k = 0; k < sub; k++) {
+          stepSpring(it.bx, subDt);
+          stepSpring(it.by, subDt);
+          stepSpring(it.lx, subDt);
+          stepSpring(it.ly, subDt);
+          stepSpring(it.sc, subDt);
+        }
+
+        if (!it.inField && !it.pressed &&
+            isAtRest(it.bx, 0) && isAtRest(it.by, 0) &&
+            isAtRest(it.lx, 0) && isAtRest(it.ly, 0) &&
+            isAtRest(it.sc, 1)) {
+          resetItemImmediate(it);
+        } else {
+          if (!it.active) {
+            it.active = true;
+            it.el.classList.add("is-magnetic-active");
+          }
+          it.el.style.transform =
+            "translate3d(" + it.bx.x.toFixed(2) + "px, " + it.by.x.toFixed(2) + "px, 0) " +
+            "scale(" + it.sc.x.toFixed(4) + ")";
+          if (it.label) {
+            it.label.style.transform =
+              "translate3d(" + it.lx.x.toFixed(2) + "px, " + it.ly.x.toFixed(2) + "px, 0)";
+          }
+          stillActive = true;
+        }
+      }
+
+      if (stillActive) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function onPointerMove(e) {
+      if (!enabled) return;
+      if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      if (document.body.classList.contains("dialog-open")) {
+        releaseAll();
+        return;
+      }
+
+      var hoveredInteractive =
+        e.target && typeof e.target.closest === "function"
+          ? e.target.closest("a, button, input, select, textarea, summary, [role='tab']")
+          : null;
+
+      var px = e.clientX;
+      var py = e.clientY;
+      var needsTick = false;
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var rect = it.el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) {
+          if (it.active) resetItemImmediate(it);
+          continue;
+        }
+
+        // Release immediately if pointer is directly over a sibling control
+        if (hoveredInteractive && hoveredInteractive !== it.el) {
+          if (it.inField || it.active) {
+            releaseItem(it);
+            needsTick = true;
+          }
+          continue;
+        }
+
+        // Recover untransformed resting center & size to prevent transform feedback jitter
+        var scaleNow = it.sc.x || 1;
+        var restW = rect.width / scaleNow;
+        var restH = rect.height / scaleNow;
+        var cx = rect.left + rect.width * 0.5 - it.bx.x;
+        var cy = rect.top + rect.height * 0.5 - it.by.x;
+
+        var rx = restW * 0.5 + it.cfg.haloX;
+        var ry = restH * 0.5 + it.cfg.haloY;
+        var dx = px - cx;
+        var dy = py - cy;
+        var normD = Math.hypot(dx / rx, dy / ry);
+
+        if (normD < 1) {
+          // Exact falloff curve from magnet.js: 1 - (d / R) * 0.35
+          var pull = 1 - normD * 0.35;
+          var nx = clamp(dx / rx, -1, 1);
+          var ny = clamp(dy / ry, -1, 1);
+          // Scale by 1/0.65 so rim approaches maxX/maxY cleanly, clamped to restrained bounds
+          var tx = clamp((nx * pull) / 0.65 * it.cfg.maxX, -it.cfg.maxX, it.cfg.maxX);
+          var ty = clamp((ny * pull) / 0.65 * it.cfg.maxY, -it.cfg.maxY, it.cfg.maxY);
+
+          it.inField = true;
+          it.lastPull = pull;
+          it.bx.t = tx;
+          it.by.t = ty;
+          it.lx.t = tx * LABEL_RATIO_X;
+          it.ly.t = ty * LABEL_RATIO_Y;
+          if (!it.pressed) {
+            it.sc.t = 1 + it.cfg.scaleBoost * pull;
+          }
+          needsTick = true;
+        } else if (it.inField || it.active) {
+          releaseItem(it);
+          needsTick = true;
+        }
+      }
+
+      if (needsTick) ensureLoop();
+    }
+
+    function onWindowPointerUp() {
+      if (!enabled) return;
+      var needsTick = false;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.pressed) {
+          it.pressed = false;
+          it.sc.t = it.inField ? 1 + it.cfg.scaleBoost * it.lastPull : 1;
+          it.sc.v = 3; // release impulse preserved from magnet.js
+          needsTick = true;
+        }
+      }
+      if (needsTick) ensureLoop();
+    }
+
+    function onWindowPointerCancel() {
+      if (!enabled) return;
+      var needsTick = false;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.pressed) {
+          it.pressed = false;
+          it.sc.t = 1;
+          needsTick = true;
+        }
+      }
+      if (needsTick) ensureLoop();
+    }
+
+    items.forEach(function (it) {
+      it.el.addEventListener("pointerdown", function (e) {
+        if (!enabled) return;
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        if (typeof e.button === "number" && e.button !== 0) return;
+        it.pressed = true;
+        it.sc.t = it.cfg.pressScale;
+        ensureLoop();
+      });
+
+      it.el.addEventListener("click", function () {
+        if (!enabled) return;
+        releaseItem(it);
+        ensureLoop();
+      });
+    });
+
+    function syncEnabled() {
+      var next = mqFineHover.matches && !mqReduced.matches;
+      if (next === enabled) return;
+      enabled = next;
+
+      if (enabled) {
+        items.forEach(function (it) {
+          it.el.classList.add("is-magnetic-ready");
+        });
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        window.addEventListener("pointerup", onWindowPointerUp, { passive: true });
+        window.addEventListener("pointercancel", onWindowPointerCancel, { passive: true });
+        document.addEventListener("pointerleave", releaseAll, { passive: true });
+        window.addEventListener("blur", releaseAll);
+        document.addEventListener("chipbeat:layout", releaseAll);
+      } else {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        window.removeEventListener("pointermove", onPointerMove);
+        window.removeEventListener("pointerup", onWindowPointerUp);
+        window.removeEventListener("pointercancel", onWindowPointerCancel);
+        document.removeEventListener("pointerleave", releaseAll);
+        window.removeEventListener("blur", releaseAll);
+        document.removeEventListener("chipbeat:layout", releaseAll);
+        items.forEach(function (it) {
+          it.el.classList.remove("is-magnetic-ready");
+          resetItemImmediate(it);
+        });
+      }
+    }
+
+    syncEnabled();
+
+    if (typeof mqFineHover.addEventListener === "function") {
+      mqFineHover.addEventListener("change", syncEnabled);
+      mqReduced.addEventListener("change", syncEnabled);
+    } else if (typeof mqFineHover.addListener === "function") {
+      mqFineHover.addListener(syncEnabled);
+      mqReduced.addListener(syncEnabled);
+    }
+  })();
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   applyLang(lang);

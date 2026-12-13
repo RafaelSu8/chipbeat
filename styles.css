@@ -45,6 +45,11 @@
 
   --shadow-drop: 0 4px 4px rgba(0, 0, 0, 0.25);
   --shadow-inset-frame: inset 0 0 2px 2px rgba(101, 129, 128, 0.15);
+
+  /* Magnetic button springs ("stiffness damping", from designbookmark magnetic-button) */
+  --magnetic-spring-body: 170 13;
+  --magnetic-spring-label: 220 15;
+  --magnetic-spring-scale: 400 18;
 }
 
 /* ---- Base ---- */
@@ -209,6 +214,33 @@ ol {
 .btn-sm {
   min-height: 34px;
   padding: 7px 13px;
+}
+
+/* Magnetic button (only [data-magnetic] CTAs; JS-gated: fine pointer + no reduced-motion) */
+[data-magnetic] .magnetic-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  pointer-events: none;
+}
+
+[data-magnetic].is-magnetic-ready {
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+[data-magnetic].is-magnetic-ready:active {
+  transform: none;
+}
+
+[data-magnetic].is-magnetic-active {
+  position: relative;
+  z-index: 2;
+  will-change: transform;
+}
+
+[data-magnetic].is-magnetic-active .magnetic-label {
+  will-change: transform;
 }
 
 /* ---- Announcement ---- */
@@ -2644,6 +2676,8 @@ body.dialog-open .ambient-glow {
 
   [data-tilt],
   [data-tilt].is-tilting,
+  [data-magnetic],
+  [data-magnetic] .magnetic-label,
   .hero-copy,
   .hero-copy.is-hero-tilting,
   .hero-visual,
@@ -2676,6 +2710,14 @@ body.dialog-open .ambient-glow {
 
   .pulse-dot {
     opacity: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-magnetic],
+  [data-magnetic] .magnetic-label {
+    transform: none !important;
+    transition: none;
   }
 }
 

@@ -134,7 +134,7 @@
           <button class="lang-btn" id="langEn" type="button" aria-pressed="false" aria-label="English">EN</button>
         </div>
 
-        <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog" data-i18n="cta.getWindows">获取至 Windows</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download data-magnetic="nav" aria-haspopup="dialog" aria-controls="downloadDialog"><span class="magnetic-label" data-i18n="cta.getWindows">获取至 Windows</span></a>
 
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n-aria-label="nav.menuToggleAria" aria-label="展开导航菜单">
           <svg class="nav-toggle-open" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -170,11 +170,13 @@
             </h1>
             <p class="hero-sub" data-i18n="hero.sub">轻量、安静的 Windows 硬件监控。CPU / GPU 温度功耗、风扇与传感器、多屏参数、存储健康——一块窗口，整机尽览。纯本地运行，零遥测上报。</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span data-i18n="cta.getWindows">获取至 Windows</span>
+              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download data-magnetic="hero" aria-haspopup="dialog" aria-controls="downloadDialog">
+                <span class="magnetic-label">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="cta.getWindows">获取至 Windows</span>
+                </span>
               </a>
               <a class="btn btn-secondary" href="#features">
                 <span data-i18n="hero.ctaSecondary">查看功能</span>
@@ -697,11 +699,13 @@
             <h3 data-i18n="hotfix.title">v1.0.2 安装版更新失败？</h3>
             <p data-i18n="hotfix.body">这是旧版更新器缺少提权导致的，不影响软件继续使用。下载新版安装器覆盖安装即可，无需先卸载，配置会保留。</p>
             <div class="hotfix-actions">
-              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat-Setup-v1.0.3.exe">
-                <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span data-i18n="hotfix.cta">下载 v1.0.3 安装器</span>
+              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.3/ChipBeat-Setup-v1.0.3.exe" data-magnetic="hotfix">
+                <span class="magnetic-label">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="hotfix.cta">下载 v1.0.3 安装器</span>
+                </span>
               </a>
               <span class="hotfix-note" data-i18n="hotfix.note">保留配置 · 清理旧驱动 · 安装 PawnIO</span>
             </div>
@@ -718,11 +722,13 @@
             <h3 class="dl-title" data-i18n="dl.title">获取官方发布包</h3>
             <p class="dl-guide" data-i18n="dl.guide">首次安装推荐下载安装程序 <code>ChipBeat-Setup-v1.0.3.exe</code>，双击后一路「下一步」即可完成。喜欢解压即用？选择完整便携包 <code>ChipBeat-v1.0.3.zip</code>，解压到同一文件夹直接运行。老用户仍可单独下载 <code>ChipBeat.exe</code> 覆盖升级。</p>
             <div class="dl-actions">
-              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download aria-haspopup="dialog" aria-controls="downloadDialog">
-                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span data-i18n="cta.getWindows">获取至 Windows</span>
+              <a class="btn btn-primary" href="https://github.com/RafaelSu8/chipbeat/releases" data-open-download data-magnetic="download" aria-haspopup="dialog" aria-controls="downloadDialog">
+                <span class="magnetic-label">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 3.5V13M10 13L6 9M10 13L14 9M4 16.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span data-i18n="cta.getWindows">获取至 Windows</span>
+                </span>
               </a>
               <a class="btn btn-secondary" href="https://github.com/RafaelSu8/chipbeat/releases" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="dl.releases">打开 GitHub Releases</span>
