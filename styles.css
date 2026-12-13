@@ -219,10 +219,18 @@ ol {
 /* Magnetic button (only [data-magnetic] CTAs; JS-gated: fine pointer + no reduced-motion) */
 [data-magnetic] .magnetic-label {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: inherit;
+  gap: 8px;
+  white-space: nowrap;
   pointer-events: none;
+}
+
+[data-magnetic] .magnetic-label > svg {
+  display: block;
+  flex: none;
 }
 
 [data-magnetic].is-magnetic-ready {
