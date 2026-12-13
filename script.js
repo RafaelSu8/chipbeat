@@ -21,6 +21,15 @@
   var EN = {
     "skip": "Skip to main content",
     "ann.text": "v1.0.3 is out — PawnIO driver migration and automatic legacy-driver cleanup",
+    "hotfix.ann": "v1.0.2 installer build update failed? Please upgrade with the installer",
+    "hotfix.annShort": "v1.0.2 update failed? Upgrade with the installer",
+    "hotfix.jump": "See how to fix",
+    "hotfix.jumpShort": "How to fix",
+    "hotfix.closeAria": "Dismiss update notice",
+    "hotfix.title": "v1.0.2 installer build: update failure?",
+    "hotfix.body": "The old updater can't request administrator rights, which is why the in-app update fails. Your app keeps working. Just download the new installer and install over the current version — no uninstall needed, and your settings are kept.",
+    "hotfix.cta": "Download the v1.0.3 installer",
+    "hotfix.note": "Keeps settings · removes legacy driver · installs PawnIO",
     "ann.link": "Read the changelog",
     "ann.closeAria": "Dismiss announcement",
 
@@ -889,7 +898,49 @@
   }
 
   /* ------------------------------------------------------------------
+     Hotfix strip: dismiss (remembered per version) + smooth jump
+     ------------------------------------------------------------------ */
+  var hotfixBar = document.getElementById("hotfixAnnouncement");
+  var hotfixClose = document.getElementById("hotfixClose");
+
+  if (hotfixBar && hotfixClose) {
+    var hotfixVersion = hotfixBar.getAttribute("data-ann-version") || "hotfix-v103";
+    var HOTFIX_KEY = "chipbeat-" + hotfixVersion + "-ann-dismissed";
+
+    try {
+      if (localStorage.getItem(HOTFIX_KEY) === "1") {
+        docEl.classList.add("hotfix-dismissed");
+        hotfixBar.hidden = true;
+      }
+    } catch (e) {}
+
+    hotfixClose.addEventListener("click", function () {
+      docEl.classList.add("hotfix-dismissed");
+      hotfixBar.hidden = true;
+      try {
+        localStorage.setItem(HOTFIX_KEY, "1");
+      } catch (e) {}
+      document.dispatchEvent(new CustomEvent("chipbeat:layout"));
+    });
+
+    var hotfixJump = hotfixBar.querySelector(".hotfix-jump");
+    var hotfixTarget = document.getElementById("hotfix");
+    if (hotfixJump && hotfixTarget) {
+      hotfixJump.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        hotfixTarget.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "start"
+        });
+        hotfixTarget.setAttribute("tabindex", "-1");
+        hotfixTarget.focus({ preventScroll: true });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   applyLang(lang);
 })();
+
