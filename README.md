@@ -1,5 +1,7 @@
 # 芯跳 ChipBeat
 
+官网 / Official website：[https://chipbeat.net](https://chipbeat.net)
+
 > 原名 **Hardware Monitor / 硬件监控**，现正式更名为 **芯跳 ChipBeat**（版本号自 `v1.0.0` 重新起算）。
 >
 > 一款 Windows 桌面硬件实时监控与屏幕诊断工具：实时查看 CPU / GPU 温度与功耗、显卡厂商、内存、磁盘、多显示器与传感器状态，管理进程与启动项，分析与安全清理磁盘空间，支持告警规则、电源计划管理与在线自动更新。
