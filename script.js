@@ -982,6 +982,68 @@
       return Math.abs(s.x - restVal) < 0.002 && Math.abs(s.t - restVal) < 0.002 && Math.abs(s.v) < 0.01;
     }
 
+    // Ancestor tilt/parallax (hero-copy shift+rotate, download card tilt)
+    // displaces hero/download buttons from their resting spot by a few px.
+    // Pull must be measured from the resting center and the spring target
+    // must cancel that displacement, or it shows up as a constant offset
+    // (hero ~+5/-2px, download ~+2px) making the motion asymmetric.
+    function hasTransformedAncestor(el) {
+      var node = el.parentElement;
+      while (node) {
+        var t = window.getComputedStyle(node).transform;
+        if (t && t !== "none") {
+          var nums = t.match(/-?[\d.]+(?:e-?\d+)?/g);
+          if (nums) {
+            var identity = nums.every(function (n, i) {
+              var v = parseFloat(n);
+              var isDiag = nums.length === 6
+                ? (i === 0 || i === 3)
+                : (i === 0 || i === 5 || i === 10 || i === 15);
+              return Math.abs(v - (isDiag ? 1 : 0)) < 0.0001;
+            });
+            if (!identity) return true;
+          }
+        }
+        node = node.parentElement;
+      }
+      return false;
+    }
+
+    // Layout (untransformed) center in viewport coords via the offset chain;
+    // offsetLeft/Top ignore transforms, unlike getBoundingClientRect.
+    function layoutCenter(el) {
+      var x = 0;
+      var y = 0;
+      var node = el;
+      while (node) {
+        x += node.offsetLeft || 0;
+        y += node.offsetTop || 0;
+        var op = node.offsetParent;
+        if (op) {
+          x += op.clientLeft || 0;
+          y += op.clientTop || 0;
+        }
+        node = op;
+      }
+      // offsetWidth/Height are pure layout size; rect size is scaled by
+      // the ancestor's perspective projection and would skew the center
+      return {
+        x: x + el.offsetWidth * 0.5 - window.scrollX,
+        y: y + el.offsetHeight * 0.5 - window.scrollY
+      };
+    }
+
+    // Displacement of the button's resting center caused by ancestor
+    // transforms, or null when there is nothing sane to cancel.
+    function ancestorDisplacement(item, rect) {
+      if (!hasTransformedAncestor(item.el)) return null;
+      var lc = layoutCenter(item.el);
+      var dispX = rect.left + rect.width * 0.5 - item.bx.x - lc.x;
+      var dispY = rect.top + rect.height * 0.5 - item.by.x - lc.y;
+      if (Math.abs(dispX) > 24 || Math.abs(dispY) > 24) return null;
+      return { x: dispX, y: dispY, restCx: lc.x, restCy: lc.y };
+    }
+
     var bodySpring = readSpringToken("--magnetic-spring-body", 170, 13);
     var labelSpring = readSpringToken("--magnetic-spring-label", 220, 15);
     var scaleSpring = readSpringToken("--magnetic-spring-scale", 400, 18);
@@ -1015,6 +1077,9 @@
         sc: makeSpring(1, scaleSpring[0], scaleSpring[1]),
         inField: false,
         lastPull: 0,
+        pullX: 0,
+        pullY: 0,
+        compensate: false,
         pressed: false,
         active: false
       };
@@ -1033,6 +1098,9 @@
       item.sc.v = 0;
       item.inField = false;
       item.lastPull = 0;
+      item.pullX = 0;
+      item.pullY = 0;
+      item.compensate = false;
       item.pressed = false;
       item.active = false;
       item.el.classList.remove("is-magnetic-active");
@@ -1043,6 +1111,9 @@
     function releaseItem(item) {
       item.inField = false;
       item.lastPull = 0;
+      item.pullX = 0;
+      item.pullY = 0;
+      item.compensate = false;
       item.bx.t = 0;
       item.by.t = 0;
       item.lx.t = 0;
@@ -1082,6 +1153,16 @@
             isAtRest(it.lx, 0) && isAtRest(it.ly, 0) &&
             isAtRest(it.sc, 1)) {
           continue;
+        }
+
+        // Ancestor tilt keeps transitioning briefly after the pointer
+        // stops; keep cancelling its current displacement while in field.
+        if (it.inField && it.compensate) {
+          var disp = ancestorDisplacement(it, it.el.getBoundingClientRect());
+          if (disp) {
+            it.bx.t = it.pullX - disp.x;
+            it.by.t = it.pullY - disp.y;
+          }
         }
 
         for (var k = 0; k < sub; k++) {
@@ -1159,10 +1240,16 @@
         var cx = rect.left + rect.width * 0.5 - it.bx.x;
         var cy = rect.top + rect.height * 0.5 - it.by.x;
 
+        // Measure pull from the true resting center (before ancestor
+        // tilt/parallax displacement) so motion stays symmetric around it
+        var disp = ancestorDisplacement(it, rect);
+        var restCx = disp ? disp.restCx : cx;
+        var restCy = disp ? disp.restCy : cy;
+
         var rx = restW * 0.5 + it.cfg.haloX;
         var ry = restH * 0.5 + it.cfg.haloY;
-        var dx = px - cx;
-        var dy = py - cy;
+        var dx = px - restCx;
+        var dy = py - restCy;
         var normD = Math.hypot(dx / rx, dy / ry);
 
         if (normD < 1) {
@@ -1176,8 +1263,13 @@
 
           it.inField = true;
           it.lastPull = pull;
-          it.bx.t = tx;
-          it.by.t = ty;
+          it.pullX = tx;
+          it.pullY = ty;
+          it.compensate = !!disp;
+          // Cancel ancestor displacement so the button visually sits at
+          // resting center + pull, symmetric in every direction
+          it.bx.t = tx - (disp ? disp.x : 0);
+          it.by.t = ty - (disp ? disp.y : 0);
           it.lx.t = tx * LABEL_RATIO_X;
           it.ly.t = ty * LABEL_RATIO_Y;
           if (!it.pressed) {
