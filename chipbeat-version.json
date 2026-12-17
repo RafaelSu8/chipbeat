@@ -1,19 +1,19 @@
 {
-  "version": "1.0.4",
-  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.4/ChipBeat.exe",
+  "version": "1.0.5",
+  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.5/ChipBeat.exe",
   "download_mirrors": [
     {
       "id": "hk",
-      "url": "https://chipbeat.net/releases/v1.0.4/ChipBeat.exe"
+      "url": "https://chipbeat.net/releases/v1.0.5/ChipBeat.exe"
     },
     {
       "id": "github",
-      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.4/ChipBeat.exe"
+      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.5/ChipBeat.exe"
     }
   ],
-  "sha256": "42d0b7606dcc8ee78b9b3b1475aa70b34e9c133494e4129c46eeb6cd786d6469",
-  "size": 44434382,
-  "release_notes": "芯跳 ChipBeat v1.0.4\n\n这一版把监控和工具都补齐了一大圈：\n\n- 存储：新增空间分析（整盘点阵看清游戏/应用/下载/缓存各占多少，跨盘识别 D 盘的微信/QQ 等）、应用管理（已安装应用列表、卸载后残留检测可勾选清理，清理前备份注册表、文件进回收站）、分盘评估引导傻瓜化（四种方案选好直接给你要填的数字，一键复制，照着五步走）。\n- 网络：新增测速与诊断优化（连接质量与宽带速度分开标、DNS 测速切换含自定义、重新获取 IP、清除 DNS 缓存、优化前自动还原点可一键撤销）；测速会如实标注走的是直连还是代理。\n- 显示器：未激活的副屏也能看参数；显示设置改「应用」按钮统一生效，15 秒自动回滚保护；新增高刷新率拖影测试优化。\n- 界面：深色主题换新配色、选中态去蓝改中性灰阶、卡片光效与轻微倾斜、全应用 Jelly 果冻滑块、下拉框美化、概览图表区重排版、最小窗口裁切修复、帮助与支持弹窗。\n- 更新：官网下载与软件内更新双源按延迟自动选源，一源失败自动切换，SHA-256 校验不变。\n- 修复：告警页闪烁、启动项禁用无反应、DNS 切换提示矛盾、右键菜单白框等一批真机反馈问题。\n\n安装：首次安装下载 ChipBeat-Setup-v1.0.4.exe；老用户可在软件内直接更新，或下载安装器覆盖安装（保留配置）。",
+  "sha256": "fc12da7e97cc60f90d5c2ff77b460c1dfb6751f7304e10f6fa3a12d8cedf949c",
+  "size": 44518345,
+  "release_notes": "芯跳 ChipBeat v1.0.5 更新说明\n\n修复与优化：\n- 修复空间分析扫描、切回软件时卡顿数秒的问题，传感器采集移至后台，界面保持流畅。\n- 缓存清理大幅提速：白名单缓存直接删除并立即释放空间，进度分母固定、可取消，结果条保留显示清了多少、跳过多少；空间分析与安全清理口径对齐并说明差额。\n- 托盘右键菜单跟随应用主题（深色/浅色/跟随系统），悬停显示 CPU/GPU/内存实时数据，有未确认告警时图标显示红点；浮窗点击穿透选项仅在浮窗显示时出现。\n- 告警全部确认后托盘红点、菜单告警入口与侧栏红字同步清零，告警中心保留记录并标明已确认。\n- 迷你窗与 OSD 双击/右键可打开指标配置菜单，获焦时 Esc 隐藏，点击穿透时不再显示误导提示。\n- 全新安装默认主题改为跟随系统色，老用户已保存的主题偏好不受影响；默认语言仍为中文。",
   "force_update": false,
   "driver_updated": false,
   "driver_url": "",
