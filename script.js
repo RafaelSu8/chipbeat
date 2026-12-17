@@ -1,7 +1,7 @@
 /* ==========================================================================
    芯跳 ChipBeat · Graphite 重设计 · 交互脚本
    1. 双语切换（默认中文，localStorage 记忆，html lang 同步）
-   2. 演示框 11 页截图 Tab（点击 / 键盘 / 功能卡直达）
+   2. 演示框 12 张截图 Tab（点击 / 键盘 / 功能卡直达）
    3. 移动端导航
    4. 原图 Lightbox
    5. SHA-256 与 PowerShell 命令复制
@@ -20,7 +20,7 @@
      ------------------------------------------------------------------ */
   var EN = {
     "skip": "Skip to main content",
-    "ann.text": "v1.0.4 is out — space analysis, app management, network speed test and dual-source updates",
+    "ann.text": "v1.0.5 is out — much faster cleanup, a theme-following tray, and alert confirmation fixes",
     "hotfix.ann": "v1.0.2 installer build update failed? Please upgrade with the installer",
     "hotfix.annShort": "v1.0.2 update failed? Upgrade with the installer",
     "hotfix.jump": "See how to fix",
@@ -28,7 +28,7 @@
     "hotfix.closeAria": "Dismiss update notice",
     "hotfix.title": "v1.0.2 installer build: update failure?",
     "hotfix.body": "The old updater can't request administrator rights, which is why the in-app update fails. Your app keeps working. Just download the new installer and install over the current version — no uninstall needed, and your settings are kept.",
-    "hotfix.cta": "Download the v1.0.4 installer",
+    "hotfix.cta": "Download the v1.0.5 installer",
     "hotfix.note": "Keeps settings · removes legacy driver · installs PawnIO",
     "ann.link": "Read the changelog",
     "ann.closeAria": "Dismiss announcement",
@@ -56,10 +56,10 @@
 
     "demo.aria": "ChipBeat live screenshot viewer",
     "demo.label": "Live screenshots",
-    "demo.source": "v1.0.3 · real captures, dark theme",
+    "demo.source": "v1.0.5 · real captures, dark theme",
     "demo.zoomAria": "Enlarge the current screenshot",
     "demo.zoomLabel": "View full size",
-    "demo.tablistAria": "Switch between 11 live screenshots",
+    "demo.tablistAria": "Switch between 12 live screenshots",
 
     "shot.overview.tab": "Overview",
     "shot.cpu.tab": "CPU",
@@ -72,9 +72,10 @@
     "shot.sensors.tab": "Sensors",
     "shot.alerts.tab": "Alerts",
     "shot.system.tab": "System",
+    "shot.tray.tab": "Tray & overlays",
 
-    "proof.aria": "Release numbers and what is new in v1.0.3",
-    "proof.eyebrow": "Real numbers · v1.0.3",
+    "proof.aria": "Release numbers and what is new in v1.0.5",
+    "proof.eyebrow": "Real numbers · v1.0.5",
     "metric.pages.label": "Functional pages",
     "metric.pages.sub": "Overview to system",
     "metric.themes.label": "Theme modes",
@@ -84,13 +85,13 @@
     "metric.telemetry.label": "Telemetry",
     "metric.telemetry.sub": "Local only · nothing uploaded",
 
-    "new.title": "New in v1.0.3",
-    "new1.title": "PawnIO driver migration",
-    "new1.text": "Moves to the Microsoft-signed PawnIO 2.2.0 driver instead of the WinRing0 ChipBeat.sys that security tools and anti-cheat often flag. Upgrades stop R0ChipBeat and remove leftover driver files automatically.",
-    "new2.title": "Updates from a normal account",
-    "new2.text": "Runs without admin rights under Program Files and raises a single UAC prompt only when updating. The install folder keeps the standard Users(RX) ACL, with no write access for standard users.",
-    "new3.title": "Finishing touches",
-    "new3.text": "D-variant pure-black icons everywhere, the memory-cleanup result disappears after exactly 15 seconds, and DIMM text on physical memory cards is no longer truncated.",
+    "new.title": "New in v1.0.5",
+    "new1.title": "Much faster cleanup",
+    "new1.text": "Caches are now deleted directly, so space is freed immediately instead of waiting on the Recycle Bin. Progress uses a fixed total, the result bar stays until you dismiss it, and the cleanup scope is spelled out.",
+    "new2.title": "Tray follows your theme",
+    "new2.text": "The right-click menu follows dark, light, or system theme, hover shows live data, unacknowledged alerts get a red dot, and click-through options appear only while an overlay is shown.",
+    "new3.title": "Overlays and default theme",
+    "new3.text": "Double-click or right-click the mini window / OSD to open the metric menu; Esc hides it. Acknowledging all alerts clears the red dots in all three places, and new installs follow the system theme by default.",
 
     "features.eyebrow": "Core capabilities · 8 modules",
     "features.title": "Hardware, displays, and storage in one view",
@@ -140,7 +141,7 @@
     "f6.b1": "Left-click the tray icon to open, restore, and focus the main window",
     "f6.b2": "Cross-display dragging, edge clamping, and overlap avoidance for the mini window and OSD",
     "f6.b3": "Click-through (<code>Alt+Shift+M</code>) and custom layout metrics",
-    "f6.link": "See what's new in v1.0.4",
+    "f6.link": "See what's new in v1.0.5",
 
     "f7.eyebrow": "Space & cleanup",
     "f7.title": "Storage analysis and safe cleanup",
@@ -158,7 +159,7 @@
 
     "util.title": "Also built in",
     "util.aria": "More built-in tools",
-    "util.meta": "Included in v1.0.4 · ready out of the box",
+    "util.meta": "Included in v1.0.5 · ready out of the box",
     "util.1": "Threshold alert center with durations and cooldowns",
     "util.2": "Unlock Windows Ultimate Performance in one click",
     "util.3": "Export the hardware profile as a PNG",
@@ -168,15 +169,15 @@
 
     "download.eyebrow": "Official release · SHA-256 verifiable",
     "download.title": "Download free",
-    "download.desc": "The latest stable release is v1.0.4, hosted on GitHub Releases with a Hong Kong mirror. All four published assets list SHA-256 checksums you can verify in PowerShell.",
+    "download.desc": "The latest stable release is v1.0.5, hosted on GitHub Releases with a Hong Kong mirror. All four published assets list SHA-256 checksums you can verify in PowerShell.",
 
-    "dl.latest": "Latest Release · v1.0.4",
+    "dl.latest": "Latest Release · v1.0.5",
     "dl.os": "Windows 10 / 11 64-bit",
     "dl.free": "Free · installer or portable",
     "dl.title": "Get the official package",
-    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.4.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.4.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
+    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.5.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.5.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
     "dl.releases": "Open GitHub Releases",
-    "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (42.4 MB)",
+    "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (42.5 MB)",
     "dl.sideAria": "Setup and driver loading",
     "dl.sideTitle": "Setup and driver loading",
     "dl.tip": "The installer walks you through setup—no manual extraction needed. If you choose the portable ZIP, keep all three files in the same folder. For the first launch, right-click and choose “Run as administrator” so the PawnIO temperature and fan driver can load. If SmartScreen warns you, see the <a href=\"#faq\">FAQ</a>.",
@@ -186,23 +187,35 @@
     "dl.fileUpdater": "Standalone atomic updater",
 
     "verify.aria": "SHA-256 file integrity verification",
-    "verify.title": "v1.0.4 file integrity (SHA-256)",
+    "verify.title": "v1.0.5 file integrity (SHA-256)",
     "verify.badge": "4 official assets, publicly verifiable",
-    "verify.installerSize": "57,120,653 bytes",
-    "verify.zipSize": "55,089,910 bytes",
-    "verify.exeSize": "44,434,382 bytes",
+    "verify.installerSize": "57,202,410 bytes",
+    "verify.zipSize": "55,173,820 bytes",
+    "verify.exeSize": "44,518,345 bytes",
     "verify.sysSize": "14,544 bytes",
-    "verify.updaterSize": "8,314,906 bytes",
+    "verify.updaterSize": "8,315,141 bytes",
     "verify.psLabel": "PowerShell verification command (installer shown):",
     "copy.copy": "Copy",
     "copy.cmd": "Copy command",
 
-    "changelog.eyebrow": "Release history · v1.0.4 → v1.0.0 + pre-rename archive",
+    "changelog.eyebrow": "Release history · v1.0.5 → v1.0.0 + pre-rename archive",
     "changelog.title": "Changelog",
-    "changelog.desc": "The release history for v1.0.4, v1.0.3, v1.0.2, v1.0.1, and v1.0.0, plus the pre-rename v1.3.x archive. Full assets and notes live on GitHub Releases.",
+    "changelog.desc": "The release history for v1.0.5, v1.0.4, v1.0.3, v1.0.2, v1.0.1, and v1.0.0, plus the pre-rename v1.3.x archive. Full assets and notes live on GitHub Releases.",
     "changelog.latest": "Current stable",
     "changelog.details": "Release notes",
     "changelog.archiveTitle": "Pre-rename archive · v1.3.x",
+
+    "rel.105.1": "<strong>Stutter fixes</strong>: fixes the lag in space analysis and when switching back to a page; page switches feel smooth again.",
+
+    "rel.105.2": "<strong>Much faster cleanup</strong>: caches are deleted directly and space is freed immediately, instead of moving everything to the Recycle Bin in bulk. Progress uses a fixed total, the result bar stays until dismissed, and the cleanup scope is spelled out.",
+
+    "rel.105.3": "<strong>Tray follows your theme</strong>: the right-click menu follows dark, light, or system theme, hover shows live data, unacknowledged alerts get a red dot, and click-through options appear only while an overlay is shown.",
+
+    "rel.105.4": "<strong>Alert acknowledgement fixed</strong>: once all alerts are acknowledged, the tray red dot, the menu alert entry, and the sidebar red text all clear, while the alert center keeps the acknowledged records.",
+
+    "rel.105.5": "<strong>Overlay menus fixed</strong>: double-click or right-click the mini window / OSD to really open the metric menu, Esc hides it when focused, and click-through no longer shows misleading hints.",
+
+    "rel.105.6": "<strong>Follows the system by default</strong>: new installs follow the system light/dark setting; existing theme preferences are untouched.",
 
     "rel.104.1": "<strong>Storage, completed</strong>: space analysis (whole-drive dot map showing games / apps / downloads / caches, cross-drive detection of WeChat / QQ on D:), app management (installed-app list, post-uninstall leftover detection with opt-in cleanup, registry backup first, files to Recycle Bin), and a foolproof partition guide (pick one of four plans and get the exact number to type, one-click copy).",
 
@@ -263,20 +276,20 @@
     "faq.desc": "If a sensor shows no reading on first run, start with the notes on the right. For anything else, open an issue on the GitHub repository.",
     "faq.issues": "Report on GitHub Issues",
     "faq.q1": "Why do CPU / motherboard temperatures or fan sensors show <code>N/A</code>?",
-    "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the Microsoft-signed PawnIO driver. From v1.0.3 the installer installs PawnIO 2.2.0 silently. If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Install the driver</strong>: open the in-app driver guide and click “Install driver now”, or run <code>ChipBeat-Setup-v1.0.4.exe</code> again. The full sensor set recovers in-process without a reboot.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code> and <code>updater.exe</code> are present in the install folder; with the portable build, keep the extracted files in the same folder. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
+    "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the Microsoft-signed PawnIO driver. From v1.0.3 the installer installs PawnIO 2.2.0 silently. If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Install the driver</strong>: open the in-app driver guide and click “Install driver now”, or run <code>ChipBeat-Setup-v1.0.5.exe</code> again. The full sensor set recovers in-process without a reboot.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code> and <code>updater.exe</code> are present in the install folder; with the portable build, keep the extracted files in the same folder. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
     "faq.q2": "What should I do when Windows SmartScreen says “Windows protected your PC” on the installer or app's first run?",
     "faq.a2": "<p>Neither the current installer nor <code>ChipBeat.exe</code> uses a commercial code-signing certificate, so SmartScreen may warn on first launch. Confirm the download comes from the official GitHub Releases and that the published <code>SHA-256</code> checksum above matches, then click <strong>“More info” → “Run anyway”</strong>.</p>",
     "faq.q3": "Which operating systems are supported, and what are the requirements?",
     "faq.a3": "<p>Windows 10 / Windows 11 64-bit (x64) only. 32-bit systems, Windows 7 / 8, macOS, and Linux are not supported.</p>",
     "faq.q4": "First install: the installer, the portable ZIP, or the standalone <code>ChipBeat.exe</code>?",
-    "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.4.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.4.zip</code> and keep the main executable, the official PawnIO installer <code>PawnIO_setup.exe</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
+    "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.5.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.5.zip</code> and keep the main executable, the official PawnIO installer <code>PawnIO_setup.exe</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
     "faq.q5": "Is the app completely free? Does it upload my hardware information?",
     "faq.a5": "<p>The app is <strong>completely free, ad-free, and bundles no background service</strong>. All monitoring data, the SQLite history database (<code>history.db</code>), and settings (<code>config.json</code>) stay in <code>%APPDATA%\\ChipBeat\\</code> on your PC. Exported diagnostic reports redact hostname, username, MAC address, and remote IPs by default. Apart from checking the official GitHub version manifest (<code>chipbeat-version.json</code>) and network Ping tests you start yourself, nothing is sent to any external server.</p>",
 
     "footer.linksAria": "GitHub links",
     "footer.title": "Light, transparent, fully local.",
-    "footer.desc": "Download v1.0.4—run the installer, or grab the portable ZIP and unzip.",
-    "footer.cta": "Download v1.0.4 on GitHub",
+    "footer.desc": "Download v1.0.5—run the installer, or grab the portable ZIP and unzip.",
+    "footer.cta": "Download v1.0.5 on GitHub",
     "footer.tagline": "A free, lightweight, fully local hardware monitor and diagnostics tool for Windows 10/11 64-bit.",
     "footer.repo": "GitHub repository",
     "footer.releases": "GitHub Releases",
@@ -306,7 +319,7 @@
      ------------------------------------------------------------------ */
   var SHOT_ORDER = [
     "overview", "cpu", "gpu", "display", "memory", "storage",
-    "network", "processes", "sensors", "alerts", "system"
+    "network", "processes", "sensors", "alerts", "system", "tray"
   ];
 
   var SHOT_META = {
@@ -441,8 +454,43 @@
         caption: "System: power plans, combined CPU + GPU power stats, and config summary export.",
         alt: "System screenshot: power plans, power stats, and config export"
       }
+    },
+    tray: {
+      zh: {
+        name: "托盘与浮窗",
+        caption: "托盘与浮窗：右键菜单跟随深浅主题，悬停看 CPU / GPU 实时占用与温度，迷你窗与 OSD 常驻桌面、点击穿透可选。",
+        alt: "托盘实机截图：跟随主题的托盘右键菜单、迷你窗与 OSD 浮窗"
+      },
+      en: {
+        name: "Tray & overlays",
+        caption: "Tray & overlays: the right-click menu follows your light/dark theme, hover shows live CPU / GPU load and temperatures, and the mini window and OSD stay on your desktop with optional click-through.",
+        alt: "Tray screenshot: theme-following tray menu with the mini window and OSD overlays"
+      }
     }
   };
+
+  function shotSrc(key, forLang) {
+    return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp";
+  }
+
+  function setShotImg(img, key) {
+    if (!img) return;
+    // Fallback chain: webp (current lang) -> png (current lang)
+    // -> webp (zh) -> png (zh). Covers missing captures and old browsers.
+    var chain = [
+      shotSrc(key, lang),
+      shotSrc(key, lang).replace(/\.webp$/, ".png"),
+      shotSrc(key, "zh"),
+      shotSrc(key, "zh").replace(/\.webp$/, ".png")
+    ].filter(function (src, i, arr) { return arr.indexOf(src) === i; });
+    var step = 0;
+    img.onerror = function () {
+      step += 1;
+      if (step < chain.length) img.setAttribute("src", chain[step]);
+      else img.onerror = null;
+    };
+    if (img.getAttribute("src") !== chain[0]) img.setAttribute("src", chain[0]);
+  }
 
   /* ------------------------------------------------------------------
      i18n
@@ -521,6 +569,7 @@
       var lbMeta = SHOT_META[currentShot][lang] || SHOT_META[currentShot].zh;
       lightboxCaption.textContent = lbMeta.name + " · 1142 × 772";
       lightboxImg.alt = lbMeta.alt;
+      setShotImg(lightboxImg, currentShot);
     }
 
     try {
@@ -550,15 +599,11 @@
     currentShot = key;
     var meta = SHOT_META[key][lang] || SHOT_META[key].zh;
     var idx = SHOT_ORDER.indexOf(key);
-    var src = "./assets/screenshots/" + key + ".png";
-
     demoIndex.textContent = pad2(idx + 1) + " / " + SHOT_ORDER.length;
     demoModule.textContent = meta.name;
     demoCaption.textContent = meta.caption;
     demoImg.alt = meta.alt;
-    if (demoImg.getAttribute("src") !== src) {
-      demoImg.setAttribute("src", src);
-    }
+    setShotImg(demoImg, key);
 
     tabButtons.forEach(function (tab) {
       var active = tab.getAttribute("data-tab") === key;
@@ -621,15 +666,37 @@
     });
   });
 
-  // Warm the screenshot cache once the page is idle.
-  window.addEventListener("load", function () {
-    window.setTimeout(function () {
-      SHOT_ORDER.forEach(function (key) {
-        if (key === "overview") return;
+  // Warm the screenshot cache only when truly idle, current language
+  // only, staggered at low priority so it never competes with first
+  // paint on slow links. The other language loads on switch instead
+  // of preloading all 24 captures up front.
+  var preloadedLangs = {};
+  function preloadShots(forLang) {
+    if (preloadedLangs[forLang]) return;
+    preloadedLangs[forLang] = true;
+    var keys = SHOT_ORDER.filter(function (key) { return key !== currentShot; });
+    keys.forEach(function (key, i) {
+      window.setTimeout(function () {
         var img = new Image();
-        img.src = "./assets/screenshots/" + key + ".png";
-      });
-    }, 400);
+        img.decoding = "async";
+        if ("fetchPriority" in img) img.fetchPriority = "low";
+        img.src = shotSrc(key, forLang);
+      }, i * 250);
+    });
+  }
+  function schedulePreload(forLang) {
+    var run = function () { preloadShots(forLang); };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(run, { timeout: 4000 });
+    } else {
+      window.setTimeout(run, 1500);
+    }
+  }
+  window.addEventListener("load", function () {
+    schedulePreload(lang);
+  });
+  document.addEventListener("chipbeat:lang", function (e) {
+    if (e.detail && e.detail.lang) schedulePreload(e.detail.lang);
   });
 
   /* ------------------------------------------------------------------
@@ -704,9 +771,9 @@
 
   function openLightbox() {
     var meta = SHOT_META[currentShot][lang] || SHOT_META[currentShot].zh;
-    var src = "./assets/screenshots/" + currentShot + ".png";
+    var src = shotSrc(currentShot, lang);
     if (lightbox && typeof lightbox.showModal === "function") {
-      lightboxImg.src = src;
+      setShotImg(lightboxImg, currentShot);
       lightboxImg.alt = meta.alt;
       lightboxCaption.textContent = meta.name + " · 1142 × 772";
       lastTrigger = demoZoom;
@@ -891,7 +958,7 @@
   var annClose = document.getElementById("announcementClose");
 
   if (annBar && annClose) {
-    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.3";
+    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.5";
     try {
       if (localStorage.getItem(ANN_KEY) === annVersion) {
         docEl.classList.add("ann-dismissed");
