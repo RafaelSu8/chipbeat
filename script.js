@@ -469,8 +469,9 @@
     }
   };
 
+  var SHOT_V = "?v=105b";
   function shotSrc(key, forLang) {
-    return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp";
+    return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
 
   function setShotImg(img, key) {
@@ -479,9 +480,9 @@
     // -> webp (zh) -> png (zh). Covers missing captures and old browsers.
     var chain = [
       shotSrc(key, lang),
-      shotSrc(key, lang).replace(/\.webp$/, ".png"),
+      shotSrc(key, lang).replace(".webp" + SHOT_V, ".png" + SHOT_V),
       shotSrc(key, "zh"),
-      shotSrc(key, "zh").replace(/\.webp$/, ".png")
+      shotSrc(key, "zh").replace(".webp" + SHOT_V, ".png" + SHOT_V)
     ].filter(function (src, i, arr) { return arr.indexOf(src) === i; });
     var step = 0;
     img.onerror = function () {
