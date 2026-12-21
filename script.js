@@ -21,13 +21,13 @@
   var EN = {
     "skip": "Skip to main content",
     "ann.text": "v1.0.5 is out — much faster cleanup, a theme-following tray, and alert confirmation fixes",
-    "hotfix.ann": "v1.0.2 installer build update failed? Please upgrade with the installer",
-    "hotfix.annShort": "v1.0.2 update failed? Upgrade with the installer",
+    "hotfix.ann": "On v1.0.3 or earlier and in-app update fails? Please upgrade with the installer",
+    "hotfix.annShort": "v1.0.3 or earlier can't update in-app? Use the installer",
     "hotfix.jump": "See how to fix",
     "hotfix.jumpShort": "How to fix",
     "hotfix.closeAria": "Dismiss update notice",
-    "hotfix.title": "v1.0.2 installer build: update failure?",
-    "hotfix.body": "The old updater can't request administrator rights, which is why the in-app update fails. Your app keeps working. Just download the new installer and install over the current version — no uninstall needed, and your settings are kept.",
+    "hotfix.title": "On v1.0.3 or earlier? In-app updates won't work",
+    "hotfix.body": "Older builds check for updates through a channel that's unreachable from mainland China (and the v1.0.2 installer build also can't request administrator rights), so in-app update checks fail. Your app keeps working. Just download the new installer and install over the current version — no uninstall needed, settings are kept, and in-app updates work again afterwards.",
     "hotfix.cta": "Download the v1.0.5 installer",
     "hotfix.note": "Keeps settings · removes legacy driver · installs PawnIO",
     "ann.link": "Read the changelog",
@@ -169,13 +169,13 @@
 
     "download.eyebrow": "Official release · SHA-256 verifiable",
     "download.title": "Download free",
-    "download.desc": "The latest stable release is v1.0.5, hosted on GitHub Releases with a Hong Kong mirror. All four published assets list SHA-256 checksums you can verify in PowerShell.",
+    "download.desc": "The latest stable release is v1.0.5. Downloads here come from the Hong Kong mirror (reachable from mainland China), with GitHub Releases as a backup. All four published assets list SHA-256 checksums you can verify in PowerShell.",
 
     "dl.latest": "Latest Release · v1.0.5",
     "dl.os": "Windows 10 / 11 64-bit",
     "dl.free": "Free · installer or portable",
     "dl.title": "Get the official package",
-    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.5.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.5.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build.",
+    "dl.guide": "For a first install, download the installer <code>ChipBeat-Setup-v1.0.5.exe</code> and click through the setup wizard. Prefer to unzip and run? Take the full portable archive <code>ChipBeat-v1.0.5.zip</code> and extract everything to one folder. Existing users can still download <code>ChipBeat.exe</code> alone to overwrite their current build, or update in-app (dual-source since v1.0.4).",
     "dl.releases": "Open GitHub Releases",
     "dl.exeLink": "Upgrading an older install? Standalone ChipBeat.exe (42.5 MB)",
     "dl.sideAria": "Setup and driver loading",
@@ -225,7 +225,7 @@
 
     "rel.104.4": "<strong>Refreshed UI</strong>: new dark palette, neutral grayscale selection states, card glow and subtle tilt, Jelly sliders everywhere, restyled dropdowns, rearranged overview charts, help & support dialog.",
 
-    "rel.104.5": "<strong>Dual-source updates</strong>: website downloads and in-app updates pick between GitHub and the Hong Kong mirror by latency, with automatic failover and unchanged SHA-256 verification.",
+    "rel.104.5": "<strong>Dual-source updates</strong>: in-app updates pick between GitHub and the Hong Kong mirror by latency with automatic failover; website downloads use the Hong Kong mirror. SHA-256 verification is unchanged.",
 
     "rel.104.6": "<strong>Real-device feedback fixes</strong>: alert page flicker, startup-item disable doing nothing, contradictory DNS switch hints, white frame on context menus, and more.",
 
@@ -278,13 +278,13 @@
     "faq.q1": "Why do CPU / motherboard temperatures or fan sensors show <code>N/A</code>?",
     "faq.a1": "<p>Reading low-level temperatures, fan speeds, and motherboard voltages on Windows requires the Microsoft-signed PawnIO driver. From v1.0.3 the installer installs PawnIO 2.2.0 silently. If the app shows <code>N/A</code> or reports no sensors, check these two things:</p><ol><li><strong>Install the driver</strong>: open the in-app driver guide and click “Install driver now”, or run <code>ChipBeat-Setup-v1.0.5.exe</code> again. The full sensor set recovers in-process without a reboot.</li><li><strong>Run as administrator</strong>: with the installer build, make sure <code>ChipBeat.exe</code> and <code>updater.exe</code> are present in the install folder; with the portable build, keep the extracted files in the same folder. Then right-click <code>ChipBeat.exe</code> and choose <strong>“Run as administrator”</strong>.</li></ol>",
     "faq.q2": "What should I do when Windows SmartScreen says “Windows protected your PC” on the installer or app's first run?",
-    "faq.a2": "<p>Neither the current installer nor <code>ChipBeat.exe</code> uses a commercial code-signing certificate, so SmartScreen may warn on first launch. Confirm the download comes from the official GitHub Releases and that the published <code>SHA-256</code> checksum above matches, then click <strong>“More info” → “Run anyway”</strong>.</p>",
+    "faq.a2": "<p>Neither the current installer nor <code>ChipBeat.exe</code> uses a commercial code-signing certificate, so SmartScreen may warn on first launch. Confirm the download comes from chipbeat.net or the official GitHub Releases and that the published <code>SHA-256</code> checksum above matches, then click <strong>“More info” → “Run anyway”</strong>.</p>",
     "faq.q3": "Which operating systems are supported, and what are the requirements?",
     "faq.a3": "<p>Windows 10 / Windows 11 64-bit (x64) only. 32-bit systems, Windows 7 / 8, macOS, and Linux are not supported.</p>",
     "faq.q4": "First install: the installer, the portable ZIP, or the standalone <code>ChipBeat.exe</code>?",
     "faq.a4": "<p>For a first install, download the installer <code>ChipBeat-Setup-v1.0.5.exe</code> and click through the setup wizard—no manual extraction or file placement needed. If you prefer to unzip and run, take the full portable archive <code>ChipBeat-v1.0.5.zip</code> and keep the main executable, the official PawnIO installer <code>PawnIO_setup.exe</code>, and the standalone updater <code>updater.exe</code> in one folder. The standalone <code>ChipBeat.exe</code> is only for overwriting an existing complete install or for the built-in updater to fetch.</p>",
     "faq.q5": "Is the app completely free? Does it upload my hardware information?",
-    "faq.a5": "<p>The app is <strong>completely free, ad-free, and bundles no background service</strong>. All monitoring data, the SQLite history database (<code>history.db</code>), and settings (<code>config.json</code>) stay in <code>%APPDATA%\\ChipBeat\\</code> on your PC. Exported diagnostic reports redact hostname, username, MAC address, and remote IPs by default. Apart from checking the official GitHub version manifest (<code>chipbeat-version.json</code>) and network Ping tests you start yourself, nothing is sent to any external server.</p>",
+    "faq.a5": "<p>The app is <strong>completely free, ad-free, and bundles no background service</strong>. All monitoring data, the SQLite history database (<code>history.db</code>), and settings (<code>config.json</code>) stay in <code>%APPDATA%\\ChipBeat\\</code> on your PC. Exported diagnostic reports redact hostname, username, MAC address, and remote IPs by default. Apart from checking the official update manifest (<code>chipbeat-version.json</code>, Hong Kong mirror + GitHub) and network Ping tests you start yourself, nothing is sent to any external server.</p>",
 
     "footer.linksAria": "GitHub links",
     "footer.title": "Light, transparent, fully local.",
@@ -308,7 +308,7 @@
     "modal.installerDesc": "Recommended · setup wizard walks you through it",
     "modal.zip": "Download the full ZIP",
     "modal.zipDesc": "Portable · extract to one folder and run",
-    "modal.note": "All files come from the official GitHub Releases; SHA-256 checksums are listed in the download section.",
+    "modal.note": "All files come from the official Hong Kong mirror (identical to the GitHub Releases assets); SHA-256 checksums are listed in the download section.",
 
     "meta.title": "ChipBeat — Every heartbeat of your hardware | Windows hardware monitor",
     "meta.description": "ChipBeat is a free, lightweight hardware monitor for Windows 10/11 64-bit. It tracks CPU and GPU temperatures and power with board-partner detection, fan speeds, memory, disk and network usage, processes, multi-display details and screen tools, mini window / tray / OSD status, storage analysis, and verified in-app updates—fully local."
@@ -469,7 +469,7 @@
     }
   };
 
-  var SHOT_V = "?v=105b";
+  var SHOT_V = "?v=105c";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
@@ -984,7 +984,7 @@
   var hotfixClose = document.getElementById("hotfixClose");
 
   if (hotfixBar && hotfixClose) {
-    var hotfixVersion = hotfixBar.getAttribute("data-ann-version") || "hotfix-v103";
+    var hotfixVersion = hotfixBar.getAttribute("data-ann-version") || "hotfix-v105-rescue";
     var HOTFIX_KEY = "chipbeat-" + hotfixVersion + "-ann-dismissed";
 
     try {
