@@ -26,10 +26,10 @@
     "hotfix.jump": "See how to fix",
     "hotfix.jumpShort": "How to fix",
     "hotfix.closeAria": "Dismiss update notice",
-    "hotfix.title": "On v1.0.3 or earlier? In-app updates won't work",
-    "hotfix.body": "Older builds check for updates through a channel that's unreachable from mainland China (and the v1.0.2 installer build also can't request administrator rights), so in-app update checks fail. Your app keeps working. Just download the new installer and install over the current version — no uninstall needed, settings are kept, and in-app updates work again afterwards.",
+    "hotfix.title": "Using v1.0.3 or earlier? Download to update",
+    "hotfix.body": "Older versions (v1.0.3 and earlier, including the v1.0.2 installer) can't complete updates inside the app. Download the v1.0.5 installer and run it directly over your current version — no need to uninstall first, and your settings will be kept. If you don't update right now, your current version will keep working normally.",
     "hotfix.cta": "Download the v1.0.5 installer",
-    "hotfix.note": "Keeps settings · removes legacy driver · installs PawnIO",
+    "hotfix.note": "Direct download, no VPN needed",
     "ann.link": "Read the changelog",
     "ann.closeAria": "Dismiss announcement",
 
@@ -469,7 +469,7 @@
     }
   };
 
-  var SHOT_V = "?v=105c";
+  var SHOT_V = "?v=105d";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
