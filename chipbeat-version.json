@@ -1,19 +1,19 @@
 {
-  "version": "1.0.5",
-  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.5/ChipBeat.exe",
+  "version": "1.0.6",
+  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.6/ChipBeat.exe",
   "download_mirrors": [
     {
       "id": "hk",
-      "url": "https://chipbeat.net/releases/v1.0.5/ChipBeat.exe"
+      "url": "https://chipbeat.net/releases/v1.0.6/ChipBeat.exe"
     },
     {
       "id": "github",
-      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.5/ChipBeat.exe"
+      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.6/ChipBeat.exe"
     }
   ],
-  "sha256": "fc12da7e97cc60f90d5c2ff77b460c1dfb6751f7304e10f6fa3a12d8cedf949c",
-  "size": 44518345,
-  "release_notes": "如果你当前使用的是 v1.0.3 及更早版本（含 v1.0.2 安装版）：\n旧版无法在软件内直接升级，请打开浏览器访问 chipbeat.net 下载 v1.0.5。\n下载后直接双击覆盖安装即可，不用卸载，原有设置都会保留。\n\n芯跳 ChipBeat v1.0.5 更新说明\n\n修复与优化：\n- 修复空间分析扫描、切回软件时卡顿数秒的问题，传感器采集移至后台，界面保持流畅。\n- 缓存清理大幅提速：白名单缓存直接删除并立即释放空间，进度分母固定、可取消，结果条保留显示清了多少、跳过多少；空间分析与安全清理口径对齐并说明差额。\n- 托盘右键菜单跟随应用主题（深色/浅色/跟随系统），悬停显示 CPU/GPU/内存实时数据，有未确认告警时图标显示红点；浮窗点击穿透选项仅在浮窗显示时出现。\n- 告警全部确认后托盘红点、菜单告警入口与侧栏红字同步清零，告警中心保留记录并标明已确认。\n- 迷你窗与 OSD 双击/右键可打开指标配置菜单，获焦时 Esc 隐藏，点击穿透时不再显示误导提示。\n- 全新安装默认主题改为跟随系统色，老用户已保存的主题偏好不受影响；默认语言仍为中文。",
+  "sha256": "bbefe9356cb98ed2acd7a6a90a672016551a769a8d89ec1c37d7246a663e1562",
+  "size": 24304317,
+  "release_notes": "如果你当前使用的是 v1.0.3 及更早版本（含 v1.0.2 安装版）：\n旧版无法在软件内直接升级，请打开浏览器访问 chipbeat.net 下载 v1.0.6。\n下载后直接双击覆盖安装即可，不用卸载，原有设置都会保留。\n\n芯跳 ChipBeat v1.0.6 更新说明\n\n- 性能监控图更跟手：概览图刷新更及时，曲线过渡更平滑。\n- 修复二次双击图标时多弹出一个浮窗的问题。\n- 检查更新失败时，可以直接去官网下载最新版覆盖安装，不用再对着报错干等。\n- 安装包体积大幅减小，下载更快。",
   "force_update": false,
   "driver_updated": false,
   "driver_url": "",
