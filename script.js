@@ -27,7 +27,7 @@
     "hotfix.jumpShort": "How to fix",
     "hotfix.closeAria": "Dismiss update notice",
     "hotfix.title": "Using v1.0.3 or earlier? Download to update",
-    "hotfix.body": "Older versions (v1.0.3 and earlier, including the v1.0.2 installer) can't complete updates inside the app. Download the v1.0.6 installer and run it directly over your current version — no need to uninstall first, and your settings will be kept. If you don't update right now, your current version will keep working normally.",
+    "hotfix.body": "Older versions (v1.0.3 and earlier, including the v1.0.2 installer) can't complete updates inside the app. Download the v1.0.6 installer and run it directly over your current version — no need to uninstall first, and your settings will be kept. If you don't update right now, your current version will keep working normally. If this site won't open, use the mirror at rafaelsu8.github.io/chipbeat instead.",
     "hotfix.cta": "Download the v1.0.6 installer",
     "hotfix.note": "Direct download, no VPN needed",
     "ann.link": "Read the changelog",
