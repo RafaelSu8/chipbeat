@@ -1,19 +1,19 @@
 {
-  "version": "1.0.7",
-  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.7/ChipBeat.exe",
+  "version": "1.0.8",
+  "download_url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.8/ChipBeat.exe",
   "download_mirrors": [
     {
       "id": "hk",
-      "url": "https://chipbeat.net/releases/v1.0.7/ChipBeat.exe"
+      "url": "https://chipbeat.net/releases/v1.0.8/ChipBeat.exe"
     },
     {
       "id": "github",
-      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.7/ChipBeat.exe"
+      "url": "https://github.com/RafaelSu8/chipbeat/releases/download/v1.0.8/ChipBeat.exe"
     }
   ],
-  "sha256": "e7b6a74f942b03b70ee6bdd62917ef03086e76a7121d6e72fb5132c16af59d0c",
-  "size": 24330333,
-  "release_notes": "如果你当前使用的是 v1.0.3 及更早版本（含 v1.0.2 安装版）：\n旧版无法在软件内直接升级，请打开浏览器访问 chipbeat.net 下载 v1.0.7。\n下载后直接双击覆盖安装即可，不用卸载，原有设置都会保留。\n官网打不开时，也可访问镜像站 rafaelsu8.github.io/chipbeat 下载。\n\n芯跳 ChipBeat v1.0.7 更新说明\n\n- 开机启动项列表会跟着窗口一起变大：窗口拉得越大，一屏能看到的启动项越多。\n- 修复设置页「迷你浮窗点击穿透」那一行右侧按钮被挤压变形的问题。\n- 改 DNS 不用先做一键体检了：在网络页选好 DNS 直接点应用就能改；哪一项没改成，会明确告诉你原因，不再悄悄跳过。\n- 修复网络页几个按钮文字上下被裁掉一截的问题，文字现在完整显示。\n- 迁移文件时如果被杀毒软件连续拦截，芯跳会先停下来问你怎么办，不再硬搬；被拦下或损坏的文件不会冒充搬好，原文件也不会被删。\n- 概览页「自定义」和「导出报告」两个按钮统一成同一种样式和大小。",
+  "sha256": "63f9ad53bf312c560d57e9c62025793506e4d2884a510542fdd3dae7b13e5a81",
+  "size": 24377046,
+  "release_notes": "如果你当前使用的是 v1.0.3 及更早版本（含 v1.0.2 安装版）：\n旧版无法在软件内直接升级，请打开浏览器访问 chipbeat.net 下载 v1.0.8。\n下载后直接双击覆盖安装即可，不用卸载，原有设置都会保留。\n官网打不开时，也可访问镜像站 rafaelsu8.github.io/chipbeat 下载。\n\n芯跳 ChipBeat v1.0.8 更新说明\n\n- 拖动窗口边缘缩放更跟手了：不再卡顿，松手后画面立刻跟上。\n- 修复拖动缩放时偶尔闪退的问题，现在可以放心拉大拉小窗口。",
   "force_update": false,
   "driver_updated": false,
   "driver_url": "",
