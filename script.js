@@ -56,7 +56,7 @@
 
     "demo.aria": "ChipBeat live screenshot viewer",
     "demo.label": "Live screenshots",
-    "demo.source": "v1.0.8 · real captures, dark theme",
+    "demo.source": "v1.0.8 · Interface preview",
     "demo.zoomAria": "Enlarge the current screenshot",
     "demo.zoomLabel": "View full size",
     "demo.tablistAria": "Switch between 12 live screenshots",
@@ -493,7 +493,7 @@
     }
   };
 
-  var SHOT_V = "?v=108b";
+  var SHOT_V = "?v=108c";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
