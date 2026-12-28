@@ -493,7 +493,7 @@
     }
   };
 
-  var SHOT_V = "?v=108c";
+  var SHOT_V = "?v=108d";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
