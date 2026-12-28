@@ -56,7 +56,7 @@
 
     "demo.aria": "ChipBeat live screenshot viewer",
     "demo.label": "Live screenshots",
-    "demo.source": "v1.0.5 · real captures, dark theme",
+    "demo.source": "v1.0.8 · real captures, dark theme",
     "demo.zoomAria": "Enlarge the current screenshot",
     "demo.zoomLabel": "View full size",
     "demo.tablistAria": "Switch between 12 live screenshots",
@@ -74,8 +74,8 @@
     "shot.system.tab": "System",
     "shot.tray.tab": "Tray & overlays",
 
-    "proof.aria": "Release numbers and what is new in v1.0.5",
-    "proof.eyebrow": "Real numbers · v1.0.5",
+    "proof.aria": "Real numbers and recent highlights",
+    "proof.eyebrow": "Real numbers · v1.0.8",
     "metric.pages.label": "Functional pages",
     "metric.pages.sub": "Overview to system",
     "metric.themes.label": "Theme modes",
@@ -85,13 +85,13 @@
     "metric.telemetry.label": "Telemetry",
     "metric.telemetry.sub": "Local only · nothing uploaded",
 
-    "new.title": "New in v1.0.5",
-    "new1.title": "Much faster cleanup",
-    "new1.text": "Caches are now deleted directly, so space is freed immediately instead of waiting on the Recycle Bin. Progress uses a fixed total, the result bar stays until you dismiss it, and the cleanup scope is spelled out.",
-    "new2.title": "Tray follows your theme",
-    "new2.text": "The right-click menu follows dark, light, or system theme, hover shows live data, unacknowledged alerts get a red dot, and click-through options appear only while an overlay is shown.",
-    "new3.title": "Overlays and default theme",
-    "new3.text": "Double-click or right-click the mini window / OSD to open the metric menu; Esc hides it. Acknowledging all alerts clears the red dots in all three places, and new installs follow the system theme by default.",
+    "new.title": "Recent highlights",
+    "new1.title": "Smooth dragging and resizing",
+    "new1.text": "Move the window or drag its edges to resize, and it stays smooth with no stutter, catching up the moment you let go. We've also fixed the occasional crash, so ChipBeat feels steadier day to day.",
+    "new2.title": "Easier DNS changes and speed tests",
+    "new2.text": "Change your DNS right away, with no checkup needed first. If anything gets skipped, ChipBeat tells you why. And in the speed test results table, just click a row to select it.",
+    "new3.title": "Safer file migration",
+    "new3.text": "If antivirus software blocks a file during migration, ChipBeat pauses and asks what you'd like to do. If a file doesn't check out, the original is never deleted, and anything skipped shows up in a clear list.",
 
     "features.eyebrow": "Core capabilities · 8 modules",
     "features.title": "Hardware, displays, and storage in one view",
@@ -141,7 +141,7 @@
     "f6.b1": "Left-click the tray icon to open, restore, and focus the main window",
     "f6.b2": "Cross-display dragging, edge clamping, and overlap avoidance for the mini window and OSD",
     "f6.b3": "Click-through (<code>Alt+Shift+M</code>) and custom layout metrics",
-    "f6.link": "See what's new in v1.0.5",
+    "f6.link": "See the changelog",
 
     "f7.eyebrow": "Space & cleanup",
     "f7.title": "Storage analysis and safe cleanup",
@@ -159,7 +159,7 @@
 
     "util.title": "Also built in",
     "util.aria": "More built-in tools",
-    "util.meta": "Included in v1.0.5 · ready out of the box",
+    "util.meta": "Included · ready out of the box",
     "util.1": "Threshold alert center with durations and cooldowns",
     "util.2": "Unlock Windows Ultimate Performance in one click",
     "util.3": "Export the hardware profile as a PNG",
@@ -493,7 +493,7 @@
     }
   };
 
-  var SHOT_V = "?v=106a";
+  var SHOT_V = "?v=108b";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
@@ -983,7 +983,7 @@
   var annClose = document.getElementById("announcementClose");
 
   if (annBar && annClose) {
-    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.5";
+    var annVersion = annBar.getAttribute("data-ann-version") || "v1.0.8";
     try {
       if (localStorage.getItem(ANN_KEY) === annVersion) {
         docEl.classList.add("ann-dismissed");
