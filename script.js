@@ -42,7 +42,6 @@
     "nav.download": "Download",
     "nav.changelog": "Changelog",
     "nav.faq": "FAQ",
-    "nav.clipbeat": "ClipBeat",
     "nav.langAria": "Switch language",
     "nav.menuToggleAria": "Toggle navigation menu",
     "nav.menuAria": "Mobile navigation",
