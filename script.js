@@ -54,12 +54,12 @@
     "hero.meta": "Installer or portable · No account · Fully local",
     "hero.graphicAria": "A glowing heartbeat waveform passing through the ChipBeat one-stroke C mark",
 
-    "demo.aria": "ChipBeat live screenshot viewer",
-    "demo.label": "Live screenshots",
+    "demo.aria": "ChipBeat interface preview viewer",
+    "demo.label": "Interface previews",
     "demo.source": "v1.0.8 · Interface preview",
-    "demo.zoomAria": "Enlarge the current screenshot",
+    "demo.zoomAria": "Enlarge the current interface preview",
     "demo.zoomLabel": "View full size",
-    "demo.tablistAria": "Switch between 12 live screenshots",
+    "demo.tablistAria": "Switch between 12 interface previews",
 
     "shot.overview.tab": "Overview",
     "shot.cpu.tab": "CPU",
@@ -103,7 +103,7 @@
     "f1.b1": "Per-core clocks, package power, and a thermal trip self-test",
     "f1.b2": "Multi-GPU support with PCI vendor mapping (GALAX, ASUS, MSI, and more)",
     "f1.b3": "<code>1m</code>–<code>7d</code> trends (including <code>15m</code>) with peak markers for three metrics",
-    "f1.link": "Open the CPU screenshot",
+    "f1.link": "View the CPU interface preview",
 
     "f2.eyebrow": "Displays & diagnostics",
     "f2.title": "Display settings and a multi-screen toolbox",
@@ -111,14 +111,14 @@
     "f2.b1": "Hot-plug handling plus EDID / HDR / ICC reading",
     "f2.b2": "Primary display, display modes, saved topologies, and 15-second rollback",
     "f2.b3": "Full-screen dead-pixel / grayscale / ghosting tests, DDC/CI brightness, and display numbering",
-    "f2.link": "Open the display screenshot",
+    "f2.link": "View the display interface preview",
 
     "f3.eyebrow": "Fans & sensors",
     "f3.title": "Fan speeds and the full sensor list",
     "f3.desc": "Every cooling and sensor reading, with category and keyword filters.",
     "f3.b1": "CPU / GPU / motherboard fan RPM with min / max records",
     "f3.b2": "Temperatures, power, voltage, current, and NVMe / SATA SMART health",
-    "f3.link": "Open the sensors screenshot",
+    "f3.link": "View the sensors interface preview",
 
     "f4.eyebrow": "Resources",
     "f4.title": "Memory, disk, and network in real time",
@@ -126,14 +126,14 @@
     "f4.b1": "Memory and swap usage with confirm-before-cleanup",
     "f4.b2": "Disk I/O, partition usage, and adapter throughput graphs",
     "f4.b3": "Gateway and custom-target latency / packet loss (Ping)",
-    "f4.link": "Open the overview screenshot",
+    "f4.link": "View the overview interface preview",
 
     "f5.eyebrow": "Processes & startup",
     "f5.title": "Process management and startup items",
     "f5.desc": "Manage processes, connections, and startup entries without killing the wrong thing.",
     "f5.b1": "Parent / child process tree with search, plus a flat view",
     "f5.b2": "Linked TCP / UDP and startup entries; confirmation before ending a process",
-    "f5.link": "Open the processes screenshot",
+    "f5.link": "View the processes interface preview",
 
     "f6.eyebrow": "Overlays & tray",
     "f6.title": "Mini window, tray, and OSD",
@@ -148,7 +148,7 @@
     "f7.desc": "Scan large folders and reclaim space within a safe allowlist.",
     "f7.b1": "Browse size and share by folder level",
     "f7.b2": "Clean caches and redundant packages—recycle bin by default, protected folders excluded",
-    "f7.link": "Open the storage screenshot",
+    "f7.link": "View the storage interface preview",
 
     "f8.eyebrow": "Updates",
     "f8.title": "Verified in-app updates",
@@ -320,8 +320,8 @@
     "footer.issues": "Report an issue",
     "footer.legal": "© 2026 Rafael Su · ChipBeat",
 
-    "lightbox.aria": "Screenshot preview",
-    "lightbox.caption": "Screenshot preview",
+    "lightbox.aria": "Interface preview",
+    "lightbox.caption": "Interface preview",
     "lightbox.close": "Close",
 
     "modal.eyebrow": "Get ChipBeat",
@@ -351,149 +351,149 @@
       zh: {
         name: "概览",
         caption: "概览：实时呈现 CPU、GPU、内存、温度、磁盘余量与网络上下行速率，支持自定义卡片与 1m–7d 趋势。",
-        alt: "芯跳 ChipBeat 概览页实机截图：CPU、GPU、内存、温度、磁盘与网络速率的实时总览"
+        alt: "芯跳 ChipBeat 概览页界面示意：CPU、GPU、内存、温度、磁盘与网络速率的总览"
       },
       en: {
         name: "Overview",
         caption: "Overview: live CPU, GPU, memory, temperature, disk, and network readings, with custom cards and 1m–7d trends.",
-        alt: "ChipBeat Overview screenshot: a live summary of CPU, GPU, memory, temperatures, disks, and network throughput"
+        alt: "ChipBeat Overview interface preview: a summary of CPU, GPU, memory, temperatures, disks, and network throughput"
       }
     },
     cpu: {
       zh: {
         name: "CPU",
         caption: "CPU：处理器规格、分核频率与功耗，内置带 75°C–95°C 熔断保护的轻量压力自检。",
-        alt: "CPU 页实机截图：处理器规格、分核频率、功耗与压力自检"
+        alt: "CPU 页界面示意：处理器规格、分核频率、功耗与压力自检"
       },
       en: {
         name: "CPU",
         caption: "CPU: processor specs, per-core clocks and power, plus a lightweight stress self-test with 75°C–95°C trip protection.",
-        alt: "CPU screenshot: processor specs, per-core clocks, power, and stress self-test"
+        alt: "CPU interface preview: processor specs, per-core clocks, power, and stress self-test"
       }
     },
     gpu: {
       zh: {
         name: "GPU",
         caption: "GPU：多 GPU 切换、板卡厂商识别、温度功耗、频率、风扇与显存占用。",
-        alt: "GPU 页实机截图：显卡型号、温度功耗、风扇与显存占用"
+        alt: "GPU 页界面示意：显卡型号、温度功耗、风扇与显存占用"
       },
       en: {
         name: "GPU",
         caption: "GPU: multi-GPU switching, board-partner detection, temperatures, power, clocks, fans, and VRAM.",
-        alt: "GPU screenshot: card model, temperatures, power, fans, and VRAM usage"
+        alt: "GPU interface preview: card model, temperatures, power, fans, and VRAM usage"
       }
     },
     display: {
       zh: {
         name: "显示器",
         caption: "显示器：参数信息、显示设置与屏幕工具三合一，覆盖 EDID、HDR、ICC 与坏点检测。",
-        alt: "显示器页实机截图：参数信息、显示设置与屏幕工具三子页"
+        alt: "显示器页界面示意：参数信息、显示设置与屏幕工具三子页"
       },
       en: {
         name: "Display",
         caption: "Display: info, display settings, and screen tools in one place—EDID, HDR, ICC, and dead-pixel checks.",
-        alt: "Display screenshot: info, display settings, and screen tools"
+        alt: "Display interface preview: info, display settings, and screen tools"
       }
     },
     memory: {
       zh: {
         name: "内存",
         caption: "内存：物理与虚拟内存占用、一键整理，以及每条内存的规格与频率。",
-        alt: "内存页实机截图：物理与虚拟内存占用及内存条规格"
+        alt: "内存页界面示意：物理与虚拟内存占用及内存条规格"
       },
       en: {
         name: "Memory",
         caption: "Memory: physical and virtual memory usage, one-click cleanup, and per-module specs and speeds.",
-        alt: "Memory screenshot: physical and virtual memory usage and module specs"
+        alt: "Memory interface preview: physical and virtual memory usage and module specs"
       }
     },
     storage: {
       zh: {
         name: "存储",
         caption: "存储：实时读写、NVMe 健康、空间分析与安全清理三个子页。",
-        alt: "存储页实机截图：磁盘健康、空间分析与安全清理"
+        alt: "存储页界面示意：磁盘健康、空间分析与安全清理"
       },
       en: {
         name: "Storage",
         caption: "Storage: live I/O, NVMe health, space analysis, and safe cleanup across three tabs.",
-        alt: "Storage screenshot: drive health, space analysis, and safe cleanup"
+        alt: "Storage interface preview: drive health, space analysis, and safe cleanup"
       }
     },
     network: {
       zh: {
         name: "网络",
         caption: "网络：上下行速率、累计流量与自定义目标的延迟 / 丢包探测。",
-        alt: "网络页实机截图：上下行速率、累计流量与延迟监控"
+        alt: "网络页界面示意：上下行速率、累计流量与延迟监控"
       },
       en: {
         name: "Network",
         caption: "Network: up/down throughput, totals, and latency / packet-loss probes against custom targets.",
-        alt: "Network screenshot: throughput, totals, and latency monitoring"
+        alt: "Network interface preview: throughput, totals, and latency monitoring"
       }
     },
     processes: {
       zh: {
         name: "进程与启动",
         caption: "进程与启动：进程资源树、网络连接与开机启动项，支持搜索与排序。",
-        alt: "进程与启动页实机截图：进程树、网络连接与开机启动项"
+        alt: "进程与启动页界面示意：进程树、网络连接与开机启动项"
       },
       en: {
         name: "Processes",
         caption: "Processes: process tree, network connections, and startup items with search and sorting.",
-        alt: "Processes screenshot: process tree, connections, and startup items"
+        alt: "Processes interface preview: process tree, connections, and startup items"
       }
     },
     sensors: {
       zh: {
         name: "传感器",
         caption: "传感器：温度、风扇、电压电流与 SMART 读数的完整清单与极值。",
-        alt: "传感器页实机截图：温度、风扇、电压与 SMART 读数"
+        alt: "传感器页界面示意：温度、风扇、电压与 SMART 读数"
       },
       en: {
         name: "Sensors",
         caption: "Sensors: the full list of temperatures, fans, voltage, current, and SMART readings, with min/max values.",
-        alt: "Sensors screenshot: temperatures, fans, voltage, and SMART readings"
+        alt: "Sensors interface preview: temperatures, fans, voltage, and SMART readings"
       }
     },
     alerts: {
       zh: {
         name: "告警",
         caption: "告警：6 项阈值规则、持续时间与冷却期，托盘通知与异常日志。",
-        alt: "告警页实机截图：阈值规则、通知选项与异常日志"
+        alt: "告警页界面示意：阈值规则、通知选项与异常日志"
       },
       en: {
         name: "Alerts",
         caption: "Alerts: six threshold rules with durations and cooldowns, tray notifications, and an anomaly log.",
-        alt: "Alerts screenshot: threshold rules, notifications, and the anomaly log"
+        alt: "Alerts interface preview: threshold rules, notifications, and the anomaly log"
       }
     },
     system: {
       zh: {
         name: "系统",
         caption: "系统：电源计划、CPU + GPU 功耗统计与配置摘要导出。",
-        alt: "系统页实机截图：电源计划、功耗统计与配置导出"
+        alt: "系统页界面示意：电源计划、功耗统计与配置导出"
       },
       en: {
         name: "System",
         caption: "System: power plans, combined CPU + GPU power stats, and config summary export.",
-        alt: "System screenshot: power plans, power stats, and config export"
+        alt: "System interface preview: power plans, power stats, and config export"
       }
     },
     tray: {
       zh: {
         name: "托盘与浮窗",
         caption: "托盘与浮窗：右键菜单跟随深浅主题，悬停看 CPU / GPU 实时占用与温度，迷你窗与 OSD 常驻桌面、点击穿透可选。",
-        alt: "托盘实机截图：跟随主题的托盘右键菜单、迷你窗与 OSD 浮窗"
+        alt: "托盘界面示意：跟随主题的托盘右键菜单、迷你窗与 OSD 浮窗"
       },
       en: {
         name: "Tray & overlays",
         caption: "Tray & overlays: the right-click menu follows your light/dark theme, hover shows live CPU / GPU load and temperatures, and the mini window and OSD stay on your desktop with optional click-through.",
-        alt: "Tray screenshot: theme-following tray menu with the mini window and OSD overlays"
+        alt: "Tray interface preview: theme-following tray menu with the mini window and OSD overlays"
       }
     }
   };
 
-  var SHOT_V = "?v=108d";
+  var SHOT_V = "?v=108e";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
