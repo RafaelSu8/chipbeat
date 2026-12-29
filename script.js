@@ -42,6 +42,7 @@
     "nav.download": "Download",
     "nav.changelog": "Changelog",
     "nav.faq": "FAQ",
+    "nav.clipbeat": "ClipBeat",
     "nav.langAria": "Switch language",
     "nav.menuToggleAria": "Toggle navigation menu",
     "nav.menuAria": "Mobile navigation",
@@ -493,7 +494,7 @@
     }
   };
 
-  var SHOT_V = "?v=108e";
+  var SHOT_V = "?v=108f";
   function shotSrc(key, forLang) {
     return "./assets/screenshots/" + (forLang === "en" ? "en" : "zh") + "/" + key + ".webp" + SHOT_V;
   }
